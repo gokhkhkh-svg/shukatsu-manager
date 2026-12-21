@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "就活管理",
+  "short_name": "就活管理",
+  "description": "応募企業と選考状況を管理するアプリ",
+  "lang": "ja-JP",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#246b52",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
