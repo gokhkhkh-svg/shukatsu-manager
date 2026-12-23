@@ -1,3 +1,5 @@
+重要：今回のクラウド削除を複数端末で維持するには、同梱の supabase-schema.sql をSupabaseのSQL Editorで再実行してください（既存のapplicationsテーブルは保持され、削除記録テーブルとRLSポリシーが追加されます）。
+
 就活管理 PWA — GitHub Pages と Supabase の初期設定
 
 必要なアカウント
@@ -7,8 +9,8 @@
 Supabase側
 1. 新しいSupabaseプロジェクトを作成します。就活管理専用のプロジェクトにしてください。
 2. DashboardのSQL Editorを開き、同梱のsupabase-schema.sqlを貼り付けて実行します。
-3. Project Settings > APIからProject URLとpublishable key（またはlegacy anon key）を控えます。
-   service_role / secret keyはブラウザに入力しないでください。
+3. アプリにはProject URLとpublishable keyを設定済みです。
+   service_role / secret keyは使いません。公開用キーのみをアプリに含めています。
 4. Authでメール認証が有効な場合、届いた確認メールを開いてからアプリへログインします。
 
 GitHub Pages側
@@ -19,8 +21,7 @@ GitHub Pages側
 
 ログインとデータ同期
 1. 公開した就活管理をPCのEdgeとiPhoneのSafariで開きます。
-2. 「同期設定」で同じSupabase Project URLとpublishable / anon keyを入力し、接続先を保存します。
-3. 片方で専用アカウントを作成し、必要なメール確認を済ませます。
+2. 「同期設定」で専用アカウントを作成し、必要なメール確認を済ませます。
 4. PCとiPhoneの両方で同じメールアドレスとパスワードでログイン・同期します。
 5. 既存のWindows版データがある場合、EXEでJSONを書き出し、PCのWeb版で「読込」します。
 
