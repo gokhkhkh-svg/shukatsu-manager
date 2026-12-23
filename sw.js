@@ -1,4 +1,4 @@
-const CACHE='shukatsu-manager-shell-v29';
+const CACHE='shukatsu-manager-shell-v30';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./sync.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
