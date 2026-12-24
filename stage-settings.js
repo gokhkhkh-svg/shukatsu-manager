@@ -1,0 +1,16 @@
+// Manual values are stored separately from calculated totals, per year and stage.
+(function(){
+const key='shukatsu-stage-manual-v2';
+const parse=(text,fallback)=>{try{return JSON.parse(text)||fallback}catch{return fallback}};
+const read=()=>parse(localStorage.getItem(key),{});
+const number=value=>Math.max(0,Math.floor(Number(value)||0));
+function normalize(value){if(!value||value.mode!=='manual')return null;const result={mode:'manual'};for(const field of ['total','pass','fail','untested','pending'])if(value[field]!=null)result[field]=number(value[field]);return result}
+function legacy(snapshot,currentYear){const years={};for(const [name,text] of Object.entries(snapshot||{})){let year;if(name==='shukatsu-stage-overrides-v1')year=String(currentYear);else if(/^shukatsu-stage-overrides-year-\d+$/.test(name))year=name.split('-').at(-1);else continue;const values=parse(text,{});years[year]??={};for(const [stage,value] of Object.entries(values)){const manual=normalize(value);if(manual&&!years[year][stage])years[year][stage]={...manual,updatedAt:0}}}return years}
+function merge(a,b){const result={};for(const source of [a||{},b||{}])for(const [year,stages] of Object.entries(source)){result[year]??={};for(const [stage,value] of Object.entries(stages||{})){if(!value||!['manual','auto'].includes(value.mode))continue;const old=result[year][stage];if(!old||Number(value.updatedAt||0)>Number(old.updatedAt||0)||(Number(value.updatedAt||0)===Number(old.updatedAt||0)&&value.mode==='manual'&&old.mode==='auto'))result[year][stage]=value}}return result}
+function fromSnapshot(snapshot,currentYear){return merge(parse(snapshot?.[key],{}),legacy(snapshot,currentYear))}
+function initialize(currentYear){const snapshot={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k==='shukatsu-stage-overrides-v1'||k?.startsWith('shukatsu-stage-overrides-year-'))snapshot[k]=localStorage.getItem(k)}const state=fromSnapshot({...snapshot,[key]:localStorage.getItem(key)},currentYear);if(Object.keys(state).length&&!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));return state}
+window.loadStageSettings=(year,currentYear)=>{const state=initialize(currentYear),values={};for(const [stage,value] of Object.entries(state[year]||{})){const manual=normalize(value);if(manual)values[stage]=manual}return values};
+window.saveStageSettings=(year,currentYear,values)=>{const state=initialize(currentYear),previous=state[year]||{},next={...previous};let modified=false;for(const stage of new Set([...Object.keys(previous),...Object.keys(values)])){const before=previous[stage],after=normalize(values[stage]);if(after){if(JSON.stringify(normalize(before))===JSON.stringify(after))continue;next[stage]={...after,updatedAt:Math.max(Date.now(),Number(before?.updatedAt||0)+1)};modified=true}else if(before?.mode==='manual'){next[stage]={mode:'auto',updatedAt:Math.max(Date.now(),Number(before.updatedAt||0)+1)};modified=true}}if(modified){state[year]=next;localStorage.setItem(key,JSON.stringify(state))}};
+window.mergeStageSettings=(local,remote,currentYear)=>{const state=merge(fromSnapshot(local,currentYear),fromSnapshot(remote,currentYear));return Object.keys(state).length?JSON.stringify(state):null};
+window.stageSettingsKey=key;
+})();
