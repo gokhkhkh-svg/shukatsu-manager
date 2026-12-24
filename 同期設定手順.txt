@@ -1,4 +1,4 @@
-重要：今回のクラウド削除を複数端末で維持するには、同梱の supabase-schema.sql をSupabaseのSQL Editorで再実行してください（既存のapplicationsテーブルは保持され、削除記録テーブルとRLSポリシーが追加されます）。
+重要：複数端末の企業データ・手動集計・配色設定を同期するには、最新の supabase-schema.sql をSupabaseのSQL Editorで再実行してください。既存データは保持したまま、削除記録とユーザー別設定テーブルが追加されます。
 
 就活管理 PWA — GitHub Pages と Supabase の初期設定
 
