@@ -68,9 +68,9 @@ $("companyCandidates").onchange=e=>{if(e.target.value)loadCompanyInfo(e.target.v
   }
  }
  for(const id of pending)if(!numbers.has(id))add(id,max+1)
- const fresh=records.filter(x=>!numbers.has(x.id))
+ const fresh=records.map(x=>({...x,id:x.extra?.original||x.id})).filter(x=>!numbers.has(x.id))
  fresh.sort((a,b)=>(a.applied||'9999').localeCompare(b.applied||'9999')||a.company.localeCompare(b.company,'ja')||a.id.localeCompare(b.id))
- for(const x of fresh)add(x.id,max+1)
+ for(const x of fresh)if(!numbers.has(x.id))add(x.id,max+1)
  return Object.fromEntries(numbers)
 }
 function refreshSerials(imported){
@@ -79,12 +79,12 @@ function refreshSerials(imported){
  if(encoded!==old&&Object.keys(map).length)localStorage.setItem(key,encoded)
  window.serialMap=map
 }
-function serial(x){return String(window.serialMap[x.id]).padStart(3,'0')}
-function companyKey(x){return x.company.normalize('NFKC').trim().toLowerCase()}
+function serial(x){return String(window.serialMap[x.extra?.original]||window.serialMap[x.id]).padStart(3,'0')}
+function companyKey(x){return x.extra?.group?"group:"+x.extra.group:x.company.normalize('NFKC').trim().toLowerCase()}
 function checkpoint(){window.snapshot42?.('変更前');
  try{localStorage.setItem('career-restore',JSON.stringify(backup()));return true}catch{alert('保護用コピーを保存できないため中止しました');return false}
 }
-function render(){refreshSerials();try{overallOverride=JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-year-'+activeYear)||(activeYear===CURRENT_YEAR&&localStorage.getItem('shukatsu-overall-adjustment-v1'))||'null')}catch{overallOverride=null}const yearData=data.filter(x=>Number(x.year||CURRENT_YEAR)===activeYear);const recovery=$('recoveryHint');if(recovery){recovery.hidden=yearData.length>0;$('recoveryHintText').textContent=data.length?'登録データは別の年度にあります。画面上部の「年度」を切り替えて確認してください。':'Safariとホーム画面アプリでは保存領域が別になることがあります。元のSafariでデータが見える場合は、そこで「バックアップ」を作成し、この画面で読み込んでください。クラウド同期を使っていた場合は同じアカウントでログインして「今すぐ同期」を押してください。'}const grouped=new Map();yearData.forEach(x=>{const k=companyKey(x);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(x)});const groups=[...grouped.values()],yearCompanies=groups.length;const yearSelect=$('yearSelect');if(yearSelect){const years=new Set([CURRENT_YEAR,activeYear,...data.map(x=>Number(x.year||CURRENT_YEAR))]);for(let y=CURRENT_YEAR-4;y<=CURRENT_YEAR+5;y++)years.add(y);yearSelect.innerHTML=[...years].sort((a,b)=>b-a).map(y=>'<option value="'+y+'">'+y+'年度</option>').join('');yearSelect.value=String(activeYear)}const q=$('search').value.normalize('NFKC').trim().toLowerCase(),f=$('filter').value;let list=yearData.filter(x=>(!q||(/^#?\d+$/.test(q)&&Number(q.replace('#',''))===Number(serial(x)))||(x.company+' '+(x.role||'')+' '+(x.source||'')).toLowerCase().includes(q))&&(!f||(f==='選考中'?x.status==='選考中':x.status===f)));let today=new Date();today.setHours(0,0,0,0);const planRows=window.plans45?yearData.flatMap(window.plans45):yearData;let todos=planRows.filter(x=>!["辞退","不合格"].includes(x.status)&&x.nextDate&&new Date(x.nextDate+'T00:00:00')>=today).sort(window.order45||((a,b)=>a.nextDate.localeCompare(b.nextDate)));$('total').innerHTML=yearCompanies+'<small>社</small>';const entryOverride=stageOverrides['エントリー'];$('entryCountLabel').textContent='エントリー数：'+(entryOverride?.mode==='manual'?(entryOverride.total??yearData.length):yearData.length)+'件';const statusGroups=status=>groups.filter(g=>status==='内定'?g.some(x=>x.status==='内定'):status==='選考中'?!g.some(x=>x.status==='内定')&&g.some(x=>x.status==='選考中'):!g.some(x=>x.status==='内定'||x.status==='選考中')&&g.some(x=>x.status==='不合格')).length;$('active').innerHTML=statusGroups('選考中')+'<small>社</small>';$('offers').innerHTML=statusGroups('内定')+'<small>社</small>';$('rejected').innerHTML=statusGroups('不合格')+'<small>社</small>';$('rejectedCountLabel').textContent='エントリー'+(entryOverride?.mode==='manual'?(entryOverride.total??yearData.length):yearData.length)+'件中'+statusGroups('不合格')+'社';$('upcoming').innerHTML=todos.length+'<small>件</small>';$('count').textContent=new Set(list.map(x=>companyKey(x))).size+'社';$('empty').style.display=list.length?'none':'block';selectedIds=new Set([...selectedIds].filter(id=>list.some(x=>x.id===id)));window.prepare42?.(groups,todos,evaluateGroup);if(window.filter42)list=list.filter(window.filter42);const order=['選考中','内定','不合格','辞退'];list.sort((a,b)=>{if(!!a.extra?.star!==!!b.extra?.star)return a.extra?.star?-1:1;let c=sortKey==='serial'?Number(serial(a))-Number(serial(b)):sortKey==='company'?a.company.localeCompare(b.company,'ja'):sortKey==='status'?order.indexOf(a.status)-order.indexOf(b.status):sortKey==='stage'?STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage):sortKey==='nextDate'?(a.nextDate||'9999').localeCompare(b.nextDate||'9999'):sortKey==='priority'?((['高','中','低'].indexOf(a.priority)<0?3:['高','中','低'].indexOf(a.priority))-(['高','中','低'].indexOf(b.priority)<0?3:['高','中','低'].indexOf(b.priority))):(a.applied||'9999').localeCompare(b.applied||'9999');if(sortKey==='nextDate'&&Boolean(a.nextDate)!==Boolean(b.nextDate))return a.nextDate?-1:1;if(sortDesc)c=-c;return c||a.company.localeCompare(b.company,'ja')});sortBy.value=sortKey;sortDir.textContent=sortDesc?'降順 ↓':'昇順 ↑';rows.innerHTML=list.map((x,n)=>'<tr><td><div class="company"><input type="checkbox" class="row-select" data-id="'+esc(x.id)+'" '+(selectedIds.has(x.id)?'checked':'')+' aria-label="'+esc(x.company)+'を選択"> '+esc(serial(x))+'　'+esc(x.company)+'</div><div class="minor">'+esc(x.role||'職種未設定')+'</div></td><td>'+esc(x.source||'')+(x.priority?'<div class="minor">志望度 '+esc(x.priority)+'</div>':'')+'</td><td><span class="pill '+esc(x.status)+'">'+esc(x.status||'選考中')+'</span></td><td>'+esc(x.stage||'エントリー')+'</td><td>'+(x.applied?'応募 '+dateLabel(x.applied):'')+'</td><td>'+(x.nextDate?'次回 '+dateLabel(x.nextDate):'')+'<div class="minor">'+esc(x.nextEvent)+(x.nextMode?' · '+esc(x.nextMode):'')+'</div></td><td><button class="rowbtn edit" data-id="'+esc(x.id)+'">詳細・編集</button> <button class="rowbtn delete-row" data-id="'+esc(x.id)+'" aria-label="'+esc(x.company)+'を削除" title="削除">削除</button></td></tr>').join('');function evaluateGroup(items){
+function render(){refreshSerials();try{overallOverride=JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-year-'+activeYear)||(activeYear===CURRENT_YEAR&&localStorage.getItem('shukatsu-overall-adjustment-v1'))||'null')}catch{overallOverride=null}const yearData=data.filter(x=>Number(x.year||CURRENT_YEAR)===activeYear);const recovery=$('recoveryHint');if(recovery){recovery.hidden=yearData.length>0;$('recoveryHintText').textContent=data.length?'登録データは別の年度にあります。画面上部の「年度」を切り替えて確認してください。':'Safariとホーム画面アプリでは保存領域が別になることがあります。元のSafariでデータが見える場合は、そこで「バックアップ」を作成し、この画面で読み込んでください。クラウド同期を使っていた場合は同じアカウントでログインして「今すぐ同期」を押してください。'}const grouped=new Map();yearData.forEach(x=>{const k=companyKey(x);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(x)});const groups=[...grouped.values()],yearCompanies=groups.length;const yearSelect=$('yearSelect');if(yearSelect){const years=new Set([CURRENT_YEAR,activeYear,...data.map(x=>Number(x.year||CURRENT_YEAR))]);for(let y=CURRENT_YEAR-4;y<=CURRENT_YEAR+5;y++)years.add(y);yearSelect.innerHTML=[...years].sort((a,b)=>b-a).map(y=>'<option value="'+y+'">'+y+'年度</option>').join('');yearSelect.value=String(activeYear)}const q=$('search').value.normalize('NFKC').trim().toLowerCase(),f=$('filter').value;let list=yearData.filter(x=>(!q||(/^#?\d+$/.test(q)&&Number(q.replace('#',''))===Number(serial(x)))||(x.company+' '+(x.role||'')+' '+(x.source||'')).toLowerCase().includes(q))&&(!f||(f==='選考中'?x.status==='選考中':x.status===f)));let today=new Date();today.setHours(0,0,0,0);const planRows=window.plans45?data.flatMap(window.plans45):yearData;let todos=planRows.filter(x=>!["辞退","不合格"].includes(x.status)&&x.nextDate&&new Date(x.nextDate+'T00:00:00')>=today).sort(window.order45||((a,b)=>a.nextDate.localeCompare(b.nextDate)));$('total').innerHTML=yearCompanies+'<small>社</small>';const entryOverride=stageOverrides['エントリー'];$('entryCountLabel').textContent='エントリー数：'+(entryOverride?.mode==='manual'?(entryOverride.total??yearData.length):yearData.length)+'件';const statusGroups=status=>groups.filter(g=>status==='内定'?g.some(x=>x.status==='内定'):status==='選考中'?!g.some(x=>x.status==='内定')&&g.some(x=>x.status==='選考中'):!g.some(x=>x.status==='内定'||x.status==='選考中')&&g.some(x=>x.status==='不合格')).length;$('active').innerHTML=statusGroups('選考中')+'<small>社</small>';$('offers').innerHTML=statusGroups('内定')+'<small>社</small>';$('rejected').innerHTML=statusGroups('不合格')+'<small>社</small>';$('rejectedCountLabel').textContent='エントリー'+(entryOverride?.mode==='manual'?(entryOverride.total??yearData.length):yearData.length)+'件中'+statusGroups('不合格')+'社';$('upcoming').innerHTML=todos.length+'<small>件</small>';$('count').textContent=new Set(list.map(x=>companyKey(x))).size+'社';$('empty').style.display=list.length?'none':'block';selectedIds=new Set([...selectedIds].filter(id=>list.some(x=>x.id===id)));window.prepare42?.(groups,todos,evaluateGroup);if(window.filter42)list=list.filter(window.filter42);const order=['選考中','内定','不合格','辞退'];list.sort((a,b)=>{if(!!a.extra?.star!==!!b.extra?.star)return a.extra?.star?-1:1;let c=sortKey==='serial'?Number(serial(a))-Number(serial(b)):sortKey==='company'?a.company.localeCompare(b.company,'ja'):sortKey==='status'?order.indexOf(a.status)-order.indexOf(b.status):sortKey==='stage'?STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage):sortKey==='nextDate'?(a.nextDate||'9999').localeCompare(b.nextDate||'9999'):sortKey==='priority'?((['高','中','低'].indexOf(a.priority)<0?3:['高','中','低'].indexOf(a.priority))-(['高','中','低'].indexOf(b.priority)<0?3:['高','中','低'].indexOf(b.priority))):(a.applied||'9999').localeCompare(b.applied||'9999');if(sortKey==='nextDate'&&Boolean(a.nextDate)!==Boolean(b.nextDate))return a.nextDate?-1:1;if(sortDesc)c=-c;return c||a.company.localeCompare(b.company,'ja')});sortBy.value=sortKey;sortDir.textContent=sortDesc?'降順 ↓':'昇順 ↑';rows.innerHTML=list.map((x,n)=>'<tr><td><div class="company"><input type="checkbox" class="row-select" data-id="'+esc(x.id)+'" '+(selectedIds.has(x.id)?'checked':'')+' aria-label="'+esc(x.company)+'を選択"> '+esc(serial(x))+'　'+esc(x.company)+'</div><div class="minor">'+esc(x.role||'職種未設定')+'</div></td><td>'+esc(x.source||'')+(x.priority?'<div class="minor">志望度 '+esc(x.priority)+'</div>':'')+'</td><td><span class="pill '+esc(x.status)+'">'+esc(x.status||'選考中')+'</span></td><td>'+esc(x.stage||'エントリー')+'</td><td>'+(x.applied?'応募 '+dateLabel(x.applied):'')+'</td><td>'+(x.nextDate?'次回 '+dateLabel(x.nextDate):'')+'<div class="minor">'+esc(x.nextEvent)+(x.nextMode?' · '+esc(x.nextMode):'')+'</div></td><td><button class="rowbtn edit" data-id="'+esc(x.id)+'">詳細・編集</button> <button class="rowbtn delete-row" data-id="'+esc(x.id)+'" aria-label="'+esc(x.company)+'を削除" title="削除">削除</button></td></tr>').join('');function evaluateGroup(items){
  const states=STAGES.map((stage,i)=>{
   const votes=items.map(x=>{
    const events=[...x.history,{stage:x.stage,result:TERMINAL.includes(x.status)?x.status:currentResult(x)}]
@@ -101,7 +101,7 @@ function render(){refreshSerials();try{overallOverride=JSON.parse(localStorage.g
  })
  return states
 }
-const outcomes=groups.map(evaluateGroup);window.report42={groups,outcomes,yearData,todos,list}
+const outcomes=groups.map(evaluateGroup);window.report42={eval46:evaluateGroup,groups,outcomes,yearData,todos,list}
 const rate=(p,f)=>p+f?Math.round(100*p/(p+f))+'%（'+(p+f)+'社中'+p+'社）':'－'
 const bars=(name,n,max,caption)=>'<div class="metric">'+esc(name)+' <b>'+esc(String(caption??n))+'</b><progress max="'+Math.max(1,max)+'" value="'+n+'"></progress></div>'
 const stages=STAGES.map((stage,i)=>{
@@ -154,7 +154,7 @@ $('analysisSummary').innerHTML='<div class="minor">登録実績のみ ・ 媒体
 const schedule=x=>'<div class="todo"><b>'+esc(x.company)+' ・ '+dateLabel(x.nextDate)+'</b><br>'+[x.clock,x.stage,x.nextEvent,x.nextMode,x.action].filter(Boolean).map(esc).join(' / ')+(window.meet45?.(x)||'')+'</div>'
 const past=planRows.filter(x=>x.nextDate&&!todos.includes(x)).sort((a,b)=>b.nextDate.localeCompare(a.nextDate))
 $('todoList').innerHTML=(todos.map(x=>(new Date(x.nextDate+'T00:00:00')-today<=259200000?'<strong class="soon">3日以内</strong>':'')+schedule(x)).join('')||'予定なし')+'<details><summary>終了・過去 '+past.length+'件</summary>'+past.map(schedule).join('')+'</details>';
-document.querySelectorAll('.edit').forEach(b=>b.onclick=()=>open(data.find(x=>x.id===b.dataset.id)));document.querySelectorAll('.delete-row').forEach(b=>b.onclick=()=>deleteApplication(b.dataset.id));document.querySelectorAll('.row-select').forEach(b=>b.onchange=()=>{b.checked?selectedIds.add(b.dataset.id):selectedIds.delete(b.dataset.id)});$('bulkDeleteBtn').onclick=()=>deleteApplications([...selectedIds]);window.after42?.()}function normalize(r){let g=(a,b,d='')=>r[a]??r[b]??d,raw=r.history??r.History??[];return{extra:g('extra','Extra',{}),id:g('id','Id',crypto.randomUUID()),year:Number(g('year','Year',CURRENT_YEAR)),jobUrl:g('jobUrl','JobUrl'),action:g('action','Action'),company:g('company','Company'),role:g('role','Role'),stage:g('stage','Stage','エントリー'),status:g('status','Status','選考中'),updatedAt:g('updatedAt','UpdatedAt'),applied:g('applied','Applied'),nextDate:g('nextDate','NextDate'),nextEvent:g('nextEvent','NextEvent'),nextMode:g('nextMode','NextMode'),contact:g('contact','Contact'),url:g('url','Url'),source:g('source','Source'),priority:g('priority','Priority'),businessInfo:g('businessInfo','BusinessInfo'),location:g('location','Location'),founded:g('founded','Founded'),employees:g('employees','Employees'),capital:g('capital','Capital'),representative:g('representative','Representative'),wikidataId:g('wikidataId','WikidataId'),notes:g('notes','Memo'),history:Array.isArray(raw)?raw.map(h=>({action:h.action??h.Action??'',date:h.date??h.Date??'',stage:h.stage??h.Stage??'',result:h.result??h.Result??'',note:h.note??h.Note??'',mode:h.mode??h.Mode??''})):[]}}function windowsShape(x){return{Extra:x.extra||{},JobUrl:x.jobUrl,Action:x.action,Id:x.id,Year:x.year,Company:x.company,Role:x.role,Stage:x.stage,Status:x.status,Applied:x.applied,NextDate:x.nextDate,NextEvent:x.nextEvent,NextMode:x.nextMode,Contact:x.contact,Url:x.url,Source:x.source,Priority:x.priority,BusinessInfo:x.businessInfo,Location:x.location,Founded:x.founded,Employees:x.employees,Capital:x.capital,Representative:x.representative,WikidataId:x.wikidataId,Memo:x.notes,UpdatedAt:x.updatedAt,History:(x.history||[]).map(h=>({Action:h.action,Date:h.date,Stage:h.stage,Result:h.result,Note:h.note,Mode:h.mode}))}}function open(x){window.begin42?.(x);document.querySelectorAll('#form details').forEach(el=>el.open=false);$('form').reset();document.querySelector('.corp-details').open=false;$('companyCandidates').hidden=true;$('companyCandidates').innerHTML='<option value="">候補を選択してください</option>';$('lookupStatus').textContent='Wikidataの公開情報から候補を検索します。候補を選ぶと登録情報を反映します。';$('recordId').value=x?.id||'';$('modalTitle').textContent=x?'応募情報・選考履歴':'応募を追加';$('deleteBtn').hidden=!x;FIELDS.forEach(k=>$(k).value=x?.[k]||'');$('nextMode').value=x?.nextMode||'';$('source').value=x?x.source:'doda';$('priority').value=x?.priority||'';$('stage').value=x?.stage||'エントリー';$('result').value=x?currentResult(x):'結果待ち';$('eventNote').value='';let hist=x?.history||[];$('history').innerHTML=hist.length?[...hist].map((h,i)=>({h,i})).reverse().sort((a,b)=>b.h.date.localeCompare(a.h.date)).map(({h,i})=>`<div class="history-item"><div>${esc(h.date)}　｜　${esc(h.stage)}　｜　<b>${esc(h.result)}</b>${h.action?' ｜ '+esc(h.action):''}${h.note?'　｜　'+esc(h.note):''}</div><label class="history-mode">この選考の形式<select data-history-mode="${i}"><option value="" ${!h.mode?'selected':''}>未設定</option><option ${h.mode==='対面'?'selected':''}>対面</option><option ${h.mode==='オンライン'?'selected':''}>オンライン</option><option ${h.mode==='電話'?'selected':''}>電話</option><option ${h.mode==='その他'?'selected':''}>その他</option></select></label></div>`).join(''):'まだ履歴はありません。保存時に今回の結果を記録します。';$('modal').classList.add('show');$('company').focus();document.querySelector('#modal .dialog').scrollTop=0}function close(){window.end42?.();$('modal').classList.remove('show')}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}$('addBtn').onclick=()=>open();$('closeBtn').onclick=$('cancelBtn').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};$('yearSelect').onchange=()=>{selectedIds.clear();$('stageAdjustPanel').hidden=true;activeYear=Number($('yearSelect').value)||CURRENT_YEAR;stageOverrides=loadStageSettings(activeYear,CURRENT_YEAR);try{overallOverride=JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-year-'+activeYear)|| (activeYear===CURRENT_YEAR?localStorage.getItem('shukatsu-overall-adjustment-v1'):'null') || 'null')}catch(e){overallOverride=null}render()};$('recoverBackupBtn').onclick=()=>$('fileInput').click();$('recoverSyncBtn').onclick=()=>$('syncBtn')?.click();function deleteApplications(ids){const targets=[...new Set(ids)].map(id=>data.find(a=>a.id===id)).filter(Boolean);if(!targets.length)return toast('削除する応募を選択してください');const names=targets.map(x=>'・'+x.company+' '+(x.role||'')).join('\n');if(!confirm(targets.length+'件を削除します。\n'+names+'\n\nこの端末のゴミ箱から30日間復元できます。よろしいですか？'))return;if(!checkpoint()||!window.trash42?.(targets))return;targets.forEach(x=>localStorage.removeItem('v42-draft-'+x.id));let deleted=[];try{deleted=JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]')}catch(e){}targets.forEach(x=>{if(!deleted.includes(x.id))deleted.push(x.id)});localStorage.setItem('shukatsu-deleted-ids-v1',JSON.stringify(deleted));const idsSet=new Set(targets.map(x=>x.id));data=data.filter(a=>!idsSet.has(a.id));selectedIds.clear();close();save();toast(localStorage.getItem('shukatsu-sync-session-v1')?'削除しました。クラウド反映を確認中です':'削除しました（この端末）')}function deleteApplication(id){deleteApplications([id])}$('deleteBtn').onclick=()=>deleteApplication($('recordId').value);$('search').oninput=render;$('filter').onchange=render;$('sortBy').onchange=()=>{sortKey=$('sortBy').value;render()};$('sortDir').onclick=()=>{sortDesc=!sortDesc;render()};$('form').onsubmit=e=>{e.preventDefault();let id=$('recordId').value,x=data.find(a=>a.id===id),oldStage=x?.stage,oldResult=x?currentResult(x):'';if(id&&!x)return alert('削除済みの応募です');if(x){x=structuredClone(x);document.querySelectorAll('[data-history-mode]').forEach(sel=>x.history[Number(sel.dataset.historyMode)].mode=sel.value)}if(x&&window.history42){
+document.querySelectorAll('.edit').forEach(b=>b.onclick=()=>open(data.find(x=>x.id===b.dataset.id)));document.querySelectorAll('.delete-row').forEach(b=>b.onclick=()=>deleteApplication(b.dataset.id));document.querySelectorAll('.row-select').forEach(b=>b.onchange=()=>{b.checked?selectedIds.add(b.dataset.id):selectedIds.delete(b.dataset.id)});$('bulkDeleteBtn').onclick=()=>deleteApplications([...selectedIds]);window.after42?.()}function normalize(r){let g=(a,b,d='')=>r[a]??r[b]??d,raw=r.history??r.History??[];return{extra:g('extra','Extra',{}),id:g('id','Id',crypto.randomUUID()),year:Number(g('year','Year',CURRENT_YEAR)),jobUrl:g('jobUrl','JobUrl'),action:g('action','Action'),company:g('company','Company'),role:g('role','Role'),stage:g('stage','Stage','エントリー'),status:g('status','Status','選考中'),updatedAt:g('updatedAt','UpdatedAt'),applied:g('applied','Applied'),nextDate:g('nextDate','NextDate'),nextEvent:g('nextEvent','NextEvent'),nextMode:g('nextMode','NextMode'),contact:g('contact','Contact'),url:g('url','Url'),source:g('source','Source'),priority:g('priority','Priority'),businessInfo:g('businessInfo','BusinessInfo'),location:g('location','Location'),founded:g('founded','Founded'),employees:g('employees','Employees'),capital:g('capital','Capital'),representative:g('representative','Representative'),wikidataId:g('wikidataId','WikidataId'),notes:g('notes','Memo'),history:Array.isArray(raw)?raw.map(h=>({action:h.action??h.Action??'',date:h.date??h.Date??'',stage:h.stage??h.Stage??'',result:h.result??h.Result??'',note:h.note??h.Note??'',mode:h.mode??h.Mode??''})):[]}}function windowsShape(x){return{Extra:x.extra||{},JobUrl:x.jobUrl,Action:x.action,Id:x.id,Year:x.year,Company:x.company,Role:x.role,Stage:x.stage,Status:x.status,Applied:x.applied,NextDate:x.nextDate,NextEvent:x.nextEvent,NextMode:x.nextMode,Contact:x.contact,Url:x.url,Source:x.source,Priority:x.priority,BusinessInfo:x.businessInfo,Location:x.location,Founded:x.founded,Employees:x.employees,Capital:x.capital,Representative:x.representative,WikidataId:x.wikidataId,Memo:x.notes,UpdatedAt:x.updatedAt,History:(x.history||[]).map(h=>({Action:h.action,Date:h.date,Stage:h.stage,Result:h.result,Note:h.note,Mode:h.mode}))}}function open(x){window.begin42?.(x);document.querySelectorAll('#form details').forEach(el=>el.open=false);$('form').reset();document.querySelector('.corp-details').open=false;$('companyCandidates').hidden=true;$('companyCandidates').innerHTML='<option value="">候補を選択してください</option>';$('lookupStatus').textContent='Wikidataの公開情報から候補を検索します。候補を選ぶと登録情報を反映します。';$('recordId').value=x?.id||'';$('modalTitle').textContent=x?'応募情報・選考履歴':'応募を追加';$('deleteBtn').hidden=!x;FIELDS.forEach(k=>$(k).value=x?.[k]||'');$('nextMode').value=x?.nextMode||'';$('source').value=x?x.source:'doda';$('priority').value=x?.priority||'';$('stage').value=x?.stage||'エントリー';$('result').value=x?currentResult(x):'結果待ち';$('eventNote').value='';let hist=x?.history||[];$('history').innerHTML=hist.length?[...hist].map((h,i)=>({h,i})).reverse().sort((a,b)=>b.h.date.localeCompare(a.h.date)).map(({h,i})=>`<div class="history-item"><div>${esc(h.date)}　｜　${esc(h.stage)}　｜　<b>${esc(h.result)}</b>${h.action?' ｜ '+esc(h.action):''}${h.note?'　｜　'+esc(h.note):''}</div><label class="history-mode">この選考の形式<select data-history-mode="${i}"><option value="" ${!h.mode?'selected':''}>未設定</option><option ${h.mode==='対面'?'selected':''}>対面</option><option ${h.mode==='オンライン'?'selected':''}>オンライン</option><option ${h.mode==='電話'?'selected':''}>電話</option><option ${h.mode==='その他'?'selected':''}>その他</option></select></label></div>`).join(''):'まだ履歴はありません。保存時に今回の結果を記録します。';$('modal').classList.add('show');$('company').focus();document.querySelector('#modal .dialog').scrollTop=0}function close(){window.end42?.();$('modal').classList.remove('show')}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}$('addBtn').onclick=()=>open();$('closeBtn').onclick=$('cancelBtn').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};$('yearSelect').onchange=()=>{selectedIds.clear();$('stageAdjustPanel').hidden=true;activeYear=Number($('yearSelect').value)||CURRENT_YEAR;stageOverrides=loadStageSettings(activeYear,CURRENT_YEAR);try{overallOverride=JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-year-'+activeYear)|| (activeYear===CURRENT_YEAR?localStorage.getItem('shukatsu-overall-adjustment-v1'):'null') || 'null')}catch(e){overallOverride=null}render()};$('recoverBackupBtn').onclick=()=>$('fileInput').click();$('recoverSyncBtn').onclick=()=>$('syncBtn')?.click();function deleteApplications(ids){const targets=[...new Set(ids)].map(id=>data.find(a=>a.id===id)).filter(Boolean);if(!targets.length)return toast('削除する応募を選択してください');const names=targets.map(x=>'・'+x.company+' '+(x.role||'')).join('\n');if(!confirm(targets.length+'件を削除します。\n'+names+'\n\nこの端末のゴミ箱から30日間復元できます。よろしいですか？'))return;if(targets.length>=Math.max(3,Math.ceil(data.length*.2))&&!confirm('大量削除を検出しました。自動同期を停止し、管理画面での確認後にクラウドへ反映します。端末から削除しますか？'))return;if(!checkpoint()||!window.trash42?.(targets))return;targets.forEach(x=>localStorage.removeItem('v42-draft-'+x.id));let deleted=[];try{deleted=JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]')}catch(e){}targets.forEach(x=>{if(!deleted.includes(x.id))deleted.push(x.id)});localStorage.setItem('shukatsu-deleted-ids-v1',JSON.stringify(deleted));const idsSet=new Set(targets.map(x=>x.id));data=data.filter(a=>!idsSet.has(a.id));selectedIds.clear();close();save();toast(localStorage.getItem('shukatsu-sync-session-v1')?'削除しました。クラウド反映を確認中です':'削除しました（この端末）')}function deleteApplication(id){deleteApplications([id])}$('deleteBtn').onclick=()=>deleteApplication($('recordId').value);$('search').oninput=render;$('filter').onchange=render;$('sortBy').onchange=()=>{sortKey=$('sortBy').value;render()};$('sortDir').onclick=()=>{sortDesc=!sortDesc;render()};$('form').onsubmit=e=>{e.preventDefault();let id=$('recordId').value,x=data.find(a=>a.id===id),oldStage=x?.stage,oldResult=x?currentResult(x):'';if(id&&!x)return alert('削除済みの応募です');if(x){x=structuredClone(x);document.querySelectorAll('[data-history-mode]').forEach(sel=>x.history[Number(sel.dataset.historyMode)].mode=sel.value)}if(x&&window.history42){
  if(x.updatedAt!==window.editStamp42)return alert('同期中に更新されました。下書きを確認して開き直してください')
  const prev=x.history.at(-1),last=window.history42.at(-1)
  if(last&&prev&&last.stage!==prev.stage)oldStage=last.stage
@@ -165,12 +165,7 @@ $('undoLocal').onclick=()=>{const raw=localStorage.getItem('career-restore');if(
 $('exportBtn').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backup(),null,2)],{type:'application/json'}));a.download='就活管理_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{restore(JSON.parse(await file.text()))}catch{alert('読込に失敗しました')}finally{e.target.value=''}};
 function restore(raw){let records=Array.isArray(raw)?raw:raw.applications;if(!Array.isArray(records))throw Error();let incoming=records.map(normalize).filter(x=>x.company);if(!confirm(incoming.length+'件の応募情報を読み込みます。同じIDは上書きし、付属の集計設定を復元します。よろしいですか？'))return;if(incoming.length!==records.length||incoming.some(x=>typeof x.company!=='string'||x.history.some(h=>typeof h.date!=='string')))throw Error();
 for(const v of Object.values(raw.settings?.overallByYear||{}).concat(raw.settings?.overall||[]))if(Object.values(JSON.parse(v)||{}).some(n=>n!=='manual'&&n!=='auto'&&!Number.isSafeInteger(n)))throw Error()
-if(!checkpoint())return;let map=new Map(data.map(x=>[x.id,x]));incoming.forEach(x=>{if(!map.has(x.id)&&new Set([...JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]'),...JSON.parse(localStorage.getItem('career-known-deleted')||'[]')]).has(x.id)){
-const key='career-recover-'+x.id
-const previous=localStorage.getItem(key)
-x.id=previous&&map.has(previous)?previous:crypto.randomUUID()
-localStorage.setItem(key,x.id)
-}if(map.has(x.id)||!x.updatedAt)x.updatedAt=new Date().toISOString();map.set(x.id,x)});data=[...map.values()];if(raw.settings){const st=raw.settings;refreshSerials(st.serials);if(raw.format==='shukatsu-manager-backup-v2'){
+if(new Set(incoming.map(x=>x.id)).size!==incoming.length||records.some(x=>!x.Id&&!x.id))return alert('IDの重複または欠落があります。復元を停止しました');if(!checkpoint())return;let map=new Map(data.map(x=>[x.id,x]));incoming.forEach(x=>{window.restore46(x,map);if(map.has(x.id)||!x.updatedAt)x.updatedAt=new Date().toISOString();map.set(x.id,x)});data=[...map.values()];if(raw.settings){const st=raw.settings;refreshSerials(st.serials);if(raw.format==='shukatsu-manager-backup-v2'){
  for(const k of Object.keys(localStorage))if(/^shukatsu-(overall-adjustment|stage-overrides)-(year-\d{4}|v1)$/.test(k))localStorage.removeItem(k)
  const state=JSON.parse(st.stageManual||mergeStageSettings({...st.stageByYear,'shukatsu-stage-overrides-v1':st.stage},{},CURRENT_YEAR)||'{}')
  for(const year of Object.keys(JSON.parse(localStorage.getItem(stageSettingsKey)||'{}')))if(!state[year])saveStageSettings(year,CURRENT_YEAR,{});
@@ -219,7 +214,7 @@ function write(k,v){try{localStorage.setItem('v42-'+k,JSON.stringify(v));return 
 const opt=(items,v)=>items.map(k=>'<option '+(k===v?'selected':'')+'>'+esc(k)+'</option>').join('')
 const btn=(id,t)=>'<button type="button" class="btn" id="'+id+'">'+t+'</button>'
 const aside=one('.aside'),stats=one('.stats'),tabs=['ホーム','企業','追加','分析','予定','管理']
-put(one('.grid'),'<section id="home42" class="panel pad42"></section><section id="calendar42" class="panel pad42"></section><section id="tools42" class="panel pad42"><h2>データ管理</h2><p>選択年度の応募を出力</p>'+btn('excel42','Excel')+btn('csv42','CSV')+'<h3>自動バックアップ</h3>端末内に最新8世代。起動・保存・設定変更時。復元は追加と上書きです。<div id="copies42"></div><h3>ゴミ箱</h3>この端末で30日間保管。新しい番号で復元します。<div id="bin42"></div></section>','beforebegin')
+put(one('.grid'),'<section id="home42" class="panel pad42"></section><section id="calendar42" class="panel pad42"></section><section id="tools42" class="panel pad42"><h2>データ管理</h2><p>選択年度の応募を出力</p>'+btn('excel42','Excel')+btn('csv42','CSV')+'<h3>自動バックアップ</h3>端末内に最新8世代。起動・保存・設定変更時。復元は追加と上書きです。<div id="copies42"></div><h3>ゴミ箱</h3>この端末で30日間保管。元の応募番号で復元します。<div id="bin42"></div></section>','beforebegin')
 put(one('.intro'),'<button id="live42"></button>','beforebegin')
 put(document.body,'<nav id="nav42">'+tabs.map((t,i)=>'<button data-tab="'+t+'"><span>'+['⌂','▤','＋','▥','▦','⚙'][i]+'</span>'+t+'</button>').join('')+'</nav>')
 one('.jump').style.display='none'
@@ -235,7 +230,7 @@ function go(t,top=false){
  one('.intro h2').textContent=home?'応募状況':t
  one('.intro p').textContent=home?'数字をタップして登録実績を確認':''
  all('#nav42 button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===t)))
- if(t==='管理'){backups();window.loadCloud44?.()}
+ layout46(t);if(t==='管理'){backups();window.loadCloud44?.()}
  if(calendar)drawCalendar()
  scrollTo(0,top?0:scrolls[t]||0)
 }
@@ -266,10 +261,10 @@ async function backups(){
  const items=bin()
  $('bin42').innerHTML=items.map(({x,at},i)=>'<p>'+esc(x.company)+' ・ '+esc(x.role)+' '+new Date(at).toLocaleDateString()+' '+btn('rev'+i,'復元')+'</p>').join('')||'空です'
  items.forEach(({x},i)=>$('rev'+i).onclick=async()=>{
- if(!confirm(x.company+' を別IDで復元しますか？'))return
+ if(!confirm(x.company+' を元の応募番号で復元しますか？'))return
  if(!bin().some(t=>t.x.id===x.id))return
  $('rev'+i).disabled=true
- const fresh={...x,id:crypto.randomUUID(),updatedAt:new Date().toISOString()}
+ if(data.some(a=>original46(a)===original46(x)))return alert('復元済みです');const fresh={...x,extra:{...get45(x),original:original46(x)},id:crypto.randomUUID(),updatedAt:new Date().toISOString()}
  const attachment=await file('get','job:'+x.id)
  if(attachment)await file('put',attachment,'job:'+fresh.id)
  if(!bin().some(t=>t.x.id===x.id))return
@@ -293,8 +288,8 @@ function draft(){
 function historyUI(){
  const h=window.history42
  $('history').hidden=true
- $('hist42').innerHTML=h.map((a,i)=>({a,i})).sort((a,b)=>b.a.date.localeCompare(a.a.date)||b.i-a.i).map(({a,i})=>'<details data-index="'+i+'"><summary>'+esc([a.date,a.stage,a.result].join(' ・ '))+'</summary>'+['date','stage','result','mode','note','action'].map((k,j)=>'<label>'+['選考日','段階','結果','形式','メモ','次のアクション'][j]+(['stage','result','mode'].includes(k)?'<select data-h="'+k+'">'+opt([...new Set([...(k==='stage'?STAGES:k==='result'?RESULTS:['','対面','オンライン','電話','その他']),a[k]||''])],a[k])+'</select>':'<input data-h="'+k+'" type="'+(j?'text':'date')+'" value="'+esc(a[k])+'">')+'</label>').join('')+'</details>').join('')||'保存時に記録します'
- $('hist42').oninput=e=>{
+ $('hist42').innerHTML=h.map((a,i)=>({a,i})).sort((a,b)=>b.a.date.localeCompare(a.a.date)||b.i-a.i).map(({a,i})=>'<details data-index="'+i+'"><summary>'+esc([a.date,a.stage,a.result].join(' ・ '))+'</summary>'+['date','stage','result','mode','note','action'].map((k,j)=>'<label>'+['選考日','段階','結果','形式','メモ','次のアクション'][j]+(['stage','result','mode'].includes(k)?'<select data-h="'+k+'">'+opt([...new Set([...(k==='stage'?[...STAGES,...flow46($('flow46').value)]:k==='result'?RESULTS:['','対面','オンライン','電話','その他']),a[k]||''])],a[k])+'</select>':'<input data-h="'+k+'" type="'+(j?'text':'date')+'" value="'+esc(a[k])+'">')+'</label>').join('')+'</details>').join('')||'保存時に記録します'
+ hist46();$('hist42').oninput=e=>{
  const i=+e.target.closest('details').dataset.index,k=e.target.dataset.h
  h[i][k]=e.target.value
  if(i===h.length-1&&['stage','result','mode','action'].includes(k))$(k==='mode'?'nextMode':k).value=e.target.value
@@ -307,7 +302,7 @@ window.begin42=x=>{
  $('draft42').textContent='';$('job42').textContent=''
  loadExtra45(x);$('filePreview45').replaceChildren();const d=read(draftKey,null)
  if(d&&confirm('保存中の下書きを再開しますか？')){fields().forEach(el=>{if(el.id!=='recordId'&&Object.hasOwn(d.values,el.id))el.value=d.values[el.id]});window.history42=d.h;if(d.plans)setPlans45(d.plans)}
- historyUI()
+ stage46(d&&$('stage').value?$('stage').value:x?.stage||'エントリー');historyUI()
  if(x){const f=await file('get','job:'+x.id);if(f&&editId===x.id){preview45(f,$('filePreview45'));$('job42').innerHTML=btn('getJob','求人票を保存');$('getJob').onclick=()=>download(f,f.name)}}
  })
 }
@@ -351,7 +346,7 @@ $('compare42').onclick=()=>{
 const elapsed=d=>d?Math.floor((Date.parse(day())-Date.parse(d))/ms):NaN
 function drawCalendar(){
  const [y,m]=month.split('-').map(Number),start=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate()
- const plans=report42.yearData.flatMap(plans45).filter(x=>x.nextDate.startsWith(month)).sort(order45)
+ const plans=data.flatMap(plans45).filter(x=>x.nextDate.startsWith(month)).sort(order45)
  const list=items=>items.map(x=>'<button class="btn" data-plan="'+esc(x.id)+'">'+planLabel(x)+' '+esc(x.company)+' ・ '+esc(x.stage)+' '+esc(x.status)+'</button>'+meet45(x)).join('')||'予定なし'
  $('calendar42').innerHTML=btn('prev42','‹ 前月')+' <b>'+month+'</b> '+btn('next42','翌月 ›')+btn('today42','今月')+'<div class="cal">'+[...'日月火水木金土'].map(t=>'<b>'+t+'</b>').join('')+'<i></i>'.repeat(start)+Array.from({length:last},(_,i)=>{
  const d=month+'-'+String(i+1).padStart(2,'0'),n=plans.filter(x=>x.nextDate===d).length
@@ -406,7 +401,7 @@ function details44(x){
   try{save()}catch(err){data=prior;render();return alert('保存できませんでした。端末の空き容量を確認してください')}
   details44(next)
  }
- detail45(x);if(!dlg.open)dlg.showModal()
+ detail45(x);flowView46(x);if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0
 }
 function cards44(){
@@ -472,7 +467,7 @@ window.after42=()=>{
  const funnel=[groups.length,...[1,3,4,5,6].map(i=>outcomes.filter(o=>o.slice(i).some(Boolean)).length),groups.filter(g=>g.some(x=>x.status==='内定')).length]
  for(let i=0;i<funnel.length-1;i++)funnel[i]=groups.filter((g,j)=>g.some(x=>x.status==='内定')||outcomes[j].slice([0,1,3,4,5,6][i]).some(Boolean)).length
  $('funnel42').innerHTML='<h3>選考ファネル</h3><p>各段階以降に到達した企業。途中の段階を省略した企業も含みます。</p>'+funnel.map((n,i)=>'<div class="bar42">'+['応募','書類以降','一次以降','二次以降','三次以降','最終面接','内定'][i]+' '+n+'社<i style="width:'+100*n/Math.max(1,groups.length)+'%"></i></div>').join('')
- cards44();draw45();if(page==='予定')drawCalendar()
+ cards44();draw45();refresh46();if(page==='予定')drawCalendar()
 }
 
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -509,13 +504,14 @@ for(const k in profile45)$('pref'+k).value=preferences()[k]??''
 $('savePrefs').onclick=()=>{
  const v={}
  for(const k in profile45){const el=$('pref'+k);if(!el.reportValidity())return;v[k]=el.value}
- if(write('preferences45',v)){render();toast('希望条件を保存しました')}
+ write('weights46',Object.fromEntries(Object.keys(profile45).map(k=>[k,+$('wt'+k).value])));if(write('preferences45',v)){render();toast('希望条件を保存しました')}
 }
 function score45(x){
  const p=preferences(),e=get45(x),set=Object.keys(profile45).filter(k=>p[k]),known=set.filter(k=>e[k]!=null&&e[k]!=='')
  if(!known.length)return set.length?'条件未入力':'希望未設定'
- const ok=known.filter(k=>k==='overtime'?+e[k]<=+p[k]:+e[k]>=+p[k]).length
- return Math.round(100*ok/known.length)+'%（判定 '+known.length+'/'+set.length+'項目）'
+ const w=weights46(),sum=a=>a.reduce((n,k)=>n+(w[k]||1),0)
+ const ok=known.filter(k=>k==='overtime'?+e[k]<=+p[k]:+e[k]>=+p[k])
+ return Math.round(100*sum(ok)/sum(known))+'%（判定 '+known.length+'/'+set.length+'項目）'
 }
 $('sync45now').onclick=()=>$(localStorage.getItem('shukatsu-sync-session-v1')?'syncNow':'syncBtn').click()
 $('update45').onclick=async()=>{
@@ -535,7 +531,7 @@ function addPlan45(p={}){
 $('addPlan45').onclick=()=>{addPlan45();draft()}
 function readPlans45(){return all('.plan45').map(row=>Object.fromEntries([...row.querySelectorAll('input')].map(el=>[el.dataset.planfield,el.value.trim()])) )}
 function setPlans45(plans){$('morePlans45').replaceChildren();(plans||[]).forEach(addPlan45)}
-const keys45=[...Object.keys(extras),'start45','end45','link45']
+const keys45=['industry','flow46',...Object.keys(extras),'start45','end45','link45']
 function loadExtra45(x){for(const k of keys45)$(k).value=get45(x)[k]??'';setPlans45(get45(x).plans)}
 window.apply45=x=>{
  const e={...get45(x),plans:readPlans45()}
@@ -543,6 +539,12 @@ window.apply45=x=>{
  for(const p of [{date:$('nextDate').value,start:e.start45,end:e.end45,url:e.link45},...e.plans]){
  if(!p.date&&(p.start||p.end||p.url)){alert('予定日を入力してください');return false}
  if(p.end&&(!p.start||p.end<=p.start)){alert('開始と終了の時刻を確認してください');return false}
+ }
+ const changed=JSON.stringify([x.nextDate,x.extra?.plans,x.extra?.start45,x.extra?.end45])!==JSON.stringify([$('nextDate').value,e.plans,e.start45,e.end45])
+ if(changed&&!['辞退','不合格'].includes($('result').value)){
+ const own=plans45({...x,extra:e,nextDate:$('nextDate').value}).filter(p=>p.clock)
+ const others=allPlans46().filter(p=>p.clock&&p.id!==x.id)
+ if(own.some((p,i)=>others.concat(own.slice(i+1)).some(o=>moment46(p)<end46(o)&&moment46(o)<end46(p)))&&!confirm('別の予定と時間が重なります。このまま保存しますか？'))return false
  }
  x.extra=e;return true
 }
@@ -556,7 +558,7 @@ window.plans45=plans45;window.order45=order45
 function planLabel(x){return [x.nextDate,x.clock,x.nextEvent,x.nextMode].filter(Boolean).map(esc).join(' ・ ')}
 function meet45(x){return safeLink(x.meet,'面接に参加')}
 window.meet45=meet45
-const compare45={...extras,match45:'希望一致率',location:'所在地',employees:'従業員数',contact:'連絡先'}
+const compare45={industry:'業界',flow46:'選考フロー',...extras,match45:'希望一致率',location:'所在地',employees:'従業員数',contact:'連絡先'}
 function value45(x,k){return k==='match45'?score45(x):get45(x)[k]??x[k]??''}
 function compareRows45(rows){
  return Object.entries({company:'企業名',...compare45}).map(([k,t])=>{
@@ -677,14 +679,269 @@ function export45(){
 
 
 
+
+const section46=(id,title,h)=>'<section class="block45" id="'+id+'"><h3>'+title+'</h3>'+h+'</section>'
+put($('tools42'),section46('safety46','同期の保護','<p>前回から20%以上かつ3件以上の減少、または全件の減少で同期を一時停止します。</p><div id="alerts46">確認待ちはありません</div>'),'afterbegin')
+const retry46=()=>$('syncNow').click()
+window.clear46=()=>{$('alerts46').textContent='確認待ちはありません'}
+window.pause46=(why,signature)=>{
+ $('alerts46').innerHTML='<p>'+esc(why)+'</p>'+btn('allow46','内容を確認して再同期')
+ $('allow46').onclick=()=>{
+ if(confirm(why+'。削除待ちも反映します。続行しますか？')&&checkpoint()){localStorage.setItem('allow46',JSON.stringify(signature));retry46()}
+ }
+}
+window.conflict46=items=>{
+ const host=$('alerts46')
+ host.innerHTML='<p>変更が競合しています。残す内容を選択してください。</p>'
+ items.forEach(({item,remote,version},i)=>{
+ const id=(item||remote).id
+ const summary=x=>x?esc([x.company,x.role,x.stage,x.status,x.notes,x.updatedAt].filter(Boolean).join(' ・ ')):'削除'
+ put(host,'<div class="block45"><p>端末　'+summary(item)+'</p><p>クラウド　'+summary(remote)+'</p><details><summary>全項目を確認</summary><pre>'+esc(JSON.stringify({端末:item,クラウド:remote},null,2))+'</pre></details>'+btn('local46'+i,!remote?'別番号で保存':item?'端末を採用':'削除を確定')+btn('remote46'+i,remote?'クラウドを採用':'クラウドの削除を採用')+'</div>')
+ function resolve(local){
+ if(!confirm('選択した内容を反映しますか？')||!checkpoint())return
+ if(!remote){
+ data=data.filter(x=>x.id!==id)
+ if(local)data.push({...item,id:crypto.randomUUID(),updatedAt:new Date().toISOString()})
+ save()
+ }else if(!item&&!local){
+ localStorage.setItem('shukatsu-deleted-ids-v1',JSON.stringify(JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]').filter(k=>k!==id)))
+ }else localStorage.setItem('resolve46-'+id,JSON.stringify({use:local?(item?'local':'delete'):'remote',version,local:item?.updatedAt}))
+ retry46()
+ }
+ $('local46'+i).onclick=()=>resolve(true);$('remote46'+i).onclick=()=>resolve(false)
+ })
+}
+put($('tools42'),section46('filesPanel46','クラウド添付ファイル','<p>ログイン中の本人用。PDF・PNG・JPEG、各10MBまで。応募を削除しても添付はここに残ります。</p><select id="owner46"></select><input id="upload46" type="file" accept="application/pdf,image/png,image/jpeg">'+btn('send46','ファイルを保存')+btn('existing46','端末の求人票を保存')+btn('list46','一覧を更新')+'<div id="files46"></div>'))
+function owners46(){
+ const o=$('owner46'),old=o.value
+ o.innerHTML='<option value="">応募を選択</option>'+data.map(x=>'<option value="'+esc(x.id)+'">'+serial(x)+' '+esc(x.company)+'</option>').join('')
+ o.value=old
+}
+function owner46(){const x=data.find(x=>x.id===$('owner46').value);if(!x)throw Error('応募を選択してください');return x}
+async function fileList46(){
+ const list=$('files46')
+ list.textContent='取得中…'
+ try{
+ const files=await files46('list')
+ list.textContent=files.length?'':'添付はありません'
+ files.forEach((f,i)=>{
+ const owner=data.find(x=>x.id===f.application_id||x.extra?.original===f.application_id)
+ put(list,'<p>'+esc(owner?serial(owner)+' '+owner.company:'元の応募なし')+' ・ '+esc(f.filename)+' '+btn('dl46'+i,'保存')+btn('del46'+i,'削除')+'</p>')
+ $('dl46'+i).onclick=async()=>{try{
+ const a=await files46('get',f.id)
+ const bytes=Uint8Array.from(atob(a.content),c=>c.charCodeAt(0))
+ download(new Blob([bytes],{type:a.mime}),a.filename)
+ }catch(e){alert(e.message)}}
+ $('del46'+i).onclick=async()=>{if(confirm(f.filename+' をクラウドから完全削除しますか？'))try{await files46('remove',f.id);fileList46()}catch(e){alert(e.message)}}
+ })
+ }catch(e){list.textContent=e.message}
+}
+$('list46').onclick=fileList46
+for(const id of ['send46','existing46'])$(id).onclick=async()=>{
+ try{
+ const x=owner46(),f=id==='send46'?$('upload46').files[0]:await file('get','job:'+x.id)
+ if(!f||!['application/pdf','image/png','image/jpeg'].includes(f.type)||f.size>10485760||!f.size)throw Error('対象のファイルと容量を確認してください')
+ $(id).disabled=true
+ const content=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(f)})
+ await files46('put',null,{id:crypto.randomUUID(),application_id:x.id,filename:f.name,mime:f.type,content})
+ $('upload46').value='';await fileList46()
+ }catch(e){alert(e.message)}finally{$(id).disabled=false}
+}
+function original46(x){return x.extra?.original||x.id}
+window.restore46=(x,map)=>{
+ const original=original46(x)
+ const existing=map.get(x.id)||[...map.values()].find(a=>original46(a)===original)
+ if(existing){x.id=existing.id;if(existing.id!==original)x.extra={...x.extra,original};return}
+ const gone=new Set([...JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]'),...JSON.parse(localStorage.getItem('career-known-deleted')||'[]')])
+ if(gone.has(x.id)){x.id=crypto.randomUUID();x.extra={...x.extra,original}}
+}
+put($('more42'),'<details class="batch46"><summary>選択中の応募を一括編集・企業統合</summary><p>入力した項目だけを変更します。企業統合は応募と履歴を残して企業数をまとめます。</p><input id="industryBatch" placeholder="業界"><input id="sourceBatch" placeholder="応募媒体"><select id="rankBatch"><option value="">志望度を維持</option>'+opt(['高','中','低'])+'</select><select id="statusBatch"><option value="">選考結果を維持</option>'+opt(RESULTS)+'</select>'+btn('batch46','一括変更')+btn('merge46','同一企業として統合')+btn('split46','統合を解除')+'</details>')
+for(const mode of ['batch46','merge46','split46'])$(mode).onclick=()=>{
+ const rows=report42.list.filter(x=>selectedIds.has(x.id))
+ if(rows.length<(mode==='merge46'?2:1))return toast('対象の応募を選択してください')
+ const source=$('sourceBatch').value.trim(),industry=$('industryBatch').value.trim(),priority=$('rankBatch').value,result=$('statusBatch').value
+ if(mode==='batch46'&&!source&&!priority&&!result&&!industry)return toast('変更項目を入力してください')
+ const keys=new Set(rows.map(companyKey))
+ const targets=mode==='merge46'?report42.yearData.filter(x=>keys.has(companyKey(x))):rows
+ if(!confirm($(mode).textContent+'　'+targets.length+'件\n'+targets.map(x=>serial(x)+' '+x.company).join('\n'))||!checkpoint())return
+ const group=crypto.randomUUID(),stamp=new Date().toISOString()
+ data=data.map(x=>{
+ if(!targets.includes(x))return x
+ const a=structuredClone(x);a.extra??={};a.updatedAt=stamp
+ if(mode==='merge46')a.extra.group=group
+ else if(mode==='split46')delete a.extra.group
+ else{
+ if(source)a.source=source
+ if(priority)a.priority=priority
+ if(industry)a.extra.industry=industry
+ if(result&&result!==currentResult(a)){
+ a.status=TERMINAL.includes(result)?result:'選考中'
+ a.history.push({stage:a.stage,date:day(),result,mode:a.nextMode||'',note:'一括更新',action:a.action||''})
+ }}
+ return a
+ })
+ selectedIds.clear();for(const k of ['sourceBatch','industryBatch','rankBatch','statusBatch'])$(k).value=''
+ save();toast('更新しました')
+}
+
+
+
+put($('calendar42'),section46('events46','全年度の予定・通知','<p>予定時刻は日本時間。終了した応募は通知対象外です。画面を閉じている間の通知にはカレンダー登録をご利用ください。</p><select id="lead46"><option value="0">事前通知なし</option><option value="15">15分前</option><option value="60">1時間前</option><option value="1440">前日</option></select>'+btn('notify46','ブラウザ通知を許可')+'<div id="warn46"></div><div id="agenda46"></div>'),'afterend')
+$('lead46').value=String(read('lead46',60))
+$('lead46').onchange=()=>{write('lead46',+$('lead46').value);reminders46()}
+$('notify46').onclick=async()=>{
+ try{if(!('Notification'in window))throw Error()
+ const status=await Notification.requestPermission()
+ alert(status==='granted'?'アプリを開いている間に通知します':'通知が許可されていません。端末設定をご確認ください')
+ }catch{alert('この環境ではブラウザ通知を使用できません。カレンダーに追加してください。')}
+}
+const pad46=n=>String(n).padStart(2,'0')
+function moment46(p){return Date.parse(p.nextDate+'T'+(p.clock?.split('〜')[0]||'09:00')+':00+09:00')}
+function end46(p){return p.clock?.includes('〜')?Date.parse(p.nextDate+'T'+p.clock.split('〜')[1]+':00+09:00'):moment46(p)+3600000}
+const utc46=t=>new Date(t).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+function calendar46(p,google){
+ const summary=p.company+' ・ '+(p.nextEvent||p.stage),description=[p.nextMode,p.meet,p.action].filter(Boolean).join('\n')
+ const date=utc46(moment46(p)),end=utc46(end46(p))
+ if(google){
+ const url=new URL('https://calendar.google.com/calendar/render')
+ url.search=new URLSearchParams({action:'TEMPLATE',text:summary,dates:date+'/'+end,details:description})
+ const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.click();return
+ }
+ const escICS=s=>String(s).replaceAll('\\','\\\\').replace(/\r?\n|\r/g,'\\n').replace(/[,;]/g,c=>'\\'+c)
+ const lead=+$('lead46').value
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Career Tracker//Schedule//JA','BEGIN:VEVENT','UID:'+p.id+'-'+date+'-'+p.slot46+'@career.local','DTSTAMP:'+utc46(Date.now()),'DTSTART:'+date,'DTEND:'+end,'SUMMARY:'+escICS(summary),'DESCRIPTION:'+escICS(description)]
+ if(lead)lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escICS(summary),'TRIGGER:-PT'+lead+'M','END:VALARM')
+ lines.push('END:VEVENT','END:VCALENDAR')
+ const folded=lines.map(line=>{let len=0,out='';for(const c of line){const n=new TextEncoder().encode(c).length;if(len+n>74){out+='\r\n ';len=1}len+=n;out+=c}return out}).join('\r\n')
+ download(new Blob([folded+'\r\n'],{type:'text/calendar;charset=utf-8'}),'予定-'+p.nextDate+'.ics')
+}
+function allPlans46(){
+ return data.filter(x=>!['不合格','辞退'].includes(x.status)).flatMap(x=>plans45(x).map((p,i)=>({...p,slot46:i}))).filter(p=>Number.isFinite(moment46(p))).sort((a,b)=>moment46(a)-moment46(b))
+}
+function reminders46(){
+ const lead=+$('lead46').value
+ if(!lead)return
+ for(const p of allPlans46()){
+ const diff=moment46(p)-Date.now(),key='reminder-'+p.id+'-'+moment46(p)+'-'+p.slot46+'-'+lead
+ if(diff<0||diff>lead*60000||read(key,false))continue
+ const t=p.company+'　'+p.nextDate+' '+(p.clock||'09:00')+' '+(p.nextEvent||p.stage)
+ if('Notification'in window&&Notification.permission==='granted'){
+ try{new Notification('予定のお知らせ',{body:t})}catch{navigator.serviceWorker?.ready.then(reg=>reg.showNotification('予定のお知らせ',{body:t})).catch(()=>{})}
+ }
+ toast(t);write(key,true)
+ }
+}
+function agenda46(){
+ const plans=allPlans46().filter(p=>p.nextDate>=day()),clash=new Set()
+ plans.forEach((a,i)=>{if(!a.clock)return
+ for(let j=i+1;j<plans.length&&moment46(plans[j])<end46(a);j++)if(plans[j].clock){clash.add(i);clash.add(j)}})
+ $('warn46').innerHTML='<p>時刻なしは通知・カレンダー登録時に9時開始、終了未設定は1時間とします。</p><b>時間の重複 '+clash.size+'件</b>'
+ $('agenda46').innerHTML=plans.map((p,i)=>'<div class="plan46"><b>'+esc(p.company)+' ・ '+p.year+'年度</b><p>'+planLabel(p)+' '+meet45(p)+'</p>'+(clash.has(i)?'<strong>予定が重複しています</strong><br>':'')+btn('ics'+i,'iPhone用 .ics')+btn('google'+i,'Googleに追加')+'</div>').join('')||'直近の予定はありません'
+ plans.forEach((p,i)=>{$('ics'+i).onclick=()=>calendar46(p,false);$('google'+i).onclick=()=>calendar46(p,true)})
+ const lead=+$('lead46').value
+ $('notice46').textContent=plans.filter(p=>moment46(p)>=Date.now()&&moment46(p)-Date.now()<=lead*60000).map(p=>'まもなく '+p.company+' '+(p.clock||'09:00')).join(' ・ ')
+}
+put($('live42'),'<div id="notice46" role="status"></div>','afterend')
+setInterval(()=>{reminders46();agenda46()},60000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){reminders46();agenda46()}})
+put($('stage').parentElement,'<details class="field full block45"><summary>業界・企業別の選考フロー</summary><label>業界<input id="industry" placeholder="例：情報通信"></label><label>選考の順番（改行または → で区切る）<textarea id="flow46" placeholder="書類選考 → 一次面接 → 最終面接"></textarea></label><small>独自の段階も入力できます。全体の段階別集計は標準の段階名を使用します。</small></details>','afterend')
+function flow46(s){return [...new Set((s||'').split(/[\n→＞>、]/).map(v=>v.trim()).filter(Boolean))]}
+function stage46(value){
+ const items=flow46($('flow46').value)
+ $('stage').innerHTML=opt([...new Set([...items,...STAGES,...(value?[value]:[])])],value)
+}
+$('flow46').onchange=()=>stage46($('stage').value)
+put($('hist42'),btn('addHist46','過去の履歴を追加'),'beforebegin')
+$('addHist46').onclick=()=>{
+ const h=window.history42
+ const entry={date:day(),stage:$('stage').value,result:'結果待ち',mode:'',note:'',action:''}
+ h.unshift(entry);historyUI();one('#hist42 [data-index="0"]').open=true;draft()
+}
+function hist46(){
+ all('#hist42 details').forEach(d=>{
+ const i=Number(d.dataset.index)
+ put(d,btn('rmHist'+i,'この履歴を削除'))
+ $('rmHist'+i).onclick=()=>{
+ if(!confirm('履歴を外しますか？ 編集画面で保存すると確定します。'))return
+ const h=window.history42;h.splice(i,1)
+ if(i===h.length&&h.length){stage46(h.at(-1).stage);$('result').value=h.at(-1).result;$('nextMode').value=h.at(-1).mode||'';$('action').value=h.at(-1).action||''}
+ historyUI();draft()
+ }
+ })
+}
+function flowView46(x){
+ const group=get45(x).group,others=group?data.filter(a=>a.extra?.group===group&&a.id!==x.id):[]
+ const steps=flow46(get45(x).flow46)
+ put(one('#detailContent footer'),(steps.length?'<div class="block45"><b>選考フロー</b><p>'+steps.map(t=>t===x.stage?'<strong>【'+esc(t)+'】</strong>':esc(t)).join(' → ')+'</p></div>':'')+(others.length?'<p>統合先の応募　'+others.map(a=>esc(serial(a)+' '+a.company)).join(' ・ ')+'</p>':''),'beforebegin')
+}
+
+
+
+const homeItems={stats:'集計カード',home42:'今日の予定・結果待ち',overview:'全体集計',schedule:'今後の予定'}
+const homeNode=k=>k==='stats'?stats:k==='home42'?$('home42'):$(k).closest('section')
+const homeSaved=read('home46',{})
+put($('tools42'),section46('homePrefs46','ホームの表示設定',Object.entries(homeItems).map(([k,t])=>'<label><input type="checkbox" id="visible'+k+'" '+(homeSaved[k]===false?'':'checked')+'>'+t+'</label>').join('')+btn('saveHome46','表示を保存')))
+$('saveHome46').onclick=()=>{
+ for(const k in homeItems)homeSaved[k]=$('visible'+k).checked
+ if(!Object.values(homeSaved).some(Boolean))return alert('1つ以上選択してください')
+ write('home46',homeSaved);toast('ホーム表示を保存しました')
+}
+function layout46(t){
+ $('events46').hidden=t!=='予定'
+ if(t==='ホーム')for(const k in homeItems)homeNode(k).hidden=homeSaved[k]===false
+}
+const weights46=()=>read('weights46',{})
+put($('savePrefs'),'<h4>希望条件の重要度（1〜5）</h4>'+Object.entries(profile45).map(([k,t])=>'<label>'+t+'<select id="wt'+k+'">'+opt(['1','2','3','4','5'],String(weights46()[k]||1))+'</select></label>').join(''),'beforebegin')
+put($('analysisSummary'),section46('analysis46','業界・職種と選考日数','<select id="by46"><option value="industry">業界別</option><option value="role">職種別</option></select><select id="stageStats46">'+opt(STAGES,'書類選考')+'</select><div id="rates46"></div><div id="durations46"></div>')+section46('monthly46','月間活動レポート','<input type="month" id="reportMonth46" value="'+day().slice(0,7)+'">'+btn('pdf46','印刷・PDF保存')+'<div id="monthlyBody46"></div>'),'afterend')
+put(document.body,'<article id="print46" hidden></article>')
+$('pdf46').onclick=()=>{
+ $('print46').innerHTML='<h1>就活活動レポート</h1><h2>'+esc($('reportMonth46').value)+'</h2>'+$('monthlyBody46').innerHTML
+ window.print()
+}
+function monthly46(){
+ const m=$('reportMonth46').value
+ if(!m)return
+ const rows=data.filter(x=>x.applied?.startsWith(m)),events=data.flatMap(x=>x.history.filter(h=>h.date?.startsWith(m)).map(h=>({...h,name:x.company}))).sort((a,b)=>a.date.localeCompare(b.date))
+ const planned=allPlans46().filter(p=>p.nextDate.startsWith(m))
+ $('monthlyBody46').innerHTML='<p>全年度の登録実績 ・ 応募 '+rows.length+'件 / '+new Set(rows.map(companyKey)).size+'社</p><p>通過記録 '+events.filter(h=>h.result==='通過').length+'件 ・ 内定記録 '+events.filter(h=>h.result==='内定').length+'件 ・ 不合格記録 '+events.filter(h=>h.result==='不合格').length+'件</p><h4>応募</h4>'+rows.map(x=>'<p>'+esc([x.applied,x.company,x.role,x.source].join('　'))+'</p>').join('')+'<h4>選考履歴</h4>'+events.map(h=>'<p>'+esc([h.date,h.name,h.stage,h.result].join('　'))+'</p>').join('')+'<h4>登録予定（終了応募を除く）</h4>'+planned.map(p=>'<p>'+esc(p.company)+' '+planLabel(p)+'</p>').join('')
+}
+function analytics46(){
+ const rows=report42.yearData,k=$('by46').value,s=STAGES.indexOf($('stageStats46').value),buckets=new Map()
+ for(const x of rows){
+ const name=(k==='role'?x.role:x.extra?.industry)||'未設定'
+ if(!buckets.has(name))buckets.set(name,new Map())
+ const group=buckets.get(name),key=companyKey(x)
+ if(!group.has(key))group.set(key,[])
+ group.get(key).push(x)
+ }
+ $('rates46').innerHTML=[...buckets].map(([name,g])=>{
+ const states=[...g.values()].map(items=>report42.eval46(items)[s])
+ const p=states.filter(v=>v==='pass').length,n=p+states.filter(v=>v==='fail').length
+ return '<p>'+esc(name)+' ・ '+g.size+'社　'+(n?(100*p/n).toFixed(1)+'%（'+p+'/'+n+'社）':'判明なし')+'</p>'
+ }).join('')+'<small>実績のみ。通過・不合格が判明した企業を分母とします。</small>'
+ const duration=[],wait=[]
+ for(const x of rows){
+ const last=x.history.at(-1)
+ if(!last)continue
+ if(TERMINAL.includes(x.status)&&last.result===x.status&&x.applied&&last.date>=x.applied)duration.push(elapsed(x.applied)-elapsed(last.date))
+ if(x.status==='選考中'&&currentResult(x)==='結果待ち'&&elapsed(last.date)>=0)wait.push(elapsed(last.date))
+ }
+ const avg=v=>v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)+'日（'+v.length+'件）':'対象なし'
+ $('durations46').innerHTML='<h4>平均日数</h4><p>応募から選考終了まで　'+avg(duration)+'</p><p>現在の結果待ち　'+avg(wait)+'</p><small>終了は内定・不合格・辞退。結果待ちは最新の履歴日から本日まで。日付不足は除外。</small>'
+}
+$('by46').onchange=$('stageStats46').onchange=analytics46
+$('reportMonth46').onchange=monthly46
+function refresh46(){owners46();agenda46();monthly46();analytics46();layout46(page)}
+
+
 function syncLabel(){
  const status=$('syncMessage')?.textContent||''
- $('live42').textContent='● '+(!navigator.onLine?'オフライン':!localStorage.getItem('shukatsu-sync-session-v1')?'端末保存':status||'同期確認中')+'　/　v45'
+ $('live42').textContent='● '+(!navigator.onLine?'オフライン':!localStorage.getItem('shukatsu-sync-session-v1')?'端末保存':status||'同期確認中')+'　/　v46'
 }
 $('live42').onclick=()=>$('syncBtn').click()
 if($('syncMessage'))new MutationObserver(syncLabel).observe($('syncMessage'),{childList:true,subtree:true})
 window.addEventListener('online',syncLabel);window.addEventListener('offline',syncLabel)
-one('.wrap').insertBefore($('home42'),stats);syncLabel();render();go('ホーム');snapshot42('起動')
+one('.wrap').insertBefore($('home42'),stats);syncLabel();render();go('ホーム');reminders46();snapshot42('起動')
 })()
 
 </script><style>body .grid>* ,body .form *, .filters>*,.aside>*{min-width:0}
@@ -828,6 +1085,18 @@ body #detail44 .pair44{grid-template-columns:minmax(70px,30%) minmax(0,1fr)}
 @media(min-width:780px){#tools42 .block45 label{display:inline-grid;width:30%;margin-right:2%}}
 
 #quickReason45{width:100%;font-size:16px;padding:8px;border:1px solid var(--line);background:var(--control);color:var(--ink);border-radius:9px}
+</style><style>
+.batch46{flex:1 0 100%;min-width:0}
+body :is(.batch46,.block45) :is(select,input:not([type=checkbox])){width:100%;min-width:0;max-width:100%;font-size:16px;padding:8px;background:var(--control);color:var(--ink);border-radius:8px;border:1px solid var(--line);margin:4px 0}
+#homePrefs46 label{display:flex;align-items:center}
+#alerts46 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:15rem;overflow:auto}
+#notice46,.plan46 strong{color:var(--red);font-weight:700}
+.plan46{padding:12px 0;border-top:1px solid var(--line)}
+.plan46 p{margin:6px 0}
+#events46{background:var(--card);margin:10px 0}
+#monthlyBody46{max-height:320px;overflow:auto;font-size:13px}
+@media print{body>*:not(#print46){display:none!important}body #print46[hidden]{display:block!important;color:black;background:white;font-size:11pt}#print46 p{break-inside:avoid}body{background:white!important;padding:0!important}}
+
 </style></body></html>
 
 

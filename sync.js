@@ -75,17 +75,109 @@ window.loadCloud44=async()=>{
 }
 
 
-async function sync(){if(busy){again=true;return}if(!session?.access_token)return;busy=true;try{const s=await access();msg('同期しています…');let cloudWarning='';try{await archive44(s)}catch(e){cloudWarning=' バックアップ失敗: '+e.message;archiveState(cloudWarning)}const deletedAtStart=localStorage.getItem('shukatsu-deleted-ids-v1');let deleted=[];try{deleted=JSON.parse(deletedAtStart||'[]')}catch(e){}if(deleted.length)await req('/rest/v1/application_deletions?on_conflict=id',{method:'POST',token:s.access_token,body:deleted.map(id=>({id})),prefer:'resolution=ignore-duplicates,return=minimal'});const cloudDeleted=await req('/rest/v1/application_deletions?select=id',{token:s.access_token});const deletedSet=new Set([...(deleted||[]),...(cloudDeleted||[]).map(x=>x.id)]);
-const markers=[...deletedSet];localStorage.setItem('career-known-deleted',JSON.stringify(markers));
-for(let offset=0;offset<markers.length;offset+=80){
- const ids=markers.slice(offset,offset+80)
- if(ids.some(id=>!/^[a-f0-9-]{36}$/i.test(id)))throw Error('削除対象IDの形式を確認してください')
- const query='id=in.('+ids.join(',')+')'
- await req('/rest/v1/applications?'+query,{method:'DELETE',token:s.access_token,prefer:'return=minimal'})
- const remaining=await req('/rest/v1/applications?select=id&'+query,{token:s.access_token})
- if(remaining.length)throw Error('削除を確認できません。同期を再試行してください')
+
+const ownerKey='career-sync-owner46'
+const stable46=x=>JSON.stringify(windowsShape({...x,updatedAt:''}))
+async function fetch46(table,fields,token){
+ const rows=[]
+ for(let offset=0;;offset+=250){
+ const part=await req('/rest/v1/'+table+'?select='+fields+'&order=id.asc&limit=250&offset='+offset,{token})
+ rows.push(...part)
+ if(part.length<250)return rows
+ }
 }
-const remote=await req('/rest/v1/applications?select=id,payload,updated_at',{token:s.access_token}),byId=new Map((remote||[]).filter(row=>!deletedSet.has(row.id)).map(row=>[row.id,row])),upload=[];for(const item of data)if(!item.updatedAt)item.updatedAt=new Date().toISOString();const localAtStart=JSON.stringify(data);for(const item of data){if(deletedSet.has(item.id))continue;if(!item.updatedAt)item.updatedAt=new Date().toISOString();const r=byId.get(item.id),lt=Date.parse(item.updatedAt)||0,rt=r?Date.parse(r.updated_at)||0:0;if(!r||lt>rt)upload.push({id:item.id,payload:windowsShape(item),updated_at:item.updatedAt})}if(upload.length)await req('/rest/v1/applications?on_conflict=id',{method:'POST',token:s.access_token,body:upload,prefer:'resolution=merge-duplicates,return=minimal'});const latest=await req('/rest/v1/applications?select=id,payload,updated_at',{token:s.access_token});if(JSON.stringify(data)!==localAtStart||localStorage.getItem('shukatsu-deleted-ids-v1')!==deletedAtStart){again=true;return}const merged=new Map();for(const row of latest||[])if(!deletedSet.has(row.id)&&row.payload)merged.set(row.id,{...normalize({...row.payload,id:row.id}),updatedAt:row.updated_at});for(const item of data)if(!deletedSet.has(item.id)&&!merged.has(item.id))merged.set(item.id,item);if(JSON.stringify(data)!==JSON.stringify([...merged.values()])&&data.length)window.snapshot42?.('同期前');data=[...merged.values()];localStorage.setItem('shukatsu-manager-v2',JSON.stringify(data));if(deleted.length)localStorage.removeItem('shukatsu-deleted-ids-v1');render();let settingsWarning='';try{await syncSettings(s)}catch(e){settingsWarning=' 応募データは同期しましたが、設定同期に失敗: '+e.message+'（最新schema SQLの実行を確認）'}window.snapshot42?.('同期後');try{await archive44(s);cloudWarning=''}catch(e){cloudWarning=' バックアップ失敗: '+e.message;archiveState(cloudWarning)}settingsWarning+=cloudWarning;localStorage.setItem('v42-sync-info',JSON.stringify({at:Date.now(),count:latest.length,sent:upload.length,note:settingsWarning||'設定・バックアップ正常'}));window.diagnose45?.();msg('同期しました · '+data.length+'件'+settingsWarning+' · '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}));setHint(settingsWarning?'応募データ同期済み · 設定同期エラー。Supabaseのschema SQLを確認してください':'クラウド同期済み · 企業情報・選考履歴・手動集計・配色設定を共有しています');}catch(e){msg('同期できませんでした: '+e.message);setHint('同期エラー · '+e.message+' · 端末内のデータは保持されています')}finally{busy=false;let pending=[];try{pending=JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]')}catch(e){}if(again){again=false;setTimeout(sync,700)}}}
-button.onclick=()=>{document.getElementById('syncUrl').value=cfg.url||'';document.getElementById('syncKey').value=cfg.key||'';modal.classList.add('show');msg(session?'ログイン済み':'未ログイン')};document.getElementById('syncClose').onclick=()=>modal.classList.remove('show');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};document.getElementById('syncSaveConfig').onclick=()=>setCfg();document.getElementById('syncForm').onsubmit=async e=>{e.preventDefault();if(!setCfg())return;try{msg('ログインしています…');const r=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:document.getElementById('syncEmail').value.trim(),password:document.getElementById('syncPassword').value}});session={...r,expires_at:Date.now()+(r.expires_in||3600)*1000};localStorage.setItem(SESSION_KEY,JSON.stringify(session));await sync()}catch(err){msg('ログインできませんでした: '+err.message)}};document.getElementById('syncSignup').onclick=async()=>{if(!setCfg())return;try{msg('アカウントを作成しています…');const r=await req('/auth/v1/signup',{method:'POST',body:{email:document.getElementById('syncEmail').value.trim(),password:document.getElementById('syncPassword').value}});if(r?.access_token){session={...r,expires_at:Date.now()+(r.expires_in||3600)*1000};localStorage.setItem(SESSION_KEY,JSON.stringify(session));await sync()}else msg('確認メールを確認後、「ログイン・同期」を押してください。')}catch(err){msg('作成できませんでした: '+err.message)}};document.getElementById('syncCheck').onclick=async()=>{try{msg('読み取り専用で接続を確認しています…');const s=await access();const checks=[['応募情報','applications','id,payload,updated_at'],['削除記録','application_deletions','id'],['設定','app_settings','user_id,payload,updated_at']];const results=[];for(const [label,table,fields] of checks){try{await req('/rest/v1/'+table+'?select='+fields+'&limit=1',{token:s.access_token});results.push(label+' OK')}catch(e){results.push(label+' 失敗: '+e.message)}}msg(results.join(' / '));}catch(e){msg('接続確認に失敗: '+e.message)}};document.getElementById('syncNow').onclick=sync;document.getElementById('syncLogout').onclick=()=>{session=null;document.getElementById('cloudList')?.replaceChildren();archiveState('未ログイン');localStorage.removeItem(SESSION_KEY);msg('ログアウトしました。端末内データは残っています。')};
+window.files46=async(mode,id,record)=>{
+ if(!session?.access_token)throw Error('管理画面でクラウド同期にログインしてください')
+ const s=await access(),token=s.access_token
+ if(localStorage.getItem(ownerKey)!==s.user.id)throw Error('先に同期を完了してください')
+ const path='/rest/v1/career_files'
+ if(mode==='put')return req(path,{method:'POST',token,body:record,prefer:'return=minimal'})
+ if(mode==='list')return req(path+'?select=id,application_id,filename,created_at&order=created_at.desc',{token})
+ if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('ファイルIDが不正です')
+ if(mode==='remove')return req(path+'?id=eq.'+id,{method:'DELETE',token})
+ return (await req(path+'?select=filename,mime,content&id=eq.'+id,{token}))[0]
+}
+async function sync(){
+ if(busy){again=true;return}
+ if(!session?.access_token)return
+ busy=true
+ try{
+ const s=await access(),token=s.access_token,user=s.user.id
+ const previousOwner=localStorage.getItem(ownerKey)
+ if(previousOwner&&previousOwner!==user&&data.length)throw Error('別アカウントの端末データがあるため停止しました')
+ const baseKey='career-base46-'+user,base=read(baseKey,{}),prior=Object.keys(base).length
+ msg('同期しています…')
+ let cloudWarning=''
+ const deletedAtStart=localStorage.getItem('shukatsu-deleted-ids-v1'),deleted=JSON.parse(deletedAtStart||'[]')
+ const localAtStart=JSON.stringify(data)
+ const dirty=()=>JSON.stringify(data)!==localAtStart||localStorage.getItem('shukatsu-deleted-ids-v1')!==deletedAtStart||session?.user?.id!==user
+ const remote=await fetch46('applications','id,payload,updated_at',token)
+ const markers=await fetch46('application_deletions','id',token)
+ if(dirty()){again=true;return}
+ const tomb=new Set(markers.map(r=>r.id)),byId=new Map(remote.map(r=>[r.id,r]))
+ const upload=[],removals=[],conflicts=[]
+ const accepted=read('allow46',null)
+ const signature=JSON.stringify([user,remote.length,prior,deleted.slice().sort(),markers.length,data.length])
+ const approved=accepted===signature
+ const stop=(why)=>{
+ window.pause46?.(why,signature)
+ throw Error(why+'。管理画面で確認してください')
+ }
+ const large=(n,total)=>n>=Math.max(3,Math.ceil(total*.2))||total>0&&n===total
+ if(!approved&&(large(prior-remote.length,prior)||large(prior-data.length,prior)||large(deleted.length,remote.length)||large(data.filter(x=>tomb.has(x.id)).length,data.length)))stop('件数の急減を検出　前回 '+prior+'件／クラウド '+remote.length+'件／端末 '+data.length+'件／削除待ち '+deleted.length+'件')
+ for(const item of data){
+ const r=byId.get(item.id),old=base[item.id]
+ const localChanged=!old||old.local!==item.updatedAt
+ if(tomb.has(item.id)){
+ if(localChanged)conflicts.push({item,remote:null})
+ continue
+ }
+ if(!r&&old&&!approved)stop('クラウドから応募が消えています')
+ if(r){
+ const cloud=normalize({...r.payload,id:r.id})
+ if(stable46(item)===stable46(cloud))continue
+ if(!localChanged)continue
+ if(!old||old.remote!==r.updated_at){
+ const choice=read('resolve46-'+item.id,null)
+ if(!choice||choice.version!==r.updated_at||choice.local!==item.updatedAt){conflicts.push({item,remote:cloud,version:r.updated_at});continue}
+ if(choice.use==='remote')continue
+ }
+ }
+ const stamp=new Date(Math.max(Date.now(),Date.parse(r?.updated_at||'')+1||0)).toISOString()
+ upload.push({id:item.id,expected:r?.updated_at||null,payload:windowsShape({...item,updatedAt:stamp}),updated_at:stamp})
+ }
+ for(const id of deleted){
+ const r=byId.get(id)
+ if(!r)continue
+ if(!base[id]||base[id].remote!==r.updated_at){
+ const choice=read('resolve46-'+id,null)
+ if(choice?.version!==r.updated_at||choice.use!=='delete'){conflicts.push({item:null,remote:normalize(r.payload),version:r.updated_at});continue}
+ }
+ removals.push({id,expected:r.updated_at})
+ }
+ if(conflicts.length){window.conflict46?.(conflicts);throw Error('競合 '+conflicts.length+'件。管理画面で選択してください')}
+ if(dirty()){again=true;return}
+ if(upload.length||removals.length)await req('/rest/v1/rpc/career_commit_v46',{method:'POST',token,body:{changes:upload,removals,approved}})
+ const latest=await fetch46('applications','id,payload,updated_at',token)
+ if(dirty()){again=true;return}
+ const deletedSet=new Set([...tomb,...deleted])
+ if(latest.some(r=>deletedSet.has(r.id)))throw Error('削除記録と応募が不一致のため保留しました')
+ if(data.some(x=>!deletedSet.has(x.id)&&!latest.some(r=>r.id===x.id)))throw Error('同期中に件数が変わりました。再同期してください')
+ const next=latest.map(r=>({...normalize({...r.payload,id:r.id}),updatedAt:r.updated_at}))
+ if(JSON.stringify(next)!==localAtStart&&data.length)window.snapshot42?.('同期前')
+ localStorage.setItem('shukatsu-manager-v2',JSON.stringify(next))
+ data=next
+ localStorage.setItem(ownerKey,user)
+ localStorage.setItem(baseKey,JSON.stringify(Object.fromEntries(latest.map(r=>[r.id,{local:r.updated_at,remote:r.updated_at}]))))
+ localStorage.setItem('career-known-deleted',JSON.stringify([...deletedSet]))
+ if(deleted.length)localStorage.removeItem('shukatsu-deleted-ids-v1')
+ localStorage.removeItem('allow46')
+ for(const key of Object.keys(localStorage))if(key.startsWith('resolve46-'))localStorage.removeItem(key)
+ window.clear46?.()
+ render()
+ let settingsWarning=''
+
+try{await syncSettings(s)}catch(e){settingsWarning=' 応募データは同期しましたが、設定同期に失敗: '+e.message+'（最新schema SQLの実行を確認）'}window.snapshot42?.('同期後');try{await archive44(s);cloudWarning=''}catch(e){cloudWarning=' バックアップ失敗: '+e.message;archiveState(cloudWarning)}settingsWarning+=cloudWarning;localStorage.setItem('v42-sync-info',JSON.stringify({at:Date.now(),count:latest.length,sent:upload.length,note:settingsWarning||'設定・バックアップ正常'}));window.diagnose45?.();msg('同期しました · '+data.length+'件'+settingsWarning+' · '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}));setHint(settingsWarning?'応募データ同期済み · 設定同期エラー。Supabaseのschema SQLを確認してください':'クラウド同期済み · 企業情報・選考履歴・手動集計・配色設定を共有しています');}catch(e){msg('同期できませんでした: '+e.message);setHint('同期エラー · '+e.message+' · 端末内のデータは保持されています')}finally{busy=false;let pending=[];try{pending=JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]')}catch(e){}if(again){again=false;setTimeout(sync,700)}}}
+button.onclick=()=>{document.getElementById('syncUrl').value=cfg.url||'';document.getElementById('syncKey').value=cfg.key||'';modal.classList.add('show');msg(session?'ログイン済み':'未ログイン')};document.getElementById('syncClose').onclick=()=>modal.classList.remove('show');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};document.getElementById('syncSaveConfig').onclick=()=>setCfg();document.getElementById('syncForm').onsubmit=async e=>{e.preventDefault();if(!setCfg())return;try{msg('ログインしています…');const r=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:document.getElementById('syncEmail').value.trim(),password:document.getElementById('syncPassword').value}});session={...r,expires_at:Date.now()+(r.expires_in||3600)*1000};localStorage.setItem(SESSION_KEY,JSON.stringify(session));await sync()}catch(err){msg('ログインできませんでした: '+err.message)}};document.getElementById('syncSignup').onclick=async()=>{if(!setCfg())return;try{msg('アカウントを作成しています…');const r=await req('/auth/v1/signup',{method:'POST',body:{email:document.getElementById('syncEmail').value.trim(),password:document.getElementById('syncPassword').value}});if(r?.access_token){session={...r,expires_at:Date.now()+(r.expires_in||3600)*1000};localStorage.setItem(SESSION_KEY,JSON.stringify(session));await sync()}else msg('確認メールを確認後、「ログイン・同期」を押してください。')}catch(err){msg('作成できませんでした: '+err.message)}};document.getElementById('syncCheck').onclick=async()=>{try{msg('読み取り専用で接続を確認しています…');const s=await access();const checks=[['応募情報','applications','id,payload,updated_at'],['削除記録','application_deletions','id'],['設定','app_settings','user_id,payload,updated_at']];const results=[];for(const [label,table,fields] of checks){try{await req('/rest/v1/'+table+'?select='+fields+'&limit=1',{token:s.access_token});results.push(label+' OK')}catch(e){results.push(label+' 失敗: '+e.message)}}msg(results.join(' / '));}catch(e){msg('接続確認に失敗: '+e.message)}};document.getElementById('syncNow').onclick=sync;document.getElementById('syncLogout').onclick=()=>{session=null;document.getElementById('files46')?.replaceChildren();document.getElementById('cloudList')?.replaceChildren();archiveState('未ログイン');localStorage.removeItem(SESSION_KEY);msg('ログアウトしました。端末内データは残っています。')};
 window.addEventListener('shukatsu-data-changed',()=>{if(session)setTimeout(sync,350)});window.addEventListener('shukatsu-settings-changed',()=>{if(session)setTimeout(sync,350)});window.addEventListener('storage',e=>{if(session&&(tracked(e.key||'')||e.key==='shukatsu-manager-v2'))sync()});window.addEventListener('online',()=>{if(session)sync()});window.addEventListener('focus',()=>{if(session)sync()});window.addEventListener('pageshow',()=>{if(session)sync()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&session)sync()});if(session&&cfg.url&&cfg.key)window.addEventListener('load',()=>sync());setInterval(()=>{if(document.visibilityState==='visible'&&session)sync()},90000);
 })();
