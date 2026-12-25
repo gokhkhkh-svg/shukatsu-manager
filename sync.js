@@ -1,3 +1,4 @@
+if(!window.readOnly50){
 (()=>{
 const CONFIG_KEY='shukatsu-sync-config-v1',SESSION_KEY='shukatsu-sync-session-v1',SETTINGS_SHADOW_KEY='shukatsu-sync-settings-shadow-v1',SETTINGS_TOUCHED_KEY='shukatsu-sync-settings-touched-v1';
 const DEFAULT_CONFIG={url:'https://vumprsicjayrgpbjufpg.supabase.co',key:'sb_publishable_83jZvZkVflQdZ_-9mj5WWA_khCL3-Nr'};
@@ -95,6 +96,13 @@ window.cloud48=async(mode,arg)=>{
  const s=await access(),token=s.access_token
  if(localStorage.getItem(ownerKey)!==s.user.id)throw Error('先に同期を完了してください')
  const call=(path,opts={})=>req('/rest/v1/'+path,{token,...opts})
+ if(mode==='check50')return call('restore50?select=day,n,valid&order=day.desc&limit=1')
+ if(mode==='keep50')return call('keep50?on_conflict=user_id',{method:'POST',body:{user_id:s.user.id,days:arg},prefer:'resolution=merge-duplicates'})
+ if(mode==='days50')return (await call('keep50?select=days'))[0]?.days||30
+ if(mode==='vault50')return call('vault50',{method:'POST',body:{user_id:s.user.id,payload:arg}})
+ if(mode==='list50')return call('vault50?select=id,created_at&order=created_at.desc')
+ if(mode==='read50')return (await call('vault50?select=payload&id=eq.'+encodeURIComponent(arg)))[0].payload
+
  if(mode==='audit49')return call('audit49?select=day,checked_at,records,history,serials,files,valid&order=day.desc&limit=1')
  if(mode==='log49')return call('delivery49?select=created_at,result&order=created_at.desc&limit=30')
  if(['test49','hour49','device49'].includes(mode)){
@@ -232,3 +240,4 @@ try{await syncSettings(s)}catch(e){settingsWarning=' 応募データは同期し
 button.onclick=()=>{document.getElementById('syncUrl').value=cfg.url||'';document.getElementById('syncKey').value=cfg.key||'';modal.classList.add('show');msg(session?'ログイン済み':'未ログイン')};document.getElementById('syncClose').onclick=()=>modal.classList.remove('show');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};document.getElementById('syncSaveConfig').onclick=()=>setCfg();document.getElementById('syncForm').onsubmit=async e=>{e.preventDefault();if(!setCfg())return;try{msg('ログインしています…');const r=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:document.getElementById('syncEmail').value.trim(),password:document.getElementById('syncPassword').value}});session={...r,expires_at:Date.now()+(r.expires_in||3600)*1000};localStorage.setItem(SESSION_KEY,JSON.stringify(session));await sync()}catch(err){msg('ログインできませんでした: '+err.message)}};document.getElementById('syncSignup').onclick=async()=>{if(!setCfg())return;try{msg('アカウントを作成しています…');const r=await req('/auth/v1/signup',{method:'POST',body:{email:document.getElementById('syncEmail').value.trim(),password:document.getElementById('syncPassword').value}});if(r?.access_token){session={...r,expires_at:Date.now()+(r.expires_in||3600)*1000};localStorage.setItem(SESSION_KEY,JSON.stringify(session));await sync()}else msg('確認メールを確認後、「ログイン・同期」を押してください。')}catch(err){msg('作成できませんでした: '+err.message)}};document.getElementById('syncCheck').onclick=async()=>{try{msg('読み取り専用で接続を確認しています…');const s=await access();const checks=[['応募情報','applications','id,payload,updated_at'],['削除記録','application_deletions','id'],['設定','app_settings','user_id,payload,updated_at']];const results=[];for(const [label,table,fields] of checks){try{await req('/rest/v1/'+table+'?select='+fields+'&limit=1',{token:s.access_token});results.push(label+' OK')}catch(e){results.push(label+' 失敗: '+e.message)}}msg(results.join(' / '));}catch(e){msg('接続確認に失敗: '+e.message)}};document.getElementById('syncNow').onclick=sync;document.getElementById('syncLogout').onclick=()=>{session=null;document.getElementById('files46')?.replaceChildren();document.getElementById('cloudList')?.replaceChildren();archiveState('未ログイン');localStorage.removeItem(SESSION_KEY);msg('ログアウトしました。端末内データは残っています。')};
 window.addEventListener('shukatsu-data-changed',()=>{if(session)setTimeout(sync,350)});window.addEventListener('shukatsu-settings-changed',()=>{if(session)setTimeout(sync,350)});window.addEventListener('storage',e=>{if(session&&(tracked(e.key||'')||e.key==='shukatsu-manager-v2'))sync()});window.addEventListener('online',()=>{if(session)sync()});window.addEventListener('focus',()=>{if(session)sync()});window.addEventListener('pageshow',()=>{if(session)sync()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&session)sync()});if(session&&cfg.url&&cfg.key)window.addEventListener('load',()=>sync());setInterval(()=>{if(document.visibilityState==='visible'&&session)sync()},90000);
 })();
+}
