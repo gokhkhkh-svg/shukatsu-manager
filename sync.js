@@ -95,6 +95,17 @@ window.cloud48=async(mode,arg)=>{
  const s=await access(),token=s.access_token
  if(localStorage.getItem(ownerKey)!==s.user.id)throw Error('先に同期を完了してください')
  const call=(path,opts={})=>req('/rest/v1/'+path,{token,...opts})
+ if(mode==='audit49')return call('audit49?select=day,checked_at,records,history,serials,files,valid&order=day.desc&limit=1')
+ if(mode==='log49')return call('delivery49?select=created_at,result&order=created_at.desc&limit=30')
+ if(['test49','hour49','device49'].includes(mode)){
+ const path='devices48?user_id=eq.'+s.user.id+'&subscription->>endpoint=eq.'+encodeURIComponent(arg.endpoint)
+ const [d]=await call(path+'&select=id,hour49')
+ if(!d)throw Error('先にこの端末の通知を許可してください')
+ if(mode==='test49')return call('rpc/test49',{method:'POST',body:{device_id:d.id}})
+ if(mode==='hour49')return call(path,{method:'PATCH',body:{hour49:arg.hour}})
+ return d.hour49
+ }
+
  if(mode==='daily')return call('daily48?select=day&order=day.desc')
  if(mode==='read')return (await call('daily48?select=snapshot&day=eq.'+encodeURIComponent(arg)))[0].snapshot
  if(mode==='key')return call('rpc/pushkey48',{method:'POST',body:{}})
@@ -213,7 +224,7 @@ async function sync(){
  if(deleted.length)localStorage.removeItem('shukatsu-deleted-ids-v1')
  localStorage.removeItem('allow46')
  for(const key of Object.keys(localStorage))if(key.startsWith('resolve46-'))localStorage.removeItem(key)
- window.clear46?.()
+ localStorage.setItem('last49-'+user,new Date().toISOString());window.clear46?.()
  render()
  let settingsWarning=''
 
