@@ -7,7 +7,7 @@ const button=document.createElement('button');button.className='btn';button.id='
 const modal=document.createElement('div');modal.className='modal';modal.id='syncModal';modal.innerHTML=`<section class="dialog"><header class="dlghead"><h2>クラウド同期</h2><button class="close" id="syncClose" aria-label="閉じる">×</button></header><p class="minor">Safari版とホーム画面版の両方で、同じSupabase接続先・同じアカウントを使ってください。企業情報、選考履歴、手動集計値、配色設定を同期します。新しい端末では起動時と画面に戻った時にも同期します。</p><form id="syncForm"><div class="form"><div class="field full"><label>Supabase Project URL</label><input id="syncUrl" type="url" placeholder="https://xxxx.supabase.co" required></div><div class="field full"><label>Publishable / anon key</label><input id="syncKey" autocomplete="off" placeholder="sb_publishable_… または anon key" required></div><div class="field"><label>メールアドレス</label><input id="syncEmail" type="email" autocomplete="username" required></div><div class="field"><label>パスワード</label><input id="syncPassword" type="password" autocomplete="current-password" required></div></div><div class="dlgfoot"><button type="button" class="btn" id="syncSaveConfig">接続先を保存</button><button type="button" class="btn" id="syncSignup">アカウント作成</button><button type="submit" class="btn primary" id="syncLogin">ログイン・同期</button></div></form><div class="syncbar" id="syncMessage"></div><div class="dlgfoot"><button type="button" class="btn" id="syncCheck">読み取りで接続確認</button><button type="button" class="btn" id="syncNow">今すぐ同期</button><button type="button" class="btn" id="syncLogout">ログアウト</button></div><p class="minor">個人用プロジェクトのURLと公開キーのみ入力してください。service_role / secret keyは入力しないでください。同期にはSupabaseの最新schema SQLが必要です。</p></section>`;document.body.appendChild(modal);
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
 function msg(s){document.getElementById('syncMessage').textContent=s}
-const serialKey='shukatsu-serials-v1';function tracked(k){return k===serialKey|| k===window.stageSettingsKey||k==='shukatsu-theme-v1'||k==='shukatsu-design-template-v1'||k==='shukatsu-custom-colors-v1'||k==='shukatsu-home-icon-color-v1'||k==='shukatsu-stage-overrides-v1'||k==='shukatsu-overall-adjustment-v1'||k.startsWith('shukatsu-stage-overrides-year-')||k.startsWith('shukatsu-overall-adjustment-year-')}
+const serialKey='shukatsu-serials-v1';function tracked(k){return k===serialKey|| k===window.stageSettingsKey||k==='shukatsu-theme-v1'||k==='shukatsu-design-template-v1'||k==='shukatsu-custom-colors-v1'||k==='shukatsu-home-icon-color-v1'||k==='shukatsu-stage-overrides-v1'||k==='shukatsu-overall-adjustment-v1'||/^shukatsu-app48-\d{4}$/.test(k)||k.startsWith('shukatsu-stage-overrides-year-')||k.startsWith('shukatsu-overall-adjustment-year-')}
 function touchSettings(){if(!applyingSettings){Storage.prototype.__shukatsuOriginalSet.call(localStorage,SETTINGS_TOUCHED_KEY,String(Date.now()));window.dispatchEvent(new Event('shukatsu-settings-changed'))}}
 const storageSet=Storage.prototype.setItem,storageRemove=Storage.prototype.removeItem;
 Storage.prototype.__shukatsuOriginalSet=storageSet;
@@ -66,7 +66,7 @@ window.loadCloud44=async()=>{
  if(session?.user?.id!==s.user.id)return
  const known=read('career-known-deleted',[])
  localStorage.setItem('career-known-deleted',JSON.stringify([...new Set([...known,...markers.map(v=>v.id)])]))
- restore({exportedAt:row.created_at,format:'shukatsu-manager-backup-v2',applications,settings:{serials:JSON.parse(prefs[serialKey]||'{}'),stageManual:prefs[window.stageSettingsKey],stage:prefs['shukatsu-stage-overrides-v1'],overall:prefs['shukatsu-overall-adjustment-v1'],stageByYear:prefix('stage-overrides'),overallByYear:prefix('overall-adjustment')}})
+ restore({exportedAt:row.created_at,format:'shukatsu-manager-backup-v2',applications,settings:{apps48:Object.fromEntries(Object.entries(prefs).filter(([k])=>k.startsWith('shukatsu-app48-'))),serials:JSON.parse(prefs[serialKey]||'{}'),stageManual:prefs[window.stageSettingsKey],stage:prefs['shukatsu-stage-overrides-v1'],overall:prefs['shukatsu-overall-adjustment-v1'],stageByYear:prefix('stage-overrides'),overallByYear:prefix('overall-adjustment')}})
  }catch(e){archiveState('復元エラー '+e.message)}finally{b.disabled=false}
  }
  p.append(b);list.append(p)
@@ -86,6 +86,23 @@ async function fetch46(table,fields,token){
  if(part.length<250)return rows
  }
 }
+window.pending48=()=>{
+ const base=read('career-base46-'+session?.user?.id,{})
+ return {rows:data.filter(x=>!base[x.id]||base[x.id].local!==x.updatedAt),deleted:read('shukatsu-deleted-ids-v1',[])}
+}
+window.cloud48=async(mode,arg)=>{
+ if(!session?.access_token)throw Error('先に同期にログインしてください')
+ const s=await access(),token=s.access_token
+ if(localStorage.getItem(ownerKey)!==s.user.id)throw Error('先に同期を完了してください')
+ const call=(path,opts={})=>req('/rest/v1/'+path,{token,...opts})
+ if(mode==='daily')return call('daily48?select=day&order=day.desc')
+ if(mode==='read')return (await call('daily48?select=snapshot&day=eq.'+encodeURIComponent(arg)))[0].snapshot
+ if(mode==='key')return call('rpc/pushkey48',{method:'POST',body:{}})
+ const path='devices48?subscription->>endpoint=eq.'+encodeURIComponent(arg.endpoint)
+ if(mode==='stop')return call(path,{method:'DELETE'})
+ if(mode==='start'&&!(await call(path+'&select=id')).length)return call('devices48',{method:'POST',body:{subscription:arg}})
+}
+
 window.files46=async(mode,id,record)=>{
  if(!session?.access_token)throw Error('管理画面でクラウド同期にログインしてください')
  const s=await access(),token=s.access_token
