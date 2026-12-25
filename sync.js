@@ -66,7 +66,7 @@ window.loadCloud44=async()=>{
  if(session?.user?.id!==s.user.id)return
  const known=read('career-known-deleted',[])
  localStorage.setItem('career-known-deleted',JSON.stringify([...new Set([...known,...markers.map(v=>v.id)])]))
- restore({format:'shukatsu-manager-backup-v2',applications,settings:{serials:JSON.parse(prefs[serialKey]||'{}'),stageManual:prefs[window.stageSettingsKey],stage:prefs['shukatsu-stage-overrides-v1'],overall:prefs['shukatsu-overall-adjustment-v1'],stageByYear:prefix('stage-overrides'),overallByYear:prefix('overall-adjustment')}})
+ restore({exportedAt:row.created_at,format:'shukatsu-manager-backup-v2',applications,settings:{serials:JSON.parse(prefs[serialKey]||'{}'),stageManual:prefs[window.stageSettingsKey],stage:prefs['shukatsu-stage-overrides-v1'],overall:prefs['shukatsu-overall-adjustment-v1'],stageByYear:prefix('stage-overrides'),overallByYear:prefix('overall-adjustment')}})
  }catch(e){archiveState('復元エラー '+e.message)}finally{b.disabled=false}
  }
  p.append(b);list.append(p)
@@ -97,6 +97,29 @@ window.files46=async(mode,id,record)=>{
  if(mode==='remove')return req(path+'?id=eq.'+id,{method:'DELETE',token})
  return (await req(path+'?select=filename,mime,content&id=eq.'+id,{token}))[0]
 }
+
+window.compare47=async()=>{
+ if(!session?.access_token)throw Error('ログインしてください')
+ const auth=await access(),uid=auth.user.id,token=auth.access_token
+ if(localStorage.getItem(ownerKey)&&localStorage.getItem(ownerKey)!==uid)throw Error('異なるアカウントです')
+ const [remote,prefs,markers]=await Promise.all([fetch46('applications','id,payload,updated_at',token),req('/rest/v1/app_settings?select=payload',{token}),fetch46('application_deletions','id',token)])
+ if(session?.user.id!==uid)throw Error('ログイン状態が変更されました')
+ const cloud=new Map(remote.map(r=>[r.id,r])),local=new Map(data.map(x=>[x.id,x]))
+ const diffs=[]
+ for(const id of new Set([...local.keys(),...cloud.keys()])){
+ const a=local.get(id),b=cloud.get(id)
+ if(!a||!b){diffs.push('<p>'+esc(a?a.company:b.payload.Company)+' ・ '+(a?'端末のみ':'クラウドのみ')+'</p>');continue}
+ const c=normalize({...b.payload,id:b.id})
+ const difference=diff47({...a,updatedAt:Date.parse(a.updatedAt)||a.updatedAt},{...c,updatedAt:Date.parse(b.updated_at)||b.updated_at})
+ if(difference)diffs.push('<details><summary>'+esc(serial(a)+' '+a.company)+'</summary>'+difference+'</details>')
+ }
+ const unpack=p=>Object.fromEntries(Object.entries(p).map(([k,v])=>{try{return [k,JSON.parse(v)]}catch{return [k,v]}}))
+ const settingsDiff=diff47(unpack(collectSettings()),unpack(prefs[0]?.payload||{}))
+ const pending=read('shukatsu-deleted-ids-v1',[]),removed=diff47({削除記録:read('career-known-deleted',[]).sort()},{削除記録:markers.map(x=>x.id).sort()})
+ return '<p>端末 '+local.size+'件 ／ クラウド '+cloud.size+'件 ／ 応募の差分 '+diffs.length+'件 ／ 削除待ち '+pending.length+'件</p>'+diffs.join('')+'<p>同期設定の差分 '+(settingsDiff?'あり':'なし')+'</p>'+settingsDiff+removed+'<small>対象は応募、予定、履歴、同期対象の設定、削除記録です。添付・下書きは含みません。</small>'
+}
+
+
 async function sync(){
  if(busy){again=true;return}
  if(!session?.access_token)return
