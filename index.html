@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta name="referrer" content="no-referrer"><meta name="application-name" content="就活管理"><meta name="version" content="1.0.3"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ff6d00"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="就活管理"><title>就活管理</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><style>
+<html lang="ja"><head><meta name="referrer" content="no-referrer"><meta name="application-name" content="就活管理"><meta name="version" content="1.0.4"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ff6d00"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="就活管理"><title>就活管理</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><style>
 :root{--green:#246b52;--dark:#18382c;--bg:#f4f7f4;--card:#fff;--ink:#203129;--muted:#7b8880;--line:#e4eae5;--mint:#e9f3ed;--orange:#bd6c37;--red:#b44f50;--blue:#5875a1;--control:#fff;--soft:#fafbfa;--hover:#fbfdfb;--tip:#f0f6f1;--mark-path:#fff;--mark-star:#9ce8b9}[data-theme="blue"]{--green:#3868a8;--dark:#24416d;--bg:#f2f6fc;--ink:#1e2e45;--muted:#758397;--line:#dce5f1;--mint:#e8f0fb;--control:#fff;--soft:#f8fafd;--hover:#f3f7fc;--tip:#edf3fb}[data-theme="lavender"]{--green:#7653a6;--dark:#49336a;--bg:#f7f4fb;--ink:#30283c;--muted:#877d93;--line:#e8e0f0;--mint:#f0eafa;--control:#fff;--soft:#fbf9fd;--hover:#f8f4fc;--tip:#f2edf8}[data-theme="rose"]{--green:#b04f68;--dark:#713447;--bg:#fcf4f6;--ink:#3c2830;--muted:#907c82;--line:#efdee3;--mint:#f9eaf0;--control:#fff;--soft:#fdf9fa;--hover:#fcf3f6;--tip:#f9edf1}[data-theme="orange"]{--green:#c46a20;--dark:#794111;--bg:#fff7ef;--ink:#382a1c;--muted:#907d6b;--line:#f0e1d0;--mint:#fbeada;--control:#fff;--soft:#fdfaf6;--hover:#fff4e8;--tip:#fbefe0}[data-theme="red"]{--green:#b9494e;--dark:#722f35;--bg:#fcf3f3;--ink:#382528;--muted:#907b7d;--line:#efdddd;--mint:#f8e9e9;--control:#fff;--soft:#fdf9f9;--hover:#fcf1f1;--tip:#f8eded}[data-theme="apricot"]{--green:#d8784f;--dark:#87472e;--bg:#fff6f1;--ink:#38251e;--muted:#91786f;--line:#eedfd7;--mint:#fae9df;--control:#fdf9f6;--soft:#fff3eb;--hover:#fbede4;--tip:undefined}[data-theme="coral"]{--green:#d96568;--dark:#823b42;--bg:#fff4f3;--ink:#392326;--muted:#907679;--line:#efdcdc;--mint:#f9e8e7;--control:#fdf9f8;--soft:#fff1ef;--hover:#f9e9e7;--tip:undefined}[data-theme="terracotta"]{--green:#ad5944;--dark:#6f382c;--bg:#fbf3ef;--ink:#33241f;--muted:#8a7770;--line:#eaddd7;--mint:#f4e5dd;--control:#fcf9f7;--soft:#fbefea;--hover:#f7eae4;--tip:undefined}[data-theme="vermilion"]{--green:#c84632;--dark:#7b3028;--bg:#fff3ef;--ink:#38221e;--muted:#90766f;--line:#eedbd5;--mint:#f8e6df;--control:#fdf9f7;--soft:#fff0e9;--hover:#f9e7e0;--tip:undefined}[data-theme="amber"]{--green:#bd7d12;--dark:#704809;--bg:#fff8e8;--ink:#342918;--muted:#887c65;--line:#ece2ce;--mint:#f6edda;--control:#fcfaf5;--soft:#fff5df;--hover:#f7f0df;--tip:undefined}[data-theme="dark"]{--green:#63bd91;--dark:#9ad7b6;--bg:#151b18;--card:#202924;--ink:#e8f0eb;--muted:#a2b0a7;--line:#35423a;--mint:#283c31;--control:#26312b;--soft:#252e29;--hover:#2a3630;--tip:#293a30}[data-theme="vividOrange"]{--green:#ff7800;--dark:#a33d00;--bg:#fff5e9;--ink:#382719;--muted:#8b7563;--line:#f0ddc8;--mint:#ffead2;--control:#fff;--soft:#fff9f2;--hover:#fff2e3;--tip:#fff0db}[data-theme="vividRed"]{--green:#e6002d;--dark:#8f0020;--bg:#fff1f3;--ink:#351b21;--muted:#8a7077;--line:#efd9de;--mint:#ffe2e8;--control:#fff;--soft:#fff7f8;--hover:#ffedf0;--tip:#ffebef}[data-theme="teal"]{--green:#008b8b;--dark:#005858;--bg:#effafa;--ink:#183131;--muted:#6d8585;--line:#d5e9e8;--mint:#dcf2f0;--control:#fff;--soft:#f7fcfb;--hover:#eaf8f6;--tip:#e5f6f4}[data-theme="sunshine"]{--green:#d29a00;--dark:#806000;--bg:#fff9e8;--ink:#342c18;--muted:#887c5c;--line:#ece2c8;--mint:#f7efda;--control:#fff;--soft:#fffcf2;--hover:#fff7dc;--tip:#fff5d7}[data-theme="premium"]{--green:#9b7a43;--dark:#544326;--bg:#f6f3ed;--ink:#2d2a24;--muted:#81796d;--line:#e6dfd2;--mint:#eee8dc;--control:#fff;--soft:#faf8f4;--hover:#f4f0e7;--tip:#f2eee5}[data-theme="gradient"] .intro{background:linear-gradient(120deg,#7653a6,#d96568 55%,#ff7800);color:white;padding:18px;border-radius:16px}[data-theme="gradient"] .intro p,[data-theme="gradient"] .today{color:#ffffffd9}.design-templates{border-top:1px solid var(--line);margin:8px 0;padding:9px 0}.design-templates h3{font-size:11px;margin:2px 0 7px}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.template-grid>button{padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);text-align:left;font-size:10px}.template-grid>button[aria-pressed="true"]{outline:2px solid var(--green);border-color:var(--green)}.preview{display:block;height:48px;border-radius:5px;margin-bottom:4px;padding:5px;font-style:normal;overflow:hidden;background:#f4f7f4;color:#203129}.preview b,.preview span{display:block;font-size:7px}.preview em{display:inline-block;width:30%;height:12px;margin:5px 3px 0 0;background:white;border:1px solid #ddd;border-radius:3px}.preview.vivid{background:linear-gradient(130deg,#ff7800,#e6002d);color:white}.preview.premium{background:#f3eee4;color:#4b402f}.preview.premium em{border-color:#c5ad7a}.preview.dark{background:#151b18;color:white}.preview.dark em{background:#283c31;border-color:#456}.preview.gradient{background:linear-gradient(130deg,#7653a6,#d96568,#ff7800);color:white}.preview.gradient em{background:#ffffffcc;border:0}[data-design="minimal"] .stat,[data-design="minimal"] .panel{box-shadow:none;border-radius:8px}[data-design="premium"] .stat,[data-design="premium"] .panel{box-shadow:0 5px 22px #54432610;border-radius:16px} [data-theme="tangerine"]{--green:#ff6d00;--dark:#a63b00;--bg:#fff4e9;--ink:#3b281c;--muted:#8f7461;--line:#f0ddcc;--mint:#ffe8d2;--control:#fff;--soft:#fff9f3;--hover:#fff0e1;--tip:#fff0dd}[data-theme="mikan"]{--green:#ff8f00;--dark:#a35700;--bg:#fff7e8;--ink:#3b2c1c;--muted:#8b775f;--line:#efe1c9;--mint:#ffedcf;--control:#fff;--soft:#fffbf2;--hover:#fff3d9;--tip:#fff2d3}[data-theme="sunsetOrange"]{--green:#f4511e;--dark:#9f2f0d;--bg:#fff2ed;--ink:#38241e;--muted:#8c7169;--line:#efdcd5;--mint:#ffe4d9;--control:#fff;--soft:#fff8f5;--hover:#ffede5;--tip:#ffebe3}[data-theme="peachOrange"]{--green:#ff9a62;--dark:#9e4e23;--bg:#fff5ef;--ink:#39271f;--muted:#8e796e;--line:#efded4;--mint:#ffeadc;--control:#fff;--soft:#fffaf6;--hover:#fff0e6;--tip:#fff0e5}.top{isolation:isolate;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.top,.brand,.mark,.mark svg{opacity:1;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.mark svg{shape-rendering:geometricPrecision}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:26px 28px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.theme-wrap{position:relative}.theme-menu{position:absolute;z-index:8;right:0;top:44px;width:250px;max-height:min(70vh,520px);overflow:auto;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 32px #0002}.theme-menu[hidden]{display:none}.theme-choice{display:flex;align-items:center;gap:9px;width:100%;padding:9px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left}.theme-choice:hover,.theme-choice[aria-checked="true"]{background:var(--mint)}.theme-dot{width:15px;height:15px;border-radius:50%;background:var(--swatch);border:1px solid #0002}.theme-custom{border-top:1px solid var(--line);margin-top:5px;padding-top:9px}.theme-custom h3{font-size:11px;margin:2px 0 7px}.theme-color-row{display:flex;align-items:center;justify-content:space-between;padding:5px 2px;color:var(--ink);font-size:11px}.theme-color-row input{width:38px;height:28px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--control)}.mark svg{width:29px;height:29px;display:block}.brand{display:flex;align-items:center;gap:11px}.mark{height:42px;width:42px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}.brand h1{font-size:18px;margin:0}.brand small{display:block;font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.08em}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--control);color:var(--ink);font-weight:650}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.icon{font-size:17px;padding:8px 11px}.intro{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}.intro h2{font-size:25px;margin:0 0 6px;letter-spacing:-.03em}.intro p{margin:0;color:var(--muted);font-size:12px}.today{font-size:11px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 6px 20px #19382b08}.stat{padding:15px 17px}.stat-label{color:var(--muted);font-size:11px}.stat-num{font-size:26px;font-weight:750;margin-top:5px;letter-spacing:-.04em}.stat-num small{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}.stat-sub{margin-top:3px;color:var(--muted);font-size:10px;font-weight:550}.icon-custom{border-top:1px solid var(--line);margin-top:8px;padding:9px 2px 2px}.icon-custom h3{font-size:11px;margin:2px 0 4px}.icon-custom p{font-size:10px;line-height:1.45;color:var(--muted);margin:0 0 7px}.icon-editor{display:flex;align-items:center;justify-content:center;gap:11px;margin:8px 0}.icon-editor>div{text-align:center}.icon-editor small{display:block;font-size:9px;color:var(--muted);margin-bottom:3px}.icon-editor canvas{display:block;width:62px;height:62px;border-radius:14px}.icon-editor #iconPreview{width:74px;height:74px;margin:0}.icon-range{display:grid;grid-template-columns:75px 1fr;align-items:center;gap:8px;font-size:10px;color:var(--muted);margin:5px 0}.icon-range input{width:100%;min-width:0}.icon-palette-title{font-size:10px;margin:7px 0 5px;color:var(--ink)}.icon-swatches{display:grid;grid-template-columns:repeat(7,minmax(0,25px));gap:8px;margin-bottom:8px}.icon-swatches button{border:2px solid var(--card);outline:1px solid var(--line);width:25px;height:25px;border-radius:50%;background:var(--swatch);padding:0}.icon-swatches button[aria-pressed="true"]{outline:2px solid var(--ink)}#iconPreview{display:block;width:72px;height:72px;border-radius:16px;margin:0 auto 8px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}.panel{overflow:hidden}.listhead{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;gap:10px}.listhead strong{font-size:14px}.count{color:var(--muted);font-size:11px;margin-left:6px}.filters{display:flex;gap:7px}.filters input,.filters select{height:35px;border:1px solid var(--line);border-radius:8px;padding:0 9px;max-width:190px;background:var(--control);color:var(--ink)}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;padding:10px 14px;background:var(--soft);border-block:1px solid var(--line);font-size:10px;color:var(--muted)}td{padding:12px 14px;border-bottom:1px solid #eff2ef;font-size:11px}tbody tr:hover{background:var(--hover)}.company{font-size:12px;font-weight:700}.minor{font-size:10px;color:var(--muted);margin-top:3px}.pill{display:inline-block;background:#edf1ee;color:#68756e;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:650}.pill.選考中{background:#edf2fa;color:var(--blue)}.pill.内定{background:#e9f4ec;color:var(--green)}.pill.不合格,.pill.辞退{background:#faeeee;color:var(--red)}.soon{color:var(--orange);font-weight:700}.rowbtn{border:0;background:none;color:var(--green);padding:3px 5px}.empty{text-align:center;padding:38px 14px;color:var(--muted);font-size:12px}.aside{display:grid;gap:12px;align-content:start}.asidebox{padding:16px}.asidebox h3{font-size:12px;margin:0 0 12px}.stage-line,.todo{font-size:11px;padding:8px 0;border-top:1px solid #eef1ee}.stage-line:first-of-type,.todo:first-of-type{border-top:0}.stage-line{display:flex;justify-content:space-between}.stage-line span:last-child{color:var(--muted)}.todo b{font-size:11px}.todo small{display:block;color:var(--muted);margin-top:3px}.tip{font-size:10px;color:#63766a;line-height:1.65;background:var(--tip);border-radius:8px;padding:10px}.modal{display:none;position:fixed;z-index:5;inset:0;background:#14231db5;padding:14px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:var(--card);color:var(--ink);width:min(620px,100%);max-height:min(94vh,900px);overflow:auto;border-radius:15px;padding:20px;box-shadow:0 20px 80px #0003}.dlghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.dlghead h2{margin:0;font-size:17px}.close{border:0;background:none;font-size:24px;color:var(--muted)}.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#617168;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;outline:none;background:var(--control);color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:#79a58c}.field textarea{min-height:58px;resize:vertical}.history{max-height:115px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:10px;color:#56645a}.history-item+.history-item{border-top:1px solid #eff1ef;padding-top:6px;margin-top:6px}.history-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:10px}.history-mode select{width:auto;min-width:96px;border:1px solid var(--line);border-radius:6px;padding:4px;background:var(--control);color:var(--ink);font-size:12px}.dlgfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#1d3328;color:#fff;padding:10px 15px;border-radius:10px;font-size:12px;display:none;z-index:10}.toast.show{display:block}.syncbar{color:var(--muted);font-size:10px;text-align:center;margin-top:14px}
 @media(max-width:760px){.wrap{padding:17px 12px 32px}.top{margin-bottom:18px}.brand small{display:none}.mark{width:38px;height:38px}.actions .label{display:none}.actions .btn{padding:9px 11px}.intro{align-items:start}.intro h2{font-size:22px}.today{font-size:10px;text-align:right}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat-num{font-size:23px}.grid{grid-template-columns:1fr}.aside{grid-template-columns:1fr 1fr}.asidebox:nth-child(2){grid-column:1/-1}.asidebox.tipbox{grid-column:1/-1}.listhead{align-items:stretch;flex-direction:column}.filters input{flex:1;max-width:none}.filters select{max-width:135px}.table-scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}thead{display:none}tbody{display:grid;gap:9px;padding:0 10px 11px}tbody tr{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--card);display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;white-space:normal}td{border:0;padding:2px;font-size:10px;white-space:normal}td:first-child{grid-column:1/-1}td:nth-child(2){grid-column:1}td:nth-child(3){grid-column:2}td:nth-child(4){grid-column:1}td:nth-child(5){grid-column:2}td:nth-child(6){grid-column:1/-1}td:nth-child(7){grid-column:1/-1;justify-self:end}.empty{padding:25px 10px}.form{grid-template-columns:1fr 1fr;gap:7px}.field{gap:3px}.field input,.field select,.field textarea{padding:7px 8px;font-size:13px}.dialog{padding:16px;max-height:94dvh}.dlgfoot{position:sticky;bottom:-16px;background:var(--card);padding:10px 0 0}.syncbar{font-size:9px}}
 @media(max-width:390px){.asidebox:nth-child(2){grid-column:auto}.stage-line>b{flex-basis:82px}.stage-line span:last-child{font-size:12px}.corp-grid{grid-template-columns:1fr 1fr}.corp-grid .field:first-child{grid-column:1/-1}.lookup-row{grid-template-columns:minmax(0,1fr) auto}.lookup-btn{justify-self:stretch;padding-inline:8px}.aside{grid-template-columns:1fr}.asidebox.tipbox{grid-column:auto}.today{max-width:100px}.filters select{max-width:120px}.form{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.field.full{grid-column:1/-1}}
@@ -28,7 +28,17 @@ try{
  document.addEventListener('DOMContentLoaded',()=>{for(const el of document.body.children)if(el!==panel)el.inert=true})
 }
 
-let unitApps47=false;const unit47=()=>unitApps47?'件':'社';let selectedIds=new Set();const CURRENT_YEAR=(()=>{const d=new Date();return d.getMonth()>=3?d.getFullYear():d.getFullYear()-1})();function fiscalYearFor(date){if(!date)return CURRENT_YEAR;const d=new Date(date+'T00:00:00');return isNaN(d)?CURRENT_YEAR:d.getFullYear()-(d.getMonth()<3?1:0)}const STAGES=['エントリー','書類選考','適性検査','一次面接','二次面接','三次面接','最終面接'],RESULTS=['結果待ち','未受検','免除','省略','通過','内定','不合格','辞退'],TERMINAL=['内定','不合格','辞退'],FIELDS=['jobUrl','action','company','role','source','priority','stage','applied','nextDate','nextEvent','contact','url','businessInfo','location','founded','employees','capital','representative','wikidataId','notes'];let activeYear=CURRENT_YEAR,data=load(),latestOverallAuto=null,sortKey='applied',sortDesc=false,stageOverrides=loadStageSettings(CURRENT_YEAR,CURRENT_YEAR),overallOverride=(()=>{try{return JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-v1')||'null')}catch(e){return null}})();const $=id=>document.getElementById(id);const THEMES={green:1,blue:1,lavender:1,rose:1,dark:1,orange:1,red:1,apricot:1,coral:1,terracotta:1,vermilion:1,amber:1,vividOrange:1,vividRed:1,teal:1,sunshine:1,premium:1,tangerine:1,mikan:1,sunsetOrange:1,peachOrange:1,custom:1},COLOR_KEYS={customBg:"bg",customCard:"card",customInk:"ink",customMuted:"muted",customLine:"line",customAccent:"accent",customMarkPath:"markPath",customMarkStar:"markStar"},CUSTOM_DEFAULTS={bg:"#f4f7f4",card:"#ffffff",ink:"#203129",muted:"#7b8880",line:"#e4eae5",accent:"#246b52",markPath:"#ffffff",markStar:"#9ce8b9"};function getCustom(){try{return{...CUSTOM_DEFAULTS,...JSON.parse(localStorage.getItem("shukatsu-custom-colors-v1")||"{}")}}catch(e){return{...CUSTOM_DEFAULTS}}}function applyTheme(name){const t=THEMES[name]?name:"green",root=document.documentElement;["--bg","--card","--ink","--muted","--line","--green","--mark-path","--mark-star"].forEach(k=>root.style.removeProperty(k));root.dataset.theme=t;if(t==="custom"){const c=getCustom();Object.entries({"--bg":c.bg,"--card":c.card,"--ink":c.ink,"--muted":c.muted,"--line":c.line,"--green":c.accent,"--mark-path":c.markPath,"--mark-star":c.markStar}).forEach(([k,v])=>root.style.setProperty(k,v))}localStorage.setItem("shukatsu-theme-v1",t);document.querySelectorAll("[data-theme-choice]").forEach(b=>b.setAttribute("aria-checked",b.dataset.themeChoice===t?"true":"false"))}function applyDesignTemplate(name){const choices={minimal:'green',vivid:'vividOrange',premium:'premium',dark:'dark',gradient:'gradient'};if(!choices[name])return;document.documentElement.dataset.design=name;localStorage.setItem('shukatsu-design-template-v1',name);applyTheme(choices[name]);document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.template===name?'true':'false'))}document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>applyDesignTemplate(b.dataset.template));document.documentElement.dataset.design=localStorage.getItem('shukatsu-design-template-v1')||'minimal';document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.template===document.documentElement.dataset.design?'true':'false'));function saveCustomColors(){const c={};Object.entries(COLOR_KEYS).forEach(([id,key])=>{c[key]=$(id).value});localStorage.setItem("shukatsu-custom-colors-v1",JSON.stringify(c));document.documentElement.dataset.design="custom";localStorage.removeItem("shukatsu-design-template-v1");document.querySelectorAll("[data-template]").forEach(b=>b.setAttribute("aria-pressed","false"));applyTheme("custom")}$("resetColorsBtn").onclick=()=>{localStorage.removeItem("shukatsu-custom-colors-v1");Object.entries(COLOR_KEYS).forEach(([id,key])=>{$(id).value=CUSTOM_DEFAULTS[key]});applyTheme("green");toast("初期配色に戻しました")};const savedColors=getCustom();Object.entries(COLOR_KEYS).forEach(([id,key])=>{$(id).value=savedColors[key];$(id).addEventListener("input",saveCustomColors)});applyTheme(localStorage.getItem("shukatsu-theme-v1")||"tangerine");const iconCanvas=$("iconPreview"),iconCtx=iconCanvas.getContext("2d"),iconCurrent=$("iconCurrent"),currentCtx=iconCurrent.getContext("2d"),ICON_COLORS=["#ff6d00","#e6002d","#246b52","#3868a8","#7653a6","#c46a20","#b9494e","#27342d"];let customPhoto=null,iconZoom=100,iconX=0,iconY=0;function drawDefaultIcon(color){iconCtx.clearRect(0,0,180,180);iconCtx.fillStyle=color;iconCtx.fillRect(0,0,180,180);const fg=(color==="#f5f4f0"||color==="#ff9a62")?"#432b20":"#fff";iconCtx.strokeStyle=fg;iconCtx.lineWidth=9;iconCtx.lineCap="round";iconCtx.beginPath();iconCtx.moveTo(38,120);iconCtx.lineTo(142,120);iconCtx.moveTo(90,108);iconCtx.lineTo(90,78);iconCtx.stroke();[38,90,142].forEach((x,i)=>{iconCtx.beginPath();iconCtx.arc(x,120,10,0,Math.PI*2);iconCtx.fillStyle=i===1?"#ffe9c4":fg;iconCtx.fill()});iconCtx.beginPath();iconCtx.moveTo(128,48);iconCtx.lineTo(133,59);iconCtx.lineTo(145,60);iconCtx.lineTo(136,68);iconCtx.lineTo(139,80);iconCtx.lineTo(128,74);iconCtx.lineTo(117,80);iconCtx.lineTo(120,68);iconCtx.lineTo(111,60);iconCtx.lineTo(123,59);iconCtx.closePath();iconCtx.fillStyle=fg;iconCtx.fill();localStorage.setItem("shukatsu-home-icon-color-v1",color);document.querySelectorAll("[data-icon-color]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.iconColor===color?"true":"false"))}function renderPhoto(){if(!customPhoto){drawDefaultIcon(localStorage.getItem("shukatsu-home-icon-color-v1")||ICON_COLORS[0]);return}iconCtx.clearRect(0,0,180,180);const scale=Math.max(180/customPhoto.width,180/customPhoto.height)*iconZoom/100,w=customPhoto.width*scale,h=customPhoto.height*scale;iconCtx.drawImage(customPhoto,(180-w)/2+iconX,(180-h)/2+iconY,w,h)}function imageFromData(data){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=data})}function updateIconPreview(){renderPhoto();currentCtx.clearRect(0,0,96,96);currentCtx.drawImage(iconCanvas,0,0,96,96)}async function loadStoredIcon(){try{const saved=localStorage.getItem("shukatsu-custom-home-icon-v1");if(saved){customPhoto=await imageFromData(saved);iconZoom=Number(localStorage.getItem("shukatsu-icon-zoom-v1")||100);iconX=Number(localStorage.getItem("shukatsu-icon-x-v1")||0);iconY=Number(localStorage.getItem("shukatsu-icon-y-v1")||0);$("iconZoom").value=iconZoom;$("iconX").value=iconX;$("iconY").value=iconY}}catch(e){customPhoto=null}updateIconPreview()}loadStoredIcon();document.querySelectorAll("[data-icon-color]").forEach(b=>b.onclick=()=>{customPhoto=null;localStorage.removeItem("shukatsu-custom-home-icon-v1");drawDefaultIcon(b.dataset.iconColor);updateIconPreview()});$("iconFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){toast("画像ファイルを選んでください");return}try{const img=await new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),probe=new Image();probe.onload=()=>{URL.revokeObjectURL(url);resolve(probe)};probe.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("image decode failed"))};probe.src=url});const c=document.createElement("canvas"),ctx=c.getContext("2d"),ratio=Math.min(1,700/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio));ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);customPhoto=await imageFromData(c.toDataURL("image/jpeg",.82));iconZoom=100;iconX=iconY=0;$("iconZoom").value=100;$("iconX").value=0;$("iconY").value=0;renderPhoto();toast("写真を読み込みました。拡大と位置を調整してください")}catch(err){toast("この画像を読み込めませんでした")}e.target.value=""};[["iconZoom","zoom"],["iconX","x"],["iconY","y"]].forEach(([id,key])=>$(id).oninput=()=>{const value=Number($(id).value);if(key==="zoom")iconZoom=value;if(key==="x")iconX=value;if(key==="y")iconY=value;if(customPhoto)renderPhoto()});$("resetPhotoIcon").onclick=()=>{customPhoto=null;localStorage.removeItem("shukatsu-custom-home-icon-v1");iconZoom=100;iconX=iconY=0;drawDefaultIcon(ICON_COLORS[0]);updateIconPreview();toast("初期アイコンに戻しました")};$("downloadIconBtn").onclick=async()=>{if(customPhoto){try{localStorage.setItem("shukatsu-custom-home-icon-v1",customPhotoToData());localStorage.setItem("shukatsu-icon-zoom-v1",String(iconZoom));localStorage.setItem("shukatsu-icon-x-v1",String(iconX));localStorage.setItem("shukatsu-icon-y-v1",String(iconY))}catch(e){toast("端末の保存容量が足りません。小さい画像を選んでください");return}}updateIconPreview();const help=$("iconSaveHelp"),image=$("iconSaveImage");image.src=iconCanvas.toDataURL("image/png");help.hidden=false;iconCanvas.toBlob(async blob=>{if(!blob){toast("画像を作成できませんでした");return}const file=new File([blob],"就活管理_ホーム画面アイコン.png",{type:"image/png"});try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"就活管理のアイコン"});toast("共有画面から「画像を保存」を選ぶか、下の画像を長押ししてください");return}}catch(e){if(e&&e.name==="AbortError"){toast("下の画像を長押しすると保存できます");return}}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast("下の画像を長押しして「写真に保存」を選んでください")},"image/png")};function customPhotoToData(){const c=document.createElement("canvas");c.width=customPhoto.width;c.height=customPhoto.height;c.getContext("2d").drawImage(customPhoto,0,0);return c.toDataURL("image/jpeg",.82)}$("themeBtn").onclick=()=>{const m=$("themeMenu"),open=m.hidden;m.hidden=!open;$("themeBtn").setAttribute("aria-expanded",String(open))};document.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>{$("themeMenu").hidden=true;$("themeBtn").setAttribute("aria-expanded","false");document.documentElement.dataset.design="custom";localStorage.removeItem("shukatsu-design-template-v1");document.querySelectorAll("[data-template]").forEach(t=>t.setAttribute("aria-pressed","false"));applyTheme(b.dataset.themeChoice)});document.addEventListener("click",e=>{if(!e.target.closest(".theme-wrap")){$("themeMenu").hidden=true;$("themeBtn").setAttribute("aria-expanded","false")}});STAGES.forEach(s=>$('stage').add(new Option(s,s)));RESULTS.forEach(s=>$('result').add(new Option(s,s)));['選考中',...TERMINAL].forEach(s=>$('filter').add(new Option(s,s)));$('today').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});window.applySyncedAppSettings=()=>{document.documentElement.dataset.design=localStorage.getItem('shukatsu-design-template-v1')||'minimal';applyTheme(localStorage.getItem('shukatsu-theme-v1')||'tangerine');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.template===document.documentElement.dataset.design?'true':'false'));const saved=getCustom();Object.entries(COLOR_KEYS).forEach(([id,key])=>{document.getElementById(id).value=saved[key]});stageOverrides=loadStageSettings(activeYear,CURRENT_YEAR);try{overallOverride=JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-year-'+activeYear)||(activeYear===CURRENT_YEAR?localStorage.getItem('shukatsu-overall-adjustment-v1'):'null')||'null')}catch(e){overallOverride=null}render()};function load(){if(window.readOnly50)return window.readOnly50.map(normalize);try{const saved=JSON.parse(localStorage.getItem('shukatsu-manager-v2')||'[]');const deleted=new Set(JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]'));return Array.isArray(saved)?saved.filter(x=>!deleted.has(x.id??x.Id)).map(r=>{const x=normalize(r);x.year=Number(x.year||fiscalYearFor(x.applied)||CURRENT_YEAR);return x}):[]}catch(e){alert('保存データを読み取れません。上書きを停止します');throw e}}function save(){if(new Set(data.map(x=>x.id)).size!==data.length)throw Error('応募IDが重複しています。保存を中止しました');if(window.readOnly50)throw Error('保護モード');const before48=localStorage.getItem('shukatsu-manager-v2');try{refreshSerials();localStorage.setItem('shukatsu-manager-v2',JSON.stringify(data))}catch(e){data=load();throw e}window.remember48?.(before48);render();window.snapshot42?.('保存後');window.dispatchEvent(new Event('shukatsu-data-changed'))}function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function dateLabel(s){if(!s)return '—';const d=new Date(s+'T00:00:00');return isNaN(d)?esc(s):d.toLocaleDateString('ja-JP',{month:'short',day:'numeric'})}function wait48(x){return x.status==='選考中'&&currentResult(x)==='結果待ち'?(x.history.at(-1)?.performed||x.history.at(-1)?.date||x.applied||'9999'):'9999'}function currentResult(x){if(TERMINAL.includes(x.status))return x.status;return x.history&&x.history.length?x.history[x.history.length-1].result:(TERMINAL.includes(x.status)?x.status:'結果待ち')}async function searchCompanies(){
+let unitApps47=localStorage.getItem("v42-unit104")==="true";const unit47=()=>unitApps47?'件':'社';let selectedIds=new Set();const CURRENT_YEAR=(()=>{const d=new Date();return d.getMonth()>=3?d.getFullYear():d.getFullYear()-1})();function fiscalYearFor(date){if(!date)return CURRENT_YEAR;const d=new Date(date+'T00:00:00');return isNaN(d)?CURRENT_YEAR:d.getFullYear()-(d.getMonth()<3?1:0)}const STAGES=['エントリー','書類選考','適性検査','一次面接','二次面接','三次面接','最終面接'],RESULTS=['結果待ち','未受検','免除','省略','通過','内定','不合格','辞退'],TERMINAL=['内定','不合格','辞退'],FIELDS=['jobUrl','action','company','role','source','priority','stage','applied','nextDate','nextEvent','contact','url','businessInfo','location','founded','employees','capital','representative','wikidataId','notes'];let activeYear=CURRENT_YEAR,data=load(),latestOverallAuto=null,sortKey='applied',sortDesc=false,stageOverrides=loadStageSettings(CURRENT_YEAR,CURRENT_YEAR),overallOverride=(()=>{try{return JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-v1')||'null')}catch(e){return null}})();const $=id=>document.getElementById(id);const THEMES={green:1,blue:1,lavender:1,rose:1,dark:1,orange:1,red:1,apricot:1,coral:1,terracotta:1,vermilion:1,amber:1,vividOrange:1,vividRed:1,teal:1,sunshine:1,premium:1,tangerine:1,mikan:1,sunsetOrange:1,peachOrange:1,custom:1},COLOR_KEYS={customBg:"bg",customCard:"card",customInk:"ink",customMuted:"muted",customLine:"line",customAccent:"accent",customMarkPath:"markPath",customMarkStar:"markStar"},CUSTOM_DEFAULTS={bg:"#f4f7f4",card:"#ffffff",ink:"#203129",muted:"#7b8880",line:"#e4eae5",accent:"#246b52",markPath:"#ffffff",markStar:"#9ce8b9"};function getCustom(){try{return{...CUSTOM_DEFAULTS,...JSON.parse(localStorage.getItem("shukatsu-custom-colors-v1")||"{}")}}catch(e){return{...CUSTOM_DEFAULTS}}}function applyTheme(name){const t=THEMES[name]?name:"green",root=document.documentElement;["--bg","--card","--ink","--muted","--line","--green","--mark-path","--mark-star"].forEach(k=>root.style.removeProperty(k));root.dataset.theme=t;if(t==="custom"){const c=getCustom();Object.entries({"--bg":c.bg,"--card":c.card,"--ink":c.ink,"--muted":c.muted,"--line":c.line,"--green":c.accent,"--mark-path":c.markPath,"--mark-star":c.markStar}).forEach(([k,v])=>root.style.setProperty(k,v))}localStorage.setItem("shukatsu-theme-v1",t);document.querySelectorAll("[data-theme-choice]").forEach(b=>b.setAttribute("aria-checked",b.dataset.themeChoice===t?"true":"false"))}function applyDesignTemplate(name){const choices={minimal:'green',vivid:'vividOrange',premium:'premium',dark:'dark',gradient:'gradient'};if(!choices[name])return;document.documentElement.dataset.design=name;localStorage.setItem('shukatsu-design-template-v1',name);applyTheme(choices[name]);document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.template===name?'true':'false'))}document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>applyDesignTemplate(b.dataset.template));document.documentElement.dataset.design=localStorage.getItem('shukatsu-design-template-v1')||'minimal';document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.template===document.documentElement.dataset.design?'true':'false'));function saveCustomColors(){const c={};Object.entries(COLOR_KEYS).forEach(([id,key])=>{c[key]=$(id).value});localStorage.setItem("shukatsu-custom-colors-v1",JSON.stringify(c));document.documentElement.dataset.design="custom";localStorage.removeItem("shukatsu-design-template-v1");document.querySelectorAll("[data-template]").forEach(b=>b.setAttribute("aria-pressed","false"));applyTheme("custom")}$("resetColorsBtn").onclick=()=>{localStorage.removeItem("shukatsu-custom-colors-v1");Object.entries(COLOR_KEYS).forEach(([id,key])=>{$(id).value=CUSTOM_DEFAULTS[key]});applyTheme("green");toast("初期配色に戻しました")};const savedColors=getCustom();Object.entries(COLOR_KEYS).forEach(([id,key])=>{$(id).value=savedColors[key];$(id).addEventListener("input",saveCustomColors)});applyTheme(localStorage.getItem("shukatsu-theme-v1")||"tangerine");const iconCanvas=$("iconPreview"),iconCtx=iconCanvas.getContext("2d"),iconCurrent=$("iconCurrent"),currentCtx=iconCurrent.getContext("2d"),ICON_COLORS=["#ff6d00","#e6002d","#246b52","#3868a8","#7653a6","#c46a20","#b9494e","#27342d"];let customPhoto=null,iconZoom=100,iconX=0,iconY=0;function drawDefaultIcon(color){iconCtx.clearRect(0,0,180,180);iconCtx.fillStyle=color;iconCtx.fillRect(0,0,180,180);const fg=(color==="#f5f4f0"||color==="#ff9a62")?"#432b20":"#fff";iconCtx.strokeStyle=fg;iconCtx.lineWidth=9;iconCtx.lineCap="round";iconCtx.beginPath();iconCtx.moveTo(38,120);iconCtx.lineTo(142,120);iconCtx.moveTo(90,108);iconCtx.lineTo(90,78);iconCtx.stroke();[38,90,142].forEach((x,i)=>{iconCtx.beginPath();iconCtx.arc(x,120,10,0,Math.PI*2);iconCtx.fillStyle=i===1?"#ffe9c4":fg;iconCtx.fill()});iconCtx.beginPath();iconCtx.moveTo(128,48);iconCtx.lineTo(133,59);iconCtx.lineTo(145,60);iconCtx.lineTo(136,68);iconCtx.lineTo(139,80);iconCtx.lineTo(128,74);iconCtx.lineTo(117,80);iconCtx.lineTo(120,68);iconCtx.lineTo(111,60);iconCtx.lineTo(123,59);iconCtx.closePath();iconCtx.fillStyle=fg;iconCtx.fill();localStorage.setItem("shukatsu-home-icon-color-v1",color);document.querySelectorAll("[data-icon-color]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.iconColor===color?"true":"false"))}function renderPhoto(){if(!customPhoto){drawDefaultIcon(localStorage.getItem("shukatsu-home-icon-color-v1")||ICON_COLORS[0]);return}iconCtx.clearRect(0,0,180,180);const scale=Math.max(180/customPhoto.width,180/customPhoto.height)*iconZoom/100,w=customPhoto.width*scale,h=customPhoto.height*scale;iconCtx.drawImage(customPhoto,(180-w)/2+iconX,(180-h)/2+iconY,w,h)}function imageFromData(data){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=data})}function updateIconPreview(){renderPhoto();currentCtx.clearRect(0,0,96,96);currentCtx.drawImage(iconCanvas,0,0,96,96)}async function loadStoredIcon(){try{const saved=localStorage.getItem("shukatsu-custom-home-icon-v1");if(saved){customPhoto=await imageFromData(saved);iconZoom=Number(localStorage.getItem("shukatsu-icon-zoom-v1")||100);iconX=Number(localStorage.getItem("shukatsu-icon-x-v1")||0);iconY=Number(localStorage.getItem("shukatsu-icon-y-v1")||0);$("iconZoom").value=iconZoom;$("iconX").value=iconX;$("iconY").value=iconY}}catch(e){customPhoto=null}updateIconPreview()}loadStoredIcon();document.querySelectorAll("[data-icon-color]").forEach(b=>b.onclick=()=>{customPhoto=null;localStorage.removeItem("shukatsu-custom-home-icon-v1");drawDefaultIcon(b.dataset.iconColor);updateIconPreview()});$("iconFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){toast("画像ファイルを選んでください");return}try{const img=await new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),probe=new Image();probe.onload=()=>{URL.revokeObjectURL(url);resolve(probe)};probe.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("image decode failed"))};probe.src=url});const c=document.createElement("canvas"),ctx=c.getContext("2d"),ratio=Math.min(1,700/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*ratio));c.height=Math.max(1,Math.round(img.naturalHeight*ratio));ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);customPhoto=await imageFromData(c.toDataURL("image/jpeg",.82));iconZoom=100;iconX=iconY=0;$("iconZoom").value=100;$("iconX").value=0;$("iconY").value=0;renderPhoto();toast("写真を読み込みました。拡大と位置を調整してください")}catch(err){toast("この画像を読み込めませんでした")}e.target.value=""};[["iconZoom","zoom"],["iconX","x"],["iconY","y"]].forEach(([id,key])=>$(id).oninput=()=>{const value=Number($(id).value);if(key==="zoom")iconZoom=value;if(key==="x")iconX=value;if(key==="y")iconY=value;if(customPhoto)renderPhoto()});$("resetPhotoIcon").onclick=()=>{customPhoto=null;localStorage.removeItem("shukatsu-custom-home-icon-v1");iconZoom=100;iconX=iconY=0;drawDefaultIcon(ICON_COLORS[0]);updateIconPreview();toast("初期アイコンに戻しました")};$("downloadIconBtn").onclick=async()=>{if(customPhoto){try{localStorage.setItem("shukatsu-custom-home-icon-v1",customPhotoToData());localStorage.setItem("shukatsu-icon-zoom-v1",String(iconZoom));localStorage.setItem("shukatsu-icon-x-v1",String(iconX));localStorage.setItem("shukatsu-icon-y-v1",String(iconY))}catch(e){toast("端末の保存容量が足りません。小さい画像を選んでください");return}}updateIconPreview();const help=$("iconSaveHelp"),image=$("iconSaveImage");image.src=iconCanvas.toDataURL("image/png");help.hidden=false;iconCanvas.toBlob(async blob=>{if(!blob){toast("画像を作成できませんでした");return}const file=new File([blob],"就活管理_ホーム画面アイコン.png",{type:"image/png"});try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"就活管理のアイコン"});toast("共有画面から「画像を保存」を選ぶか、下の画像を長押ししてください");return}}catch(e){if(e&&e.name==="AbortError"){toast("下の画像を長押しすると保存できます");return}}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);toast("下の画像を長押しして「写真に保存」を選んでください")},"image/png")};function customPhotoToData(){const c=document.createElement("canvas");c.width=customPhoto.width;c.height=customPhoto.height;c.getContext("2d").drawImage(customPhoto,0,0);return c.toDataURL("image/jpeg",.82)}$("themeBtn").onclick=()=>{const m=$("themeMenu"),open=m.hidden;m.hidden=!open;$("themeBtn").setAttribute("aria-expanded",String(open))};document.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>{$("themeMenu").hidden=true;$("themeBtn").setAttribute("aria-expanded","false");document.documentElement.dataset.design="custom";localStorage.removeItem("shukatsu-design-template-v1");document.querySelectorAll("[data-template]").forEach(t=>t.setAttribute("aria-pressed","false"));applyTheme(b.dataset.themeChoice)});document.addEventListener("click",e=>{if(!e.target.closest(".theme-wrap")){$("themeMenu").hidden=true;$("themeBtn").setAttribute("aria-expanded","false")}});STAGES.forEach(s=>$('stage').add(new Option(s,s)));RESULTS.forEach(s=>$('result').add(new Option(s,s)));['選考中',...TERMINAL].forEach(s=>$('filter').add(new Option(s,s)));$('today').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});window.applySyncedAppSettings=()=>{document.documentElement.dataset.design=localStorage.getItem('shukatsu-design-template-v1')||'minimal';applyTheme(localStorage.getItem('shukatsu-theme-v1')||'tangerine');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.template===document.documentElement.dataset.design?'true':'false'));const saved=getCustom();Object.entries(COLOR_KEYS).forEach(([id,key])=>{document.getElementById(id).value=saved[key]});stageOverrides=loadStageSettings(activeYear,CURRENT_YEAR);try{overallOverride=JSON.parse(localStorage.getItem('shukatsu-overall-adjustment-year-'+activeYear)||(activeYear===CURRENT_YEAR?localStorage.getItem('shukatsu-overall-adjustment-v1'):'null')||'null')}catch(e){overallOverride=null}render()};function load(){if(window.readOnly50)return window.readOnly50.map(normalize);try{const saved=JSON.parse(localStorage.getItem('shukatsu-manager-v2')||'[]');const deleted=new Set(JSON.parse(localStorage.getItem('shukatsu-deleted-ids-v1')||'[]'));return Array.isArray(saved)?saved.filter(x=>!deleted.has(x.id??x.Id)).map(r=>{const x=normalize(r);x.year=Number(x.year||fiscalYearFor(x.applied)||CURRENT_YEAR);return x}):[]}catch(e){alert('保存データを読み取れません。上書きを停止します');throw e}}function save(){if(new Set(data.map(x=>x.id)).size!==data.length)throw Error('応募IDが重複しています。保存を中止しました');if(window.readOnly50)throw Error('保護モード');const before48=localStorage.getItem('shukatsu-manager-v2')
+ if(before48){
+ const previous104=JSON.parse(before48)
+ if(Array.isArray(previous104)&&previous104.length){
+ const ids104=new Set(data.map(x=>x.id)),loss104=previous104.filter(x=>!ids104.has(x.id)).length
+ if((loss104===previous104.length||loss104>=Math.max(3,Math.ceil(previous104.length*.1)))&&!confirm('保存前の確認：'+previous104.length+'件のうち'+loss104+'件が登録一覧から外れます。意図した変更ですか？')){
+ data=load();render();throw Error('応募件数の急減により保存を中止しました')
+ }
+ }
+ }
+ try{refreshSerials();localStorage.setItem('shukatsu-manager-v2',JSON.stringify(data))}catch(e){data=load();throw e}window.remember48?.(before48);render();window.snapshot42?.('保存後');window.dispatchEvent(new Event('shukatsu-data-changed'))}function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function dateLabel(s){if(!s)return '—';const d=new Date(s+'T00:00:00');return isNaN(d)?esc(s):d.toLocaleDateString('ja-JP',{month:'short',day:'numeric'})}function wait48(x){return x.status==='選考中'&&currentResult(x)==='結果待ち'?(x.history.at(-1)?.performed||x.history.at(-1)?.date||x.applied||'9999'):'9999'}function currentResult(x){if(TERMINAL.includes(x.status))return x.status;return x.history&&x.history.length?x.history[x.history.length-1].result:(TERMINAL.includes(x.status)?x.status:'結果待ち')}async function searchCompanies(){
  const q=$("company").value.trim(),select=$("companyCandidates"),button=$("companyLookup");
  if(!q){$("lookupStatus").textContent="企業名を入力してください。";return}
  button.disabled=true;$("lookupStatus").textContent="候補を検索しています…";
@@ -106,7 +116,7 @@ function checkpoint(){if(window.readOnly50)return false;window.snapshot42?.('変
 }
 function safe48(raw){
  try{
- const obj=JSON.parse(raw),clean=map=>Object.fromEntries(Object.entries(map||{}).filter(([k,v])=>['docBase','active','quit','pass','offer','interviewPass','interviewTook','fail','entryCount','pending','untested'].includes(k)&&Number.isSafeInteger(v)&&v>=0&&v<=999999))
+ const obj=JSON.parse(raw),clean=map=>Object.fromEntries(Object.entries(map||{}).filter(([k,v])=>(/^base104_/.test(k)||['docBase','active','quit','pass','offer','interviewPass','interviewTook','fail','entryCount','pending','untested'].includes(k))&&Number.isSafeInteger(v)&&v>=0&&v<=999999))
  return {overall:clean(obj.overall),stages:Object.fromEntries(Object.entries(obj.stages||{}).filter(([k])=>STAGES.includes(k)).map(([k,v])=>[k,clean(v)]))}
  }catch{return {}}
 }
@@ -153,6 +163,32 @@ if(entryOverride?.total!=null)manual50.entryCount=entryOverride.total
 if(phase50[STAGES[1]]?.pass!=null)manual50.pass??=phase50[STAGES[1]].pass
 const docExplicit=groups.filter(g=>g.some(x=>doc103(x)==='explicit')).length
 const docInferred=actual47.pass-docExplicit
+// 旧設定はこの端末で最初に確認した集計を基準にする。新しい調整では設定と一緒に基準を保存。
+const old104='v42-origin104-'+activeYear+'-'+Number(unitApps47)
+const stamp104=JSON.stringify([src50,phase50])
+let origin104
+try{
+ origin104=JSON.parse(localStorage.getItem(old104)||'null')
+ if(yearData.length&&(!origin104||origin104.stamp!==stamp104)){
+ origin104={stamp:stamp104,v:actual47,rows:truth50}
+ if(Object.keys(src50).length||Object.keys(phase50).length)localStorage.setItem(old104,JSON.stringify(origin104))
+ }
+}catch{}
+for(const k in manual50){
+ if(k==='pass'&&Number.isInteger(src50.docBase))continue
+ const start=src50['base104_'+k]??origin104?.v[k]
+ if(Number.isInteger(start))manual50[k]+=actual47[k]-start
+}
+for(const [name,row] of Object.entries(phase50)){
+ const i=STAGES.indexOf(name)
+ if(i<1)continue
+ for(const k of Object.keys(truth50[i])){
+ if(i===1&&k==='pass'||!Number.isInteger(row[k]))continue
+ const start=src50['base104_'+i+'_'+k]??origin104?.rows[i]?.[k]
+ if(Number.isInteger(start))row[k]+=truth50[i][k]-start
+ }
+}
+
 if(manual50.pass!=null&&Number.isInteger(src50.docBase)){
  const adjusted=actual47.pass+manual50.pass-src50.docBase
  manual50.pass=adjusted
@@ -161,7 +197,7 @@ function solve50(set,phases){
  const problems=[],applied={...set},v={...actual47,...set}
  const revert=(keys,reason)=>{problems.push(reason);for(const k of keys){delete applied[k];v[k]=actual47[k]}}
  if(v.entryCount<v.total)revert(['entryCount','total'],'応募件数が企業数より少なくなっています')
- const n=unitApps47?v.entryCount:v.total,fields=['offer','active','fail','quit'],sum=fields.reduce((a,k)=>a+v[k],0)
+ for(const k in applied)if(v[k]<0)revert([k],labels[k]+'の差分を見直してください');const n=unitApps47?v.entryCount:v.total,fields=['offer','active','fail','quit'],sum=fields.reduce((a,k)=>a+v[k],0)
  if(sum!==n)revert([...fields,unitApps47?'entryCount':'total'],'内定・選考中・不合格・辞退の計 '+sum+' と総数 '+n+' が一致しません')
  const base=unitApps47?v.entryCount:v.total
  if(v.pass<0||v.pass>base)revert(['pass'],'書類通過は0から総数の範囲で指定してください')
@@ -173,7 +209,7 @@ function solve50(set,phases){
  delete values.mode;delete values.total
  if(i===1){delete values.pass;if(applied.pass!=null)values.pass=applied.pass}
  const row={...a,...values},sum=Object.keys(a).reduce((s,k)=>s+row[k],0)
- if(sum>base){
+ if(sum>base||Object.values(row).some(n=>n<0)){
  problems.push(name+'の内訳 '+sum+' が総数 '+base+' を超えています')
  if(i===1&&applied.pass!=null&&a.fail+a.pending+a.untested+a.quit+v.pass<=base){phaseApplied[name]={pass:v.pass};return {...a,pass:v.pass}}
  if(i===1){delete applied.pass;v.pass=a.pass}
@@ -240,7 +276,7 @@ if(calc50.issues.length){
 }
 const 
 {v:displays47,stages}=calc50,entryCount=displays47.entryCount,shown={...displays47,total:calc50.base}
-Object.assign(report42,{checkOther103:(e,p)=>joint103(e,p,true),docExplicit,docInferred,labels,truth50,status50,manual50,phase50,calc50,solve50,stages})
+Object.assign(report42,{doc103,checkOther103:(e,p)=>joint103(e,p,true),docExplicit,docInferred,labels,truth50,status50,manual50,phase50,calc50,solve50,stages})
 latestOverallAuto={...actual47}
 $('entryCountLabel').textContent='応募件数 '+entryCount+'件'
 $('rejectedCountLabel').textContent='不合格 '+displays47.fail+unit47()
@@ -308,7 +344,7 @@ if(latest48&&(latest48.stage!==x.stage||latest48.result!==result)){
  if(!confirm('履歴日が最新の「'+latest48.stage+'・'+latest48.result+'」を現在の状況にしますか？'))return
  x.stage=latest48.stage;result=latest48.result
 }
-x.status=TERMINAL.includes(result)?result:'選考中';window.finish48(x);if(id&&!window.compare50(data.find(y=>y.id===id),x))return;x.updatedAt=new Date().toISOString();if(!id)data.push(x);else data=data.map(a=>a.id===id?x:a);save();window.done42?.(x);close();toast('端末に保存しました')}catch(e){$('saveError47').textContent='保存エラー。入力は保持しています。空き容量を確認し、再試行してください。';$('saveError47').scrollIntoView();}finally{submit.disabled=false}};function backup(){return {format:'shukatsu-manager-backup-v2',exportedAt:new Date().toISOString(),applications:data.map(windowsShape),settings:{apps48:Object.fromEntries(Object.entries(localStorage).filter(([k])=>/^shukatsu-app48-\d{4}$/.test(k))),serials:window.serialMap,stageManual:localStorage.getItem('shukatsu-stage-manual-v2'),stage:localStorage.getItem('shukatsu-stage-overrides-v1'),overall:localStorage.getItem('shukatsu-overall-adjustment-v1'),stageByYear:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('shukatsu-stage-overrides-year-')).map(k=>[k,localStorage.getItem(k)])),overallByYear:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('shukatsu-overall-adjustment-year-')).map(k=>[k,localStorage.getItem(k)])),deleted:localStorage.getItem('shukatsu-deleted-ids-v1')}}}
+x.status=TERMINAL.includes(result)?result:'選考中';window.finish48(x);if(id&&!window.compare50(data.find(y=>y.id===id),x))return;x.updatedAt=new Date().toISOString();if(id&&!window.checkPass104(data.find(o=>o.id===id),x))return;if(!id)data.push(x);else data=data.map(a=>a.id===id?x:a);save();window.done42?.(x);close();toast('端末に保存しました')}catch(e){$('saveError47').textContent='保存エラー。入力は保持しています。空き容量を確認し、再試行してください。';$('saveError47').scrollIntoView();}finally{submit.disabled=false}};function backup(){return {format:'shukatsu-manager-backup-v2',exportedAt:new Date().toISOString(),applications:data.map(windowsShape),settings:{apps48:Object.fromEntries(Object.entries(localStorage).filter(([k])=>/^shukatsu-app48-\d{4}$/.test(k))),serials:window.serialMap,stageManual:localStorage.getItem('shukatsu-stage-manual-v2'),stage:localStorage.getItem('shukatsu-stage-overrides-v1'),overall:localStorage.getItem('shukatsu-overall-adjustment-v1'),stageByYear:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('shukatsu-stage-overrides-year-')).map(k=>[k,localStorage.getItem(k)])),overallByYear:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('shukatsu-overall-adjustment-year-')).map(k=>[k,localStorage.getItem(k)])),deleted:localStorage.getItem('shukatsu-deleted-ids-v1')}}}
 $('undoLocal').onclick=()=>{const raw=localStorage.getItem('career-restore');if(!raw)return alert('復元用コピーはまだありません');restore(JSON.parse(raw))}
 $('exportBtn').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backup(),null,2)],{type:'application/json'}));a.download='就活管理_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{restore(JSON.parse(await file.text()))}catch{alert('読込に失敗しました')}finally{e.target.value=''}};
 
@@ -439,7 +475,7 @@ function go(t,top=false){
  one('.intro h2').textContent=home?'応募状況':t
  one('.intro p').textContent=home?'数字で対象一覧、手動ラベルで調整内容を確認':''
  all('#nav42 button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===t)))
- layout46(t);layout102(t);if(t==='管理'){manage48();backups();window.loadCloud44?.()}
+ layout46(t);layout102(t);if(t==='管理')drafts104();if(t==='管理'){manage48();backups();window.loadCloud44?.()}
  if(calendar)drawCalendar()
  scrollTo(0,top?0:scrolls[t]||0);if(t==='企業'&&!top)requestAnimationFrame(()=>{if(page===t)scrollTo(0,scrolls[t]||0)})
 }
@@ -462,7 +498,7 @@ window.snapshot42=async reason=>{if(window.readOnly50)return;
  lastState=signature
  try{
  if(reason==='起動'){const [latest]=await keys();if(latest){const prev=await file('get',latest);if(prev&&signature===JSON.stringify([prev.applications,prev.settings]))return}}
- await file('put',v,key);if(JSON.stringify(await file('get',key))!==JSON.stringify(v))throw Error('端末コピーの照合に失敗');for(const old of (await keys()).slice(8))await file('delete',old);if(page==='管理')backups()}catch{lastState=null;alert('自動バックアップ失敗。手動で出力してください')}
+ await file('put',v,key);if(JSON.stringify(await file('get',key))!==JSON.stringify(v))throw Error('端末コピーの照合に失敗');await prune104();if(page==='管理')backups()}catch{lastState=null;alert('自動バックアップ失敗。手動で出力してください')}
 }
 const bin=()=>read('trash').filter(t=>Date.now()-t.at<30*ms)
 window.trash42=items=>write('trash',[...items.map(x=>({at:Date.now(),x})),...bin()])
@@ -480,8 +516,8 @@ async function backups(){
  data.push(fresh);save();write('trash',bin().filter(t=>t.x.id!==x.id));backups();toast('復元しました')
  })
  const ids=await keys(),copies=await Promise.all(ids.map(k=>file('get',k)))
- $('copies42').innerHTML=copies.map((v,i)=>v?'<p>'+new Date(v.exportedAt).toLocaleString('ja-JP')+' '+ids[i].split(' ')[1]+' ・ '+v.applications.length+'件 '+btn('copy'+i,'復元')+'</p>':'').join('')||'まだありません'
- copies.forEach((v,i)=>{if(v)$('copy'+i).onclick=()=>restore(v)})
+ $('copies42').innerHTML=copies.map((v,i)=>v?'<p>'+new Date(v.exportedAt).toLocaleString('ja-JP')+' '+esc(ids[i].split(' ')[1])+' ・ '+v.applications.length+'件 '+btn('copy'+i,'復元')+btn('export104'+i,'出力')+'</p>':'').join('')||'まだありません'
+ copies.forEach((v,i)=>{if(v){$('copy'+i).onclick=()=>restore(v);$('export104'+i).onclick=()=>download48(v,'世代-'+i)}})
 }
 for(const t of read('trash'))if(Date.now()-t.at>=30*ms&&!data.some(x=>x.id===t.x.id))file('delete','job:'+t.x.id).catch(()=>{})
 write('trash',bin())
@@ -492,7 +528,7 @@ put($('form'),'<small id="draft42"></small>','afterbegin')
 function draft(){
  if(!editing)return
  const values=Object.fromEntries(fields().map(el=>[el.id,el.value]))
- if(write(draftKey,{stamp:window.editStamp42||"",time:Date.now(),values,h:window.history42,plans:readPlans45()}))$('draft42').textContent='この端末に下書き保存済み'
+ if(write(draftKey,{checks:Object.fromEntries(fields().filter(el=>el.type==='checkbox').map(el=>[el.id,el.checked])),stamp:window.editStamp42||"",time:Date.now(),values,h:window.history42,plans:readPlans45()}))$('draft42').textContent='この端末に下書き保存済み'
 }
 function historyUI(){
  const h=window.history42
@@ -511,13 +547,13 @@ window.begin42=x=>{queueMicrotask(()=>simple49(read('simple100',false)));window.
  $('draft42').textContent='';$('job42').textContent=''
  loadExtra45(x);$('filePreview45').replaceChildren();const d=read(draftKey,null)
  if(d&&x&&d.stamp!==(x.updatedAt||'')){if(!write('conflict48-'+Date.now(),{...d,id:x.id}))return alert('下書きを退避できません');$('draft42').textContent='更新前の下書きを管理に退避しました'}
- else if(d&&confirm('保存中の下書きを再開しますか？')){fields().forEach(el=>{if(el.id!=='recordId'&&Object.hasOwn(d.values,el.id))el.value=d.values[el.id]});window.history42=d.h;if(d.plans)setPlans45(d.plans)}
+ else if(d&&confirm('保存中の下書きを再開しますか？')){fields().forEach(el=>{if(el.id!=='recordId'&&Object.hasOwn(d.values,el.id)){if(el.type==='checkbox')el.checked=d.checks?.[el.id]??el.checked;else el.value=d.values[el.id]}});window.history42=d.h;if(d.plans)setPlans45(d.plans)}
  all('#prepList50 input').forEach(el=>el.checked=$('prep50').value.split('|').includes(el.value));distinct47='';$('saveError47').textContent='';duplicate47();stage46(d&&$('stage').value?$('stage').value:x?.stage||'エントリー');historyUI()
  if(x){const f=await file('get','job:'+x.id);if(f&&editId===x.id){preview45(f,$('filePreview45'));$('job42').innerHTML=btn('getJob','求人票を保存');$('getJob').onclick=()=>download(f,f.name)}}
  })
 }
 $('form').addEventListener('input',draft)
-window.end42=()=>{editing=false;requestAnimationFrame(()=>scrollTo(0,scrollAt))}
+window.end42=()=>{editing=false;drafts104();requestAnimationFrame(()=>scrollTo(0,scrollAt))}
 window.done42=x=>{window.lock49=Date.now();
  localStorage.removeItem('v42-'+draftKey)
  const f=$('attach42').files[0]
@@ -606,12 +642,12 @@ function details44(x){const prior49=scrollY;if(page==='企業'&&!$('detail44').o
   if(read('draft-'+id,null))return alert('編集中の下書きがあります。編集画面から更新してください。')
   if(!confirm(a.company+' の '+a.stage+' を「'+result+'」に更新しますか？')||!checkpoint())return
   const quickReason=$('quickReason45').value.trim();const next={...a,extra:{...get45(a),reason:quickReason},status:TERMINAL.includes(result)?result:'選考中',updatedAt:new Date().toISOString(),history:[...a.history,{stage:a.stage,date:day(),mode:a.nextMode||'',action:a.action||'',note:'',result}]}
-  const prior=data
+  if(!window.checkPass104(a,next))return;const prior=data
   window.finish48(next);data=data.map(v=>v.id===id?next:v)
   try{save()}catch(err){data=prior;render();return alert('保存できませんでした。端末の空き容量を確認してください')}
   details44(next)
  }
- detail45(x);flowView46(x);tabs101(x);if(!dlg.open)dlg.showModal()
+ detail45(x);flowView46(x);tabs101(x);timeline104(x);if(!dlg.open)dlg.showModal()
  dlg.scrollTop=0
 }
 function cards44(){
@@ -862,7 +898,7 @@ function export45(){
 
 
 const section46=(id,title,h)=>'<section class="block45" id="'+id+'"><h3>'+title+'</h3>'+h+'</section>'
-put($('tools42'),section46('safety46','同期の保護','<p>前回から20%以上かつ3件以上の減少、または全件の減少で同期を一時停止します。</p><div id="alerts46">確認待ちはありません</div>'),'afterbegin')
+put($('tools42'),section46('safety46','同期の保護','<p>前回から10%以上かつ3件以上の減少、または全件の減少で同期を一時停止します。</p><div id="alerts46">確認待ちはありません</div>'),'afterbegin')
 const retry46=()=>$('syncNow').click()
 window.clear46=()=>{$('alerts46').textContent='確認待ちはありません'}
 window.pause46=(why,signature)=>{
@@ -1120,7 +1156,7 @@ function refresh46(){owners46();agenda46();monthly46();analytics46();layout46(pa
 put(document.body,'<dialog id="restore47"></dialog>')
 put(stats,'<div class="switch47"><button type="button" id="companies47">企業単位</button><button type="button" id="apps47">応募単位</button></div>','beforebegin')
 for(const [id,v] of [['companies47',false],['apps47',true]])$(id).onclick=()=>{
- unitApps47=v;metric='';$('stageAdjustPanel').hidden=true;render()
+ unitApps47=v;write('unit104',v);metric='';$('stageAdjustPanel').hidden=true;render()
 }
 put($('company').closest('.field'),'<div id="duplicate47" role="status"></div>')
 let distinct47=''
@@ -1434,7 +1470,7 @@ function refresh49(){
  if(new Set(data.map(serial)).size!==data.length)issues.push('固定番号の重複')
  $('balance49').textContent=(unitApps47?'応募':'企業')+'単位　'+(issues.join(' ・ ')||'状況の合計と総数が一致')
  $('balance49').classList.toggle('alert49',!!issues.length)
- refresh50();charts50();layout102(page);
+ refresh50();charts50();layout102(page);refresh104();
  if(page==='管理')buttons49()
  syncLabel()
 }
@@ -1590,7 +1626,9 @@ function editor50(focus){
  update();if($('apply50').disabled||!checkpoint())return
  const prev101=snapshot101(),prev50=state45(),saved=settings47(),key='shukatsu-app48-'+activeYear,prior=localStorage.getItem(key)
  try{
+ for(const k in edit)edit['base104_'+k]=a[k]
  if(edit.pass!=null)edit.docBase=a.pass
+ for(const [name,row] of Object.entries(ph))for(const k in row)edit['base104_'+STAGES.indexOf(name)+'_'+k]=truth50[STAGES.indexOf(name)][k]
  if(unitApps47)localStorage.setItem(key,JSON.stringify({overall:edit,stages:ph}))
  else{
  const {entryCount,...rest}=edit
@@ -1787,7 +1825,7 @@ function diff50(o){verify100(o);
  }
 }
 
-const release100='Ver.1.0.3'
+const release100='Ver.1.0.4'
 window.explain100=s=>{
  const t=String(s)
  if(/failed to fetch|networkerror|load failed/i.test(t))return '通信できません。接続を確認し、管理から同期を再試行してください。'
@@ -1812,7 +1850,7 @@ put($('tools42'),'<section class="block45" id="intro100"><h3>就活管理　'+re
 put(document.body,'<dialog id="help100"></dialog><dialog id="privacy100"><h2>就活管理</h2><p>画面の表示を一時停止しています。</p>'+btn('reveal100','表示を再開')+'</dialog>')
 function help100(history){
  const d=$('help100')
- d.innerHTML='<small>就活管理　'+release100+'</small><h2>'+(history?'更新履歴':'使い方')+'</h2>'+(history?'<h3>Ver.1.0.3</h3><p>履歴から書類通過を累計。企業別と応募別の差を保ち、手動調整を相互に検証します。</p><h3>Ver.1.0.2</h3><p>応募状況のカードと通過率を単位別に表示。自動集計と調整差は詳細から確認できます。</p><h3>Ver.1.0.1</h3><p>集計の確認と取り消し、端末別同期、コピー比較、企業詳細タブ、一覧の結果更新とメモ、管理の分類を追加。</p><h3>Ver.1.0.0</h3><p>集計と端末コピーの点検、画面の一時非表示、入力モードの記憶、管理の分類、重複チェックの改善。今後は修正を1.0.1、機能追加を1.1.0の形式で表示します。</p><h3>v50</h3><p>自動集計と確定数の分離、企業別復元と検索条件保存。</p><h3>v49・v48</h3><p>操作履歴、取り消し、日次コピー、予定通知。</p>':'<h3>1　応募を登録</h3><p>「追加」から企業名と応募日を入力します。簡易入力と詳細入力を切り替えられます。同じ会社の別求人は企業一覧の⌄から追加できます。</p><h3>2　結果と予定を記録</h3><p>企業名を押して編集します。結果が出たら段階、結果、連絡日を記録します。通知は管理から許可してください。</p><h3>3　集計を確認</h3><p>応募単位は1応募1件。企業単位は同年度の同名・統合企業をまとめます。「集計根拠・件数を調整」で自動値と差を確認し、空欄で自動に戻せます。</p><h3>4　データを守る</h3><p>管理から添付込みのコピーを保存できます。端末データはログアウト後も残るため、共有端末では専用のブラウザプロファイルを使用してください。画面を隠す機能は一時的な目隠しです。</p>')+btn('close100','閉じる')
+ d.innerHTML='<small>就活管理　'+release100+'</small><h2>'+(history?'更新履歴':'使い方')+'</h2>'+(history?'<h3>Ver.1.0.4</h3><p>集計根拠と調整の確認、選考履歴・タスク・下書きの整理、同期保護と世代バックアップを改善。</p><h3>Ver.1.0.3</h3><p>履歴から書類通過を累計。企業別と応募別の差を保ち、手動調整を相互に検証します。</p><h3>Ver.1.0.2</h3><p>応募状況のカードと通過率を単位別に表示。自動集計と調整差は詳細から確認できます。</p><h3>Ver.1.0.1</h3><p>集計の確認と取り消し、端末別同期、コピー比較、企業詳細タブ、一覧の結果更新とメモ、管理の分類を追加。</p><h3>Ver.1.0.0</h3><p>集計と端末コピーの点検、画面の一時非表示、入力モードの記憶、管理の分類、重複チェックの改善。今後は修正を1.0.1、機能追加を1.1.0の形式で表示します。</p><h3>v50</h3><p>自動集計と確定数の分離、企業別復元と検索条件保存。</p><h3>v49・v48</h3><p>操作履歴、取り消し、日次コピー、予定通知。</p>':'<h3>1　応募を登録</h3><p>「追加」から企業名と応募日を入力します。簡易入力と詳細入力を切り替えられます。同じ会社の別求人は企業一覧の⌄から追加できます。</p><h3>2　結果と予定を記録</h3><p>企業名を押して編集します。結果が出たら段階、結果、連絡日を記録します。通知は管理から許可してください。</p><h3>3　集計を確認</h3><p>応募単位は1応募1件。企業単位は同年度の同名・統合企業をまとめます。「集計根拠・件数を調整」で自動値と差を確認し、空欄で自動に戻せます。</p><h3>4　データを守る</h3><p>管理から添付込みのコピーを保存できます。端末データはログアウト後も残るため、共有端末では専用のブラウザプロファイルを使用してください。画面を隠す機能は一時的な目隠しです。</p>')+btn('close100','閉じる')
  $('close100').onclick=()=>d.close();d.showModal();d.scrollTop=0
 }
 $('guide100').onclick=$('start100').onclick=()=>help100(false)
@@ -2041,7 +2079,7 @@ async function version101(){
  const v=(await res.text()).match(/<meta name="version" content="([0-9.]+)"/)?.[1]
  if(!v)throw Error()
  el.textContent='Ver.'+v+' が配信されています'
- if('Ver.'+v!==release100&&v.localeCompare('1.0.3',undefined,{numeric:true})>0){
+ if('Ver.'+v!==release100&&v.localeCompare('1.0.4',undefined,{numeric:true})>0){
  $('upgrade101').hidden=false;$('upgrade101').textContent='Ver.'+v+' に更新'
  }
  }catch{el.textContent='更新を確認できません。オンラインで再試行してください'}
@@ -2052,14 +2090,131 @@ $('version101').onclick=version101
 setTimeout(version101,2500);window.addEventListener('online',version101)
 setInterval(()=>{if(!document.hidden)version101()},3600000)
 
+async function prune104(){
+ const ids=await keys(),days=new Set()
+ for(const [i,id] of ids.entries()){
+ const d=new Date(Number(id.split(':')[1].split('-')[0])).toLocaleDateString('sv-SE')
+ if(i<10||!days.has(d)&&days.size<14){days.add(d);continue}
+ await file('delete',id)
+ }
+}
+function sync104(){
+ if(!$('sync104'))return
+ const info=read('sync-info',{}),on=!!localStorage.getItem('shukatsu-sync-session-v1')
+ $('sync104').textContent=on&&info.at?'前回の同期 '+new Date(info.at).toLocaleString('ja-JP')+' ・ '+info.count+'件 ・ '+info.note:on?'同期完了を待っています':'この端末に保存中。同期設定からクラウドに接続できます。'
+}
+function drafts104(){
+ const host=$('drafts104');if(!host)return
+ const entries=Object.keys(localStorage).filter(k=>k.startsWith('v42-draft-')).map(k=>[k.slice(10),read(k.slice(4),{})]).filter(([,d])=>d.values).sort((a,b)=>b[1].time-a[1].time)
+ host.innerHTML='<summary>下書き　'+entries.length+'件</summary>'+entries.map(([id,d],i)=>'<p>'+esc(d.values.company||'新規入力')+'　'+new Date(d.time).toLocaleString('ja-JP')+' '+btn('draft104'+i,'再開')+'</p>').join('')
+ entries.forEach(([id],i)=>$('draft104'+i).onclick=()=>{
+ const x=data.find(a=>a.id===id)
+ if(!x&&id!==String(activeYear))return alert('対象年度と登録状況を確認してください')
+ open(x)
+ })
+}
+function timeline104(x){
+ const steps=[...x.history].sort((a,b)=>(a.performed||a.date||'').localeCompare(b.performed||b.date||''))
+ put(one('#detailContent .sub101'),'<details id="timeline104"><summary>選考タイムライン ・ '+steps.length+'件</summary><ol><li>'+esc(x.applied||'日付未設定')+'　応募</li>'+steps.map(h=>'<li>'+esc([h.performed||h.date,h.stage,h.result].join('　'))+(h.reported?'<br>通知 '+esc(h.reported):'')+(h.note?'<br>'+esc(h.note):'')+'</li>').join('')+'</ol></details>','afterend')
+}
+window.checkPass104=(x,y)=>{
+ if(!x||!report42.yearData.includes(x))return true
+ const r=report42,prior=r.eval46([x]),now=r.eval46([y])
+ if(prior[1]==='pass'||now[1]!=='pass'||r.displays47.pass<=r.actual47.pass)return true
+ if(!unitApps47&&r.groups.some((g,i)=>g.includes(x)&&r.outcomes[i][1]==='pass'))return true
+ return confirm('書類通過に手動加算があります。今回が新しい通過なら追加します。過去の調整分を補う場合はキャンセルして、先に手動調整を1つ減らしてください。連動中は調整元の単位で変更してください。')
+}
+function show104(key){
+ const r=report42,d=$('proof104'),k=card50[key],u=unit47(),groups=r.groups.filter((g,i)=>matches(g,r.outcomes[i],key))
+ const delta=r.displays47[k]-groups.length
+ d.innerHTML='<header><b>'+esc(label102(key))+'　'+r.displays47[k]+u+'</b>'+btn('close104','閉じる')+'</header><p>自動 '+groups.length+u+'　調整 '+delta50(delta)+u+'</p>'+
+ (key==='docNum'?'<p>履歴で確認 '+r.docExplicit+u+'　面接から推定 '+r.docInferred+u+'</p>':'')+
+ (delta?'<p class="flag104">差分 '+delta50(delta)+u+' は個別の応募と未照合です。'+btn('adjust104','調整を確認')+'</p>':'')+
+ btn('list104','対象の企業一覧へ')+groups.map((g,i)=>{
+ const xs=g.filter(x=>matches([x],r.eval46([x]),key))
+ const why=key==='docNum'?(xs.some(x=>r.doc103(x)==='explicit')?'履歴で確認':'面接から推定'):key==='rejected'?esc(xs[0]?.history.findLast(h=>h.result==='不合格')?.stage||xs[0]?.stage||'段階不明'):''
+ return '<section><b>'+esc(g[0].company)+'</b> '+why+'<div>'+xs.map(x=>'<button type="button" class="btn" data-proof="'+r.yearData.indexOf(x)+'">'+esc(serial(x)+' '+(x.role||'詳細'))+'</button>').join('')+'</div></section>'
+ }).join('')
+ $('close104').onclick=()=>d.close()
+ if($('adjust104'))$('adjust104').onclick=()=>{d.close();editor50(k)}
+ $('list104').onclick=()=>{d.close();reset();metric=key;render();go('企業',true)}
+ d.querySelectorAll('[data-proof]').forEach(b=>b.onclick=()=>{d.close();details44(r.yearData[+b.dataset.proof])})
+ d.showModal();d.scrollTop=0
+}
+function review104(){
+ const r=report42,problems=r.calc50.problems,issues=[]
+ for(const x of r.yearData){
+ const last=x.history.at(-1),why=[]
+ if(!last)why.push('履歴なし')
+ if(last&&(last.stage!==x.stage||(TERMINAL.includes(last.result)?last.result:'選考中')!==x.status))why.push('現在の状況と履歴が不一致')
+ if(x.history.some(h=>h.reported&&h.performed&&h.reported<h.performed))why.push('通知日が実施日より前')
+ if(x.history.some((h,i)=>i&&h.date<x.history[i-1].date))why.push('履歴日の順序')
+ if(r.doc103(x)==='inferred')why.push('書類通過を面接から推定')
+ if(why.length)issues.push([x,why.join(' ・ ')])
+ }
+ $('review104').innerHTML='<summary>集計・履歴の確認　'+issues.length+'件</summary>'+problems.map(t=>'<p>'+esc(t)+'</p>').join('')+btn('fix104','保留設定を確認・整理')+'<p>旧設定の保留欄は自動値に戻して表示します。内容を確認して保存すると、保留中の指定を解除できます。</p>'+issues.map(([x,t],i)=>'<p>'+btn('issue104'+i,esc(serial(x)+' '+x.company))+' '+t+'</p>').join('')
+ $('fix104').onclick=()=>editor50()
+ issues.forEach(([x],i)=>$('issue104'+i).onclick=()=>open(x))
+}
+function tasks104(){
+ $('todo104').hidden=homeSaved.home42===false;const rows=report42.yearData,plans=rows.flatMap(plans45).filter(p=>p.nextDate<=day()).sort((a,b)=>a.nextDate.localeCompare(b.nextDate))
+ const waits=rows.filter(x=>x.status==='選考中'&&currentResult(x)==='結果待ち').map(x=>[x,elapsed(x.history.at(-1)?.performed||x.history.at(-1)?.date||x.applied)]).filter(([,n])=>n>=0).sort((a,b)=>b[1]-a[1])
+ const items=[...plans.map(p=>[p,p.nextDate===day()?'今日':'期限超過 '+elapsed(p.nextDate)+'日',p.nextEvent||'予定']),...waits.map(([x,n])=>[x,'結果待ち '+n+'日',x.stage])]
+ $('todo104').innerHTML='<summary>対応リスト ・ 今日と期限超過 '+plans.length+'件</summary>'+items.map(([x,t,k],i)=>'<p>'+btn('task104'+i,esc(x.company))+' '+esc(t+' ・ '+k)+'</p>').join('')
+ items.forEach(([x],i)=>$('task104'+i).onclick=()=>details44(rows.find(a=>a.id===x.id)))
+}
+function group104(){
+ const buttons=all('#rows .group47 button')
+ const b=$('group104')
+ const update=()=>{b.hidden=!buttons.length;b.textContent=buttons.some(x=>x.getAttribute('aria-expanded')==='true')?'複数応募をすべて閉じる':'複数応募をすべて開く'}
+ for(const el of buttons)el.addEventListener('click',update)
+ b.onclick=()=>{const target=buttons.some(x=>x.getAttribute('aria-expanded')==='true')?'true':'false';for(const el of buttons)if(el.getAttribute('aria-expanded')===target)el.click()}
+ update()
+ const end=report42.list.filter(x=>TERMINAL.includes(x.status))
+ $('end104').textContent=['不合格','辞退','内定'].map(t=>t+' '+end.filter(x=>x.status===t).length+'件').join(' ・ ')
+ $('end104').hidden=!folded||!end.length
+}
+function refresh104(){
+ if(!$('proof104'))return
+ for(const key of ids102()){
+ const el=$(key).closest('.stat')
+ el.onclick=e=>{if(!e.target.closest('.manual47'))show104(key)}
+ el.onkeydown=e=>{if(e.target===el&&['Enter',' '].includes(e.key)){e.preventDefault();show104(key)}}
+ el.title='集計根拠と対象一覧'
+ }
+ review104();tasks104();group104()
+ const counts=new Map()
+ for(const g of report42.groups){
+ if(!matches(g,[], 'rejected'))continue
+ const x=g.filter(x=>x.status==='不合格').sort((a,b)=>(b.history.at(-1)?.date||'').localeCompare(a.history.at(-1)?.date||''))[0]
+ const name=x.history.findLast(h=>h.result==='不合格')?.stage||x.stage||'段階不明'
+ counts.set(name,(counts.get(name)||0)+1)
+ }
+ $('fail104').innerHTML='<summary>不合格の段階別内訳（自動）</summary><p>企業単位では直近の不合格を採用。</p>'+[...counts].map(([k,n])=>'<p>'+esc(k)+'　'+n+unit47()+'</p>').join('')
+}
+function start104(){
+ put(document.body,'<dialog id="proof104"></dialog>')
+ put($('home42'),'<details class="panel box104" id="todo104"></details>','afterend')
+ put($('break102'),'<details id="fail104"></details>','afterend')
+ put($('companyList'),'<div class="bar104">'+btn('group104','同一企業をまとめる')+'<small id="end104"></small></div>','afterbegin')
+
+ put($('tools42'),'<section class="panel box104" id="desk104"><h3>データの確認</h3><p id="sync104"></p><details id="review104"></details><details id="drafts104"></details><details><summary>バックアップと同期保護</summary><p>端末に直近10世代と最大14日分の代表コピーを保持。同期時に10%以上かつ3件以上の急減を検出すると一時停止します。</p>'+btn('back104','世代一覧へ')+btn('now104','今すぐ保存')+'</details></section>','afterbegin')
+ $('back104').onclick=()=>{const el=$('copies42');for(let a=el;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;el.scrollIntoView({block:'center'})}
+ $('now104').onclick=async()=>{lastState=null;await snapshot42('手動');await backups()}
+ $('form').addEventListener('change',draft)
+ window.addEventListener('pagehide',()=>{if(editing&&$('draft42').textContent.includes('保存済み'))draft()})
+ drafts104()
+}
+
+
 function syncLabel(){
  const status=$('syncMessage')?.textContent||''
- $('live42').textContent='● '+(!navigator.onLine?'オフライン':!localStorage.getItem('shukatsu-sync-session-v1')?'端末保存':(status.includes('失敗')||status.includes('エラー')?'同期失敗 ・ '+status:status.includes('同期しています')?'同期中':window.pending48?.().rows.length||window.pending48?.().deleted.length?'端末保存済み ・ 未同期':status.includes('同期しました')?'クラウド保存済み':status||'同期確認中'))+'　/　Ver.1.0.3'
+ $('live42').textContent='● '+(!navigator.onLine?'オフライン':!localStorage.getItem('shukatsu-sync-session-v1')?'端末保存':(status.includes('失敗')||status.includes('エラー')?'同期失敗 ・ '+status:status.includes('同期しています')?'同期中':window.pending48?.().rows.length||window.pending48?.().deleted.length?'端末保存済み ・ 未同期':status.includes('同期しました')?'クラウド保存済み':status||'同期確認中'))+'　/　Ver.1.0.4';sync104()
 }
 $('live42').onclick=()=>$('syncBtn').click()
 if($('syncMessage'))new MutationObserver(syncLabel).observe($('syncMessage'),{childList:true,subtree:true})
 window.addEventListener('online',syncLabel);window.addEventListener('offline',syncLabel)
-$('rates102').after($('home42'));$('home42').before($('focus49'));syncLabel();render();go('ホーム');health49();reminders46();snapshot42('起動')
+$('rates102').after($('home42'));$('home42').before($('focus49'));start104();syncLabel();render();go('ホーム');health49();reminders46();snapshot42('起動')
 })()
 
 </script><style>body .grid>* ,body .form *, .filters>*,.aside>*{min-width:0}
@@ -2404,6 +2559,20 @@ body .stats .stat .manual47{position:absolute!important;right:3px;bottom:2px;fon
 @media(max-width:840px){body .wrap .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}}
 @media(max-width:359px){body .wrap .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 body .wrap .stats .stat:has(#upcoming){display:none!important}
+</style><style>#proof104{width:min(94vw,510px);max-height:82dvh;padding:0 16px 14px;border:1px solid #ea923944;border-radius:18px;color:inherit;background:var(--card,#fff)}
+#proof104::backdrop{background:#36190966}
+#proof104 header,.bar104{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:10px 0}
+#proof104 header{position:sticky;top:0;background:var(--card,#fff);z-index:2}
+#proof104 section,.box104 details,#timeline104,#fail104{margin-top:8px;border-top:1px solid #e78c363d;padding:10px 0;overflow-wrap:anywhere}
+#proof104 .btn,.box104 .btn{margin:4px 2px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#proof104 p,.box104 p,#timeline104 li{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#timeline104 li{border-left:2px solid #ff8929;padding:5px 10px;list-style:none}
+#timeline104 ol{padding-left:6px}
+.box104{padding:13px;margin:10px 0}
+.box104 summary,#timeline104 summary,#fail104 summary{cursor:pointer;font-weight:650;font-size:13px}
+.flag104,.group104{background:#ff892921}
+body:not([data-screen="ホーム"]) #todo104,body #rows tr[hidden],body #rows tr[hidden] td{display:none!important}
+@media(max-width:540px){.box104 .btn,#proof104 .btn,.bar104 .btn,#controls50 .btn{min-height:38px;padding:7px 10px;font-size:12px}#desk104,#todo104{padding:12px}body #controls50{gap:6px}body #live42{overflow-wrap:anywhere}body #rows .group104{margin-bottom:6px}}
 </style></body></html>
 
 

@@ -195,14 +195,14 @@ async function sync(){
  const tomb=new Set(markers.map(r=>r.id)),byId=new Map(remote.map(r=>[r.id,r]))
  const upload=[],removals=[],conflicts=[]
  const accepted=read('allow46',null)
- const signature=JSON.stringify([user,remote.length,prior,deleted.slice().sort(),markers.length,data.length])
+ const signature=JSON.stringify([user,remote.map(x=>x.id).sort(),Object.keys(base).sort(),deleted.slice().sort(),markers.map(x=>x.id).sort(),data.map(x=>x.id).sort()])
  const approved=accepted===signature
  const stop=(why)=>{
  window.pause46?.(why,signature)
  throw Error(why+'。管理画面で確認してください')
  }
- const large=(n,total)=>n>=Math.max(3,Math.ceil(total*.2))||total>0&&n===total
- if(!approved&&(large(prior-remote.length,prior)||large(prior-data.length,prior)||large(deleted.length,remote.length)||large(data.filter(x=>tomb.has(x.id)).length,data.length)))stop('件数の急減を検出　前回 '+prior+'件／クラウド '+remote.length+'件／端末 '+data.length+'件／削除待ち '+deleted.length+'件')
+ const large=(n,total)=>n>=Math.max(3,Math.ceil(total*.1))||total>0&&n===total
+ if(!approved&&(large(Object.keys(base).filter(id=>!byId.has(id)).length,prior)||large(prior-remote.length,prior)||large(prior-data.length,prior)||large(deleted.length,remote.length)||large(data.filter(x=>tomb.has(x.id)).length,data.length)))stop('件数の急減を検出　前回 '+prior+'件／クラウド '+remote.length+'件／端末 '+data.length+'件／削除待ち '+deleted.length+'件')
  for(const item of data){
  const r=byId.get(item.id),old=base[item.id]
  const localChanged=!old||old.local!==item.updatedAt
@@ -242,7 +242,7 @@ async function sync(){
  if(latest.some(r=>deletedSet.has(r.id)))throw Error('削除記録と応募が不一致のため保留しました')
  if(data.some(x=>!deletedSet.has(x.id)&&!latest.some(r=>r.id===x.id)))throw Error('同期中に件数が変わりました。再同期してください')
  const next=latest.map(r=>({...normalize({...r.payload,id:r.id}),updatedAt:r.updated_at}))
- if(JSON.stringify(next)!==localAtStart&&data.length)window.snapshot42?.('同期前')
+ if(!approved&&large(data.length-next.length,data.length))stop('同期後の件数が急減します');if(JSON.stringify(next)!==localAtStart&&data.length){await window.snapshot42?.('同期前');if(dirty()){again=true;return}}
  localStorage.setItem('shukatsu-manager-v2',JSON.stringify(next))
  data=next
  localStorage.setItem(ownerKey,user)
