@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta name="referrer" content="no-referrer"><meta name="application-name" content="就活管理"><meta name="version" content="1.0.1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ff6d00"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="就活管理"><title>就活管理</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><style>
+<html lang="ja"><head><meta name="referrer" content="no-referrer"><meta name="application-name" content="就活管理"><meta name="version" content="1.0.2"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ff6d00"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="就活管理"><title>就活管理</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><style>
 :root{--green:#246b52;--dark:#18382c;--bg:#f4f7f4;--card:#fff;--ink:#203129;--muted:#7b8880;--line:#e4eae5;--mint:#e9f3ed;--orange:#bd6c37;--red:#b44f50;--blue:#5875a1;--control:#fff;--soft:#fafbfa;--hover:#fbfdfb;--tip:#f0f6f1;--mark-path:#fff;--mark-star:#9ce8b9}[data-theme="blue"]{--green:#3868a8;--dark:#24416d;--bg:#f2f6fc;--ink:#1e2e45;--muted:#758397;--line:#dce5f1;--mint:#e8f0fb;--control:#fff;--soft:#f8fafd;--hover:#f3f7fc;--tip:#edf3fb}[data-theme="lavender"]{--green:#7653a6;--dark:#49336a;--bg:#f7f4fb;--ink:#30283c;--muted:#877d93;--line:#e8e0f0;--mint:#f0eafa;--control:#fff;--soft:#fbf9fd;--hover:#f8f4fc;--tip:#f2edf8}[data-theme="rose"]{--green:#b04f68;--dark:#713447;--bg:#fcf4f6;--ink:#3c2830;--muted:#907c82;--line:#efdee3;--mint:#f9eaf0;--control:#fff;--soft:#fdf9fa;--hover:#fcf3f6;--tip:#f9edf1}[data-theme="orange"]{--green:#c46a20;--dark:#794111;--bg:#fff7ef;--ink:#382a1c;--muted:#907d6b;--line:#f0e1d0;--mint:#fbeada;--control:#fff;--soft:#fdfaf6;--hover:#fff4e8;--tip:#fbefe0}[data-theme="red"]{--green:#b9494e;--dark:#722f35;--bg:#fcf3f3;--ink:#382528;--muted:#907b7d;--line:#efdddd;--mint:#f8e9e9;--control:#fff;--soft:#fdf9f9;--hover:#fcf1f1;--tip:#f8eded}[data-theme="apricot"]{--green:#d8784f;--dark:#87472e;--bg:#fff6f1;--ink:#38251e;--muted:#91786f;--line:#eedfd7;--mint:#fae9df;--control:#fdf9f6;--soft:#fff3eb;--hover:#fbede4;--tip:undefined}[data-theme="coral"]{--green:#d96568;--dark:#823b42;--bg:#fff4f3;--ink:#392326;--muted:#907679;--line:#efdcdc;--mint:#f9e8e7;--control:#fdf9f8;--soft:#fff1ef;--hover:#f9e9e7;--tip:undefined}[data-theme="terracotta"]{--green:#ad5944;--dark:#6f382c;--bg:#fbf3ef;--ink:#33241f;--muted:#8a7770;--line:#eaddd7;--mint:#f4e5dd;--control:#fcf9f7;--soft:#fbefea;--hover:#f7eae4;--tip:undefined}[data-theme="vermilion"]{--green:#c84632;--dark:#7b3028;--bg:#fff3ef;--ink:#38221e;--muted:#90766f;--line:#eedbd5;--mint:#f8e6df;--control:#fdf9f7;--soft:#fff0e9;--hover:#f9e7e0;--tip:undefined}[data-theme="amber"]{--green:#bd7d12;--dark:#704809;--bg:#fff8e8;--ink:#342918;--muted:#887c65;--line:#ece2ce;--mint:#f6edda;--control:#fcfaf5;--soft:#fff5df;--hover:#f7f0df;--tip:undefined}[data-theme="dark"]{--green:#63bd91;--dark:#9ad7b6;--bg:#151b18;--card:#202924;--ink:#e8f0eb;--muted:#a2b0a7;--line:#35423a;--mint:#283c31;--control:#26312b;--soft:#252e29;--hover:#2a3630;--tip:#293a30}[data-theme="vividOrange"]{--green:#ff7800;--dark:#a33d00;--bg:#fff5e9;--ink:#382719;--muted:#8b7563;--line:#f0ddc8;--mint:#ffead2;--control:#fff;--soft:#fff9f2;--hover:#fff2e3;--tip:#fff0db}[data-theme="vividRed"]{--green:#e6002d;--dark:#8f0020;--bg:#fff1f3;--ink:#351b21;--muted:#8a7077;--line:#efd9de;--mint:#ffe2e8;--control:#fff;--soft:#fff7f8;--hover:#ffedf0;--tip:#ffebef}[data-theme="teal"]{--green:#008b8b;--dark:#005858;--bg:#effafa;--ink:#183131;--muted:#6d8585;--line:#d5e9e8;--mint:#dcf2f0;--control:#fff;--soft:#f7fcfb;--hover:#eaf8f6;--tip:#e5f6f4}[data-theme="sunshine"]{--green:#d29a00;--dark:#806000;--bg:#fff9e8;--ink:#342c18;--muted:#887c5c;--line:#ece2c8;--mint:#f7efda;--control:#fff;--soft:#fffcf2;--hover:#fff7dc;--tip:#fff5d7}[data-theme="premium"]{--green:#9b7a43;--dark:#544326;--bg:#f6f3ed;--ink:#2d2a24;--muted:#81796d;--line:#e6dfd2;--mint:#eee8dc;--control:#fff;--soft:#faf8f4;--hover:#f4f0e7;--tip:#f2eee5}[data-theme="gradient"] .intro{background:linear-gradient(120deg,#7653a6,#d96568 55%,#ff7800);color:white;padding:18px;border-radius:16px}[data-theme="gradient"] .intro p,[data-theme="gradient"] .today{color:#ffffffd9}.design-templates{border-top:1px solid var(--line);margin:8px 0;padding:9px 0}.design-templates h3{font-size:11px;margin:2px 0 7px}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.template-grid>button{padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);text-align:left;font-size:10px}.template-grid>button[aria-pressed="true"]{outline:2px solid var(--green);border-color:var(--green)}.preview{display:block;height:48px;border-radius:5px;margin-bottom:4px;padding:5px;font-style:normal;overflow:hidden;background:#f4f7f4;color:#203129}.preview b,.preview span{display:block;font-size:7px}.preview em{display:inline-block;width:30%;height:12px;margin:5px 3px 0 0;background:white;border:1px solid #ddd;border-radius:3px}.preview.vivid{background:linear-gradient(130deg,#ff7800,#e6002d);color:white}.preview.premium{background:#f3eee4;color:#4b402f}.preview.premium em{border-color:#c5ad7a}.preview.dark{background:#151b18;color:white}.preview.dark em{background:#283c31;border-color:#456}.preview.gradient{background:linear-gradient(130deg,#7653a6,#d96568,#ff7800);color:white}.preview.gradient em{background:#ffffffcc;border:0}[data-design="minimal"] .stat,[data-design="minimal"] .panel{box-shadow:none;border-radius:8px}[data-design="premium"] .stat,[data-design="premium"] .panel{box-shadow:0 5px 22px #54432610;border-radius:16px} [data-theme="tangerine"]{--green:#ff6d00;--dark:#a63b00;--bg:#fff4e9;--ink:#3b281c;--muted:#8f7461;--line:#f0ddcc;--mint:#ffe8d2;--control:#fff;--soft:#fff9f3;--hover:#fff0e1;--tip:#fff0dd}[data-theme="mikan"]{--green:#ff8f00;--dark:#a35700;--bg:#fff7e8;--ink:#3b2c1c;--muted:#8b775f;--line:#efe1c9;--mint:#ffedcf;--control:#fff;--soft:#fffbf2;--hover:#fff3d9;--tip:#fff2d3}[data-theme="sunsetOrange"]{--green:#f4511e;--dark:#9f2f0d;--bg:#fff2ed;--ink:#38241e;--muted:#8c7169;--line:#efdcd5;--mint:#ffe4d9;--control:#fff;--soft:#fff8f5;--hover:#ffede5;--tip:#ffebe3}[data-theme="peachOrange"]{--green:#ff9a62;--dark:#9e4e23;--bg:#fff5ef;--ink:#39271f;--muted:#8e796e;--line:#efded4;--mint:#ffeadc;--control:#fff;--soft:#fffaf6;--hover:#fff0e6;--tip:#fff0e5}.top{isolation:isolate;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.top,.brand,.mark,.mark svg{opacity:1;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.mark svg{shape-rendering:geometricPrecision}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:26px 28px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.theme-wrap{position:relative}.theme-menu{position:absolute;z-index:8;right:0;top:44px;width:250px;max-height:min(70vh,520px);overflow:auto;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 32px #0002}.theme-menu[hidden]{display:none}.theme-choice{display:flex;align-items:center;gap:9px;width:100%;padding:9px;border:0;border-radius:7px;background:transparent;color:var(--ink);text-align:left}.theme-choice:hover,.theme-choice[aria-checked="true"]{background:var(--mint)}.theme-dot{width:15px;height:15px;border-radius:50%;background:var(--swatch);border:1px solid #0002}.theme-custom{border-top:1px solid var(--line);margin-top:5px;padding-top:9px}.theme-custom h3{font-size:11px;margin:2px 0 7px}.theme-color-row{display:flex;align-items:center;justify-content:space-between;padding:5px 2px;color:var(--ink);font-size:11px}.theme-color-row input{width:38px;height:28px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--control)}.mark svg{width:29px;height:29px;display:block}.brand{display:flex;align-items:center;gap:11px}.mark{height:42px;width:42px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}.brand h1{font-size:18px;margin:0}.brand small{display:block;font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.08em}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--control);color:var(--ink);font-weight:650}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.icon{font-size:17px;padding:8px 11px}.intro{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}.intro h2{font-size:25px;margin:0 0 6px;letter-spacing:-.03em}.intro p{margin:0;color:var(--muted);font-size:12px}.today{font-size:11px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 6px 20px #19382b08}.stat{padding:15px 17px}.stat-label{color:var(--muted);font-size:11px}.stat-num{font-size:26px;font-weight:750;margin-top:5px;letter-spacing:-.04em}.stat-num small{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}.stat-sub{margin-top:3px;color:var(--muted);font-size:10px;font-weight:550}.icon-custom{border-top:1px solid var(--line);margin-top:8px;padding:9px 2px 2px}.icon-custom h3{font-size:11px;margin:2px 0 4px}.icon-custom p{font-size:10px;line-height:1.45;color:var(--muted);margin:0 0 7px}.icon-editor{display:flex;align-items:center;justify-content:center;gap:11px;margin:8px 0}.icon-editor>div{text-align:center}.icon-editor small{display:block;font-size:9px;color:var(--muted);margin-bottom:3px}.icon-editor canvas{display:block;width:62px;height:62px;border-radius:14px}.icon-editor #iconPreview{width:74px;height:74px;margin:0}.icon-range{display:grid;grid-template-columns:75px 1fr;align-items:center;gap:8px;font-size:10px;color:var(--muted);margin:5px 0}.icon-range input{width:100%;min-width:0}.icon-palette-title{font-size:10px;margin:7px 0 5px;color:var(--ink)}.icon-swatches{display:grid;grid-template-columns:repeat(7,minmax(0,25px));gap:8px;margin-bottom:8px}.icon-swatches button{border:2px solid var(--card);outline:1px solid var(--line);width:25px;height:25px;border-radius:50%;background:var(--swatch);padding:0}.icon-swatches button[aria-pressed="true"]{outline:2px solid var(--ink)}#iconPreview{display:block;width:72px;height:72px;border-radius:16px;margin:0 auto 8px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}.panel{overflow:hidden}.listhead{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;gap:10px}.listhead strong{font-size:14px}.count{color:var(--muted);font-size:11px;margin-left:6px}.filters{display:flex;gap:7px}.filters input,.filters select{height:35px;border:1px solid var(--line);border-radius:8px;padding:0 9px;max-width:190px;background:var(--control);color:var(--ink)}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;padding:10px 14px;background:var(--soft);border-block:1px solid var(--line);font-size:10px;color:var(--muted)}td{padding:12px 14px;border-bottom:1px solid #eff2ef;font-size:11px}tbody tr:hover{background:var(--hover)}.company{font-size:12px;font-weight:700}.minor{font-size:10px;color:var(--muted);margin-top:3px}.pill{display:inline-block;background:#edf1ee;color:#68756e;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:650}.pill.選考中{background:#edf2fa;color:var(--blue)}.pill.内定{background:#e9f4ec;color:var(--green)}.pill.不合格,.pill.辞退{background:#faeeee;color:var(--red)}.soon{color:var(--orange);font-weight:700}.rowbtn{border:0;background:none;color:var(--green);padding:3px 5px}.empty{text-align:center;padding:38px 14px;color:var(--muted);font-size:12px}.aside{display:grid;gap:12px;align-content:start}.asidebox{padding:16px}.asidebox h3{font-size:12px;margin:0 0 12px}.stage-line,.todo{font-size:11px;padding:8px 0;border-top:1px solid #eef1ee}.stage-line:first-of-type,.todo:first-of-type{border-top:0}.stage-line{display:flex;justify-content:space-between}.stage-line span:last-child{color:var(--muted)}.todo b{font-size:11px}.todo small{display:block;color:var(--muted);margin-top:3px}.tip{font-size:10px;color:#63766a;line-height:1.65;background:var(--tip);border-radius:8px;padding:10px}.modal{display:none;position:fixed;z-index:5;inset:0;background:#14231db5;padding:14px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:var(--card);color:var(--ink);width:min(620px,100%);max-height:min(94vh,900px);overflow:auto;border-radius:15px;padding:20px;box-shadow:0 20px 80px #0003}.dlghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.dlghead h2{margin:0;font-size:17px}.close{border:0;background:none;font-size:24px;color:var(--muted)}.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#617168;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;outline:none;background:var(--control);color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:#79a58c}.field textarea{min-height:58px;resize:vertical}.history{max-height:115px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:10px;color:#56645a}.history-item+.history-item{border-top:1px solid #eff1ef;padding-top:6px;margin-top:6px}.history-mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:10px}.history-mode select{width:auto;min-width:96px;border:1px solid var(--line);border-radius:6px;padding:4px;background:var(--control);color:var(--ink);font-size:12px}.dlgfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#1d3328;color:#fff;padding:10px 15px;border-radius:10px;font-size:12px;display:none;z-index:10}.toast.show{display:block}.syncbar{color:var(--muted);font-size:10px;text-align:center;margin-top:14px}
 @media(max-width:760px){.wrap{padding:17px 12px 32px}.top{margin-bottom:18px}.brand small{display:none}.mark{width:38px;height:38px}.actions .label{display:none}.actions .btn{padding:9px 11px}.intro{align-items:start}.intro h2{font-size:22px}.today{font-size:10px;text-align:right}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px}.stat-num{font-size:23px}.grid{grid-template-columns:1fr}.aside{grid-template-columns:1fr 1fr}.asidebox:nth-child(2){grid-column:1/-1}.asidebox.tipbox{grid-column:1/-1}.listhead{align-items:stretch;flex-direction:column}.filters input{flex:1;max-width:none}.filters select{max-width:135px}.table-scroll{overflow:visible}table,tbody,tr,td{display:block;width:100%}thead{display:none}tbody{display:grid;gap:9px;padding:0 10px 11px}tbody tr{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--card);display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;white-space:normal}td{border:0;padding:2px;font-size:10px;white-space:normal}td:first-child{grid-column:1/-1}td:nth-child(2){grid-column:1}td:nth-child(3){grid-column:2}td:nth-child(4){grid-column:1}td:nth-child(5){grid-column:2}td:nth-child(6){grid-column:1/-1}td:nth-child(7){grid-column:1/-1;justify-self:end}.empty{padding:25px 10px}.form{grid-template-columns:1fr 1fr;gap:7px}.field{gap:3px}.field input,.field select,.field textarea{padding:7px 8px;font-size:13px}.dialog{padding:16px;max-height:94dvh}.dlgfoot{position:sticky;bottom:-16px;background:var(--card);padding:10px 0 0}.syncbar{font-size:9px}}
 @media(max-width:390px){.asidebox:nth-child(2){grid-column:auto}.stage-line>b{flex-basis:82px}.stage-line span:last-child{font-size:12px}.corp-grid{grid-template-columns:1fr 1fr}.corp-grid .field:first-child{grid-column:1/-1}.lookup-row{grid-template-columns:minmax(0,1fr) auto}.lookup-btn{justify-self:stretch;padding-inline:8px}.aside{grid-template-columns:1fr}.asidebox.tipbox{grid-column:auto}.today{max-width:100px}.filters select{max-width:120px}.form{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.field.full{grid-column:1/-1}}
@@ -187,11 +187,10 @@ for(const [id,key] of Object.entries({total:'total',entry47:'entryCount',active:
 }
 window.report42.actual47=actual47
 window.report42.displays47=displays47
-$('overallSummary').innerHTML='<div class="minor">'+(unitApps47?'応募単位 ・ 調整は応募単位にのみ反映':'企業単位 ・ 同一年度の同名企業は1社。統合設定を優先し、内定、選考中、不合格、辞退の順で代表状況を決定。')+'　応募企業数と応募件数は常に別々に表示します。</div>'+Object.entries(labels).map(([k,label])=>'<div class="overall-row">'+label+'<b>'+Number(displays47[k])+suffix47(k)+(hand47(k)?'（手動）':'')+'</b></div>').join('')+'<p>書類通過／応募 '+(shown.total?Math.round(shown.pass/shown.total*100)+'%':'－')+'<br>面接通過／実施 '+(shown.interviewTook?Math.round(shown.interviewPass/shown.interviewTook*100)+'%':'－')+'</p>'
-
+$('overallSummary').innerHTML=Object.entries(labels).filter(([k])=>k!==(unitApps47?'total':'entryCount')).map(([k,label])=>'<div class="overall-row">'+label+'<b>'+Number(displays47[k])+suffix47(k)+(hand47(k)?'（手動）':'')+'</b></div>').join('')+'<p>書類通過／応募 '+(shown.total?(shown.pass/shown.total*100).toFixed(1)+'%':'—')+'<br>面接通過／実施 '+(shown.interviewTook?(shown.interviewPass/shown.interviewTook*100).toFixed(1)+'%':'—')+'</p>'
 $('stageSummary').innerHTML=stages.map(({pass,fail,pending,untested,quit},i)=>{
  const name=STAGES[i],target=pass+fail+pending+untested+quit
- return '<div class="stage-line" data-stage="'+name+'" data-total="'+entryCount+'" data-pass="'+pass+'" data-fail="'+fail+'" data-untested="'+untested+'" data-pending="'+pending+'"><b>'+name+' ・ '+((i?calc50.phaseApplied[name]:hand47('entryCount'))?'手動':'自動')+(!i?' '+entryCount+'件（内訳は登録分）':'')+'</b><span>対象 '+target+unit47()+'　通過 '+pass+'　不合格 '+fail+'<br>未実施 '+untested+'　結果待ち '+pending+'　辞退 '+quit+bars('通過率',pass,pass+fail,rate(pass,fail))+'</span></div>'
+ return '<div class="stage-line" data-stage="'+name+'" data-total="'+entryCount+'" data-pass="'+pass+'" data-fail="'+fail+'" data-untested="'+untested+'" data-pending="'+pending+'"><b>'+name+' ・ '+((i?calc50.phaseApplied[name]:hand47(unitApps47?'entryCount':'total'))?'手動':'自動')+(!i?' '+calc50.base+unit47()+'（内訳は登録分）':'')+'</b><span>対象 '+target+unit47()+'　通過 '+pass+'　不合格 '+fail+'<br>未実施 '+untested+'　結果待ち '+pending+'　辞退 '+quit+bars('通過率',pass,pass+fail,rate(pass,fail))+'</span></div>'
 }).join('')
 const sources=new Map(),months=new Set()
 for(const x of yearData){
@@ -365,7 +364,7 @@ function go(t,top=false){
  one('.intro h2').textContent=home?'応募状況':t
  one('.intro p').textContent=home?'数字で対象一覧、手動ラベルで調整内容を確認':''
  all('#nav42 button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===t)))
- layout46(t);if(t==='管理'){manage48();backups();window.loadCloud44?.()}
+ layout46(t);layout102(t);if(t==='管理'){manage48();backups();window.loadCloud44?.()}
  if(calendar)drawCalendar()
  scrollTo(0,top?0:scrolls[t]||0);if(t==='企業'&&!top)requestAnimationFrame(()=>{if(page===t)scrollTo(0,scrolls[t]||0)})
 }
@@ -564,9 +563,9 @@ function cards44(){
  $('finished44').textContent='選考終了 '+count+'件 ・ '+(hide?'表示する':folded?'絞り込み中は表示':'折りたたむ')
  $('finished44').disabled=folded&&!hide
  if(hide)$('count').textContent='表示 '+(list.length-count)+'件 / 全'+list.length+'件'
- const due=todos.filter(x=>x.nextDate===day()),waits=yearData.filter(x=>currentResult(x)==='結果待ち'&&x.status==='選考中')
- const note=$('home42').lastChild.textContent
- $('home42').innerHTML='<div class="hero44"><b>今日の予定　'+due.length+'件</b>'+btn('toCalendar44','予定を見る ›')+'</div><p>'+esc(due.map(x=>x.company).join(' ・ ')||'今日の予定はありません')+'</p><div class="summary44">結果待ち '+waits.length+'件　｜　7日以上 '+waits.filter(x=>elapsed(x.history.at(-1)?.performed||x.history.at(-1)?.date||x.applied)>=7).length+'件</div><small>'+esc(note)+'</small>'
+ const due=todos.filter(x=>x.nextDate===day()),waits=report42.groups.filter(g=>!g.some(x=>x.status==='内定')).map(g=>g.filter(x=>currentResult(x)==='結果待ち'&&x.status==='選考中')).filter(g=>g.length)
+ $('note102').textContent=$('home42').lastChild.textContent
+ $('home42').innerHTML='<div class="hero44"><b>今日の予定　'+due.length+'件</b>'+btn('toCalendar44','予定を見る ›')+'</div><p>'+esc(due.map(x=>x.company).join(' ・ ')||'今日の予定はありません')+'</p><div class="summary44">結果待ち '+waits.length+unit47()+'　｜　7日以上 '+waits.filter(g=>g.some(x=>elapsed(x.history.at(-1)?.performed||x.history.at(-1)?.date||x.applied)>=7)).length+unit47()+'</div>'
  $('toCalendar44').onclick=()=>{month=day().slice(0,7);go('予定',true)}
 }
 
@@ -586,7 +585,7 @@ window.after42=()=>{
  })
  const auto=report42.actual47
  const adjusted=report42.displays47,issues=[]
- const diffs=Object.entries({total:'応募企業',entryCount:'エントリー',pass:'書類通過',interviewPass:'面接通過',interviewTook:'面接実施',active:'選考中',fail:'不合格',offer:'内定'}).map(([k,t])=>[t,auto[k],adjusted[k]])
+ const diffs=Object.entries({total:'応募企業',entryCount:'エントリー',pass:'書類通過',interviewPass:'面接通過',interviewTook:'面接実施',active:'選考中',fail:'不合格',offer:'内定'}).filter(([k])=>k!==(unitApps47?'total':'entryCount')).map(([k,t])=>[t,auto[k],adjusted[k]])
  stages.forEach((s,i)=>{if(i&&report42.calc50.phaseApplied[STAGES[i]])['pass','fail','pending','untested'].forEach((k,j)=>diffs.push([STAGES[i]+['通過','不合格','待ち','未実施'][j],outcomes.filter(o=>o[i]===k).length,s[k]]))})
  if(adjusted.active+adjusted.fail+adjusted.offer+adjusted.quit!==(unitApps47?adjusted.entryCount:adjusted.total))issues.push('選考中・不合格・内定・辞退の合計と総数が異なります。分析の集計調整で確認してください')
  if(!unitApps47&&(adjusted.pass>adjusted.total||adjusted.interviewPass>adjusted.interviewTook||adjusted.interviewTook>adjusted.total))issues.push('通過・実施数の大小関係を確認してください')
@@ -985,7 +984,7 @@ function flowView46(x){
 
 
 
-const homeItems={stats:'集計カード',home42:'今日の予定・結果待ち',overview:'全体集計',schedule:'今後の予定'}
+const homeItems={stats:'集計カード',home42:'今日の予定・結果待ち',overview:'通過率・集計詳細',schedule:'今後の予定'}
 const homeNode=k=>k==='stats'?stats:k==='home42'?$('home42'):$(k).closest('section')
 const homeSaved=read('home46',{})
 put($('tools42'),section46('homePrefs46','ホームの表示設定',Object.entries(homeItems).map(([k,t])=>'<label><input type="checkbox" id="visible'+k+'" '+(homeSaved[k]===false?'':'checked')+'>'+t+'</label>').join('')+btn('saveHome46','表示を保存')))
@@ -1360,7 +1359,7 @@ function refresh49(){
  if(new Set(data.map(serial)).size!==data.length)issues.push('固定番号の重複')
  $('balance49').textContent=(unitApps47?'応募':'企業')+'単位　'+(issues.join(' ・ ')||'状況の合計と総数が一致')
  $('balance49').classList.toggle('alert49',!!issues.length)
- refresh50();charts50();
+ refresh50();charts50();layout102(page);
  if(page==='管理')buttons49()
  syncLabel()
 }
@@ -1456,7 +1455,7 @@ window.addEventListener('shukatsu-data-changed',syncLabel)
 const card50={total:'total',entry47:'entryCount',active:'active',rejected:'fail',offers:'offer',quit47:'quit',docNum:'pass',intNum:'interviewPass'}
 const rate50=(a,b)=>b?(a*100/b).toFixed(1)+'%':'—',delta50=n=>(n>0?'+':'')+n
 put(document.body,'<dialog id="edit50"></dialog>')
-put(one('.switch47'),'<div id="controls50">'+btn('adjust50','集計根拠・件数を調整')+btn('view50','表示順')+'<div id="warning50"></div></div>','afterend')
+put(one('.switch47'),'<div id="controls50">'+btn('adjust50','手動調整')+btn('view50','表示順')+'<div id="warning50"></div></div>','afterend')
 function editor50(focus){
  const d=$('edit50'),r=report42,{labels,truth50,actual47:a,manual50,phase50,yearData,groups,outcomes,calc50}=r
  const unit=unitApps47?'応募':'企業',which=k=>k==='total'?'社':k==='entryCount'?'件':unit47()
@@ -1473,7 +1472,7 @@ function editor50(focus){
  const names=xs=>xs.map(x=>esc(serial(x)+' '+x.company)).join('、')||'なし'
  const head='<div class="amount50"><b>項目</b><b>自動</b><b>確定数</b><b>差</b><b>戻す</b></div>'
  d.innerHTML='<h2>'+activeYear+'年度 ・ '+unit+'単位</h2><p>自動は登録内容から計算。確定数を直接入力すると固定されます。空欄または ↺ で自動に戻ります。差は確定数 − 自動です。</p><p>状況4項目の合計を総数に合わせてください。企業は同年度・同名または統合グループで1社。内定 → 選考中 → 不合格 → 辞退の順で代表します。</p>'+
- (calc50.problems.length?'<p class="alert49">旧設定の矛盾を保留中。保存すると保留分は解除されます。'+esc(calc50.problems.join(' ／ '))+'</p>':'')+head+Object.keys(labels).filter(k=>!(unitApps47&&k==='total')).map(k=>input(k)).join('')+
+ (calc50.problems.length?'<p class="alert49">旧設定の矛盾を保留中。保存すると保留分は解除されます。'+esc(calc50.problems.join(' ／ '))+'</p>':'')+head+Object.keys(labels).filter(k=>!(unitApps47&&k==='total')).map(k=>!unitApps47&&k==='entryCount'?'<details><summary>旧設定の調整</summary>'+input(k)+'</details>':input(k)).join('')+
  '<details><summary>選考段階の内訳を調整</summary><p>書類通過は上の欄と共通です。辞退は履歴から集計。</p>'+STAGES.slice(1).map((n,i)=>'<h4>'+esc(n)+'</h4>'+head+Object.keys(stageLabels).filter(k=>i||k!=='pass').map(k=>input(k,i+1)).join('')).join('')+'</details>'+
  '<details id="basis50"><summary>算出根拠と対象一覧</summary><p>番号単位で応募を集計します。書類は最後の明示結果で判定。面接は一次以降の通過・不合格・結果待ちが対象。通過は各段階での通過または内定。複数回通過しても1回です。免除・省略は除外します。</p><select id="why50">'+Object.entries(labels).map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select><div id="whyList50"></div><p>書類履歴なしで後続段階 '+missing.length+'件　'+names(missing)+'</p><p>履歴と現在状況・日付の要確認 '+mismatch.length+'件　'+names(mismatch)+'</p></details>'+
  '<div id="help50"></div><footer><div id="err50" role="status"></div>'+btn('cancel50','閉じる')+btn('reset50','一括で自動に戻す')+btn('apply50','保存')+'</footer>'
@@ -1549,7 +1548,7 @@ function charts50(){
  const transitions=flow.slice(1).map(([t],i)=>{const prev=events.filter(row=>row[i]),n=prev.filter(row=>row[i+1]).length;return '<p>'+flow[i][0]+' → '+t+'　'+n+' / '+prev.length+'　'+rate50(n,prev.length)+'</p>'}).join('')
  $('funnel49').insertAdjacentHTML('beforeend','<details><summary>前段階を通った対象の到達率（自動）</summary><small>両方の記録がある対象だけを分子とします。個別の割り当てがない手動差は上の確定数に反映します。</small>'+transitions+'</details>')
  $('overallSummary').insertAdjacentHTML('beforeend','<p>不合格率 '+rate50(v.fail,c.base)+'（'+v.fail+' / '+c.base+'） ・ 内定率 '+rate50(v.offer,c.base)+'</p>')
- const dif=Object.entries(report42.labels).filter(([k])=>v[k]!==a[k]).map(([k,t])=>t+' '+delta50(v[k]-a[k])).join(' ／ ')
+ const dif=Object.entries(report42.labels).filter(([k])=>k!==(unitApps47?'total':'entryCount')&&v[k]!==a[k]).map(([k,t])=>t+' '+delta50(v[k]-a[k])).join(' ／ ')
  $('funnel42').insertAdjacentHTML('afterbegin','<p>全体の確定数　応募 '+c.base+unit47()+' → 内定 '+v.offer+unit47()+'</p>')
  const byMonth=new Map()
  for(const g of groups){
@@ -1567,21 +1566,35 @@ function charts50(){
 }
 
 let multi50=read('multi50',[])
-const prefs50=read('cards50',{order:Object.keys(card50),hide:[]})
+const prefs50=read('cards50',{order:['total','entry47','active','docNum','intNum','rejected','offers','quit47'],hide:[]})
+const ids102=()=>prefs50.order.filter(id=>id!==(unitApps47?'total':'entry47')&&id!=='quit47')
+const label102=id=>['total','entry47'].includes(id)?report42.labels[card50[id]]:report42.labels[card50[id]]+(unitApps47?'件数':'企業数')
+put(stats,'<section class="panel" id="rates102"><div id="pairs102"></div><details><summary>集計の詳細・調整差</summary><div id="warningSlot102"></div><div id="break102"></div><small id="note102"></small></details></section>','afterend')
+$('warningSlot102').append($('warning50'))
+function layout102(t){
+ const home=t==='ホーム',visible=home&&homeSaved.overview!==false
+ $('rates102').hidden=!visible
+ one('.switch47').hidden=$('controls50').hidden=stats.hidden&&!visible
+ if(!visible)return
+ const {displays47:v,actual47:a,calc50:c,labels}=report42,u=unit47()
+ $('pairs102').innerHTML=[['書類通過率',v.pass,c.base],['面接通過率',v.interviewPass,v.interviewTook]].map(([name,n,d])=>'<div>'+name+'<strong>'+rate50(n,d)+'</strong><small>'+n+' / '+d+u+'</small></div>').join('')
+ $('break102').innerHTML='<p>'+(unitApps47?'応募ごとに集計。':'同一年度の同名企業は統合設定を優先して1社に集約。状況は内定、選考中、不合格、辞退の順で判定。')+'書類は明示された通過数を応募総数で、面接は通過数を実施数で割ります。分母が0の場合は「—」です。</p><table><thead><tr><th>項目（'+u+'）</th><th>自動</th><th>差分</th><th>反映後</th></tr></thead><tbody>'+[unitApps47?'entryCount':'total','active','pass','interviewTook','interviewPass','fail','offer','quit'].map(k=>'<tr><th>'+labels[k]+'</th><td>'+a[k]+'</td><td>'+delta50(v[k]-a[k])+'</td><td>'+v[k]+'</td></tr>').join('')+'</tbody></table><p>不合格率 '+rate50(v.fail,c.base)+'　内定率 '+rate50(v.offer,c.base)+'</p>'
+}
+
 function arrange50(){
  for(const [i,id] of prefs50.order.entries()){
  const card=$(id).closest('.stat')
- card.style.setProperty('order',i,'important');card.hidden=prefs50.hide.includes(id)
+ card.style.setProperty('order',i,'important');card.hidden=prefs50.hide.includes(id)||!ids102().includes(id);card.querySelector('.stat-label').textContent=label102(id)
  }
 }
 $('view50').onclick=()=>{
  const d=$('edit50')
  function show(){
- d.innerHTML='<h3>カードの表示と順序</h3>'+prefs50.order.map((id,i)=>'<div class="overall-row"><label><input type="checkbox" '+(prefs50.hide.includes(id)?'':'checked')+'> '+report42.labels[card50[id]]+'</label><span>'+btn('up50'+i,'↑')+btn('down50'+i,'↓')+'</span></div>').join('')+btn('done50','完了')
- prefs50.order.forEach((id,i)=>{
+ d.innerHTML='<h3>カードの表示と順序</h3>'+ids102().map((id,i)=>'<div class="overall-row"><label><input type="checkbox" '+(prefs50.hide.includes(id)?'':'checked')+'> '+label102(id)+'</label><span>'+btn('up50'+i,'↑')+btn('down50'+i,'↓')+'</span></div>').join('')+btn('done50','完了')
+ ids102().forEach((id,i)=>{
  const box=d.querySelectorAll('input')[i]
  box.onchange=()=>{prefs50.hide=box.checked?prefs50.hide.filter(k=>k!==id):[...prefs50.hide,id];savePrefs()}
- for(const [dir,n] of [['up',-1],['down',1]])$(dir+'50'+i).onclick=()=>{if(i+n>=0&&i+n<prefs50.order.length){prefs50.order.splice(i,1);prefs50.order.splice(i+n,0,id);savePrefs();show()}}
+ for(const [dir,n] of [['up',-1],['down',1]])$(dir+'50'+i).onclick=()=>{if(i+n>=0&&i+n<ids102().length){const o=prefs50.order,x=o.indexOf(id),y=o.indexOf(ids102()[i+n]);[o[x],o[y]]=[o[y],o[x]];savePrefs();show()}}
  })
  $('done50').onclick=()=>d.close()
  }
@@ -1698,7 +1711,7 @@ function diff50(o){verify100(o);
  }
 }
 
-const release100='Ver.1.0.1'
+const release100='Ver.1.0.2'
 window.explain100=s=>{
  const t=String(s)
  if(/failed to fetch|networkerror|load failed/i.test(t))return '通信できません。接続を確認し、管理から同期を再試行してください。'
@@ -1723,7 +1736,7 @@ put($('tools42'),'<section class="block45" id="intro100"><h3>就活管理　'+re
 put(document.body,'<dialog id="help100"></dialog><dialog id="privacy100"><h2>就活管理</h2><p>画面の表示を一時停止しています。</p>'+btn('reveal100','表示を再開')+'</dialog>')
 function help100(history){
  const d=$('help100')
- d.innerHTML='<small>就活管理　'+release100+'</small><h2>'+(history?'更新履歴':'使い方')+'</h2>'+(history?'<h3>Ver.1.0.1</h3><p>集計の確認と取り消し、端末別同期、コピー比較、企業詳細タブ、一覧の結果更新とメモ、管理の分類を追加。</p><h3>Ver.1.0.0</h3><p>集計と端末コピーの点検、画面の一時非表示、入力モードの記憶、管理の分類、重複チェックの改善。今後は修正を1.0.1、機能追加を1.1.0の形式で表示します。</p><h3>v50</h3><p>自動集計と確定数の分離、企業別復元と検索条件保存。</p><h3>v49・v48</h3><p>操作履歴、取り消し、日次コピー、予定通知。</p>':'<h3>1　応募を登録</h3><p>「追加」から企業名と応募日を入力します。簡易入力と詳細入力を切り替えられます。同じ会社の別求人は企業一覧の⌄から追加できます。</p><h3>2　結果と予定を記録</h3><p>企業名を押して編集します。結果が出たら段階、結果、連絡日を記録します。通知は管理から許可してください。</p><h3>3　集計を確認</h3><p>応募単位は1応募1件。企業単位は同年度の同名・統合企業をまとめます。「集計根拠・件数を調整」で自動値と差を確認し、空欄で自動に戻せます。</p><h3>4　データを守る</h3><p>管理から添付込みのコピーを保存できます。端末データはログアウト後も残るため、共有端末では専用のブラウザプロファイルを使用してください。画面を隠す機能は一時的な目隠しです。</p>')+btn('close100','閉じる')
+ d.innerHTML='<small>就活管理　'+release100+'</small><h2>'+(history?'更新履歴':'使い方')+'</h2>'+(history?'<h3>Ver.1.0.2</h3><p>応募状況のカードと通過率を単位別に表示。自動集計と調整差は詳細から確認できます。</p><h3>Ver.1.0.1</h3><p>集計の確認と取り消し、端末別同期、コピー比較、企業詳細タブ、一覧の結果更新とメモ、管理の分類を追加。</p><h3>Ver.1.0.0</h3><p>集計と端末コピーの点検、画面の一時非表示、入力モードの記憶、管理の分類、重複チェックの改善。今後は修正を1.0.1、機能追加を1.1.0の形式で表示します。</p><h3>v50</h3><p>自動集計と確定数の分離、企業別復元と検索条件保存。</p><h3>v49・v48</h3><p>操作履歴、取り消し、日次コピー、予定通知。</p>':'<h3>1　応募を登録</h3><p>「追加」から企業名と応募日を入力します。簡易入力と詳細入力を切り替えられます。同じ会社の別求人は企業一覧の⌄から追加できます。</p><h3>2　結果と予定を記録</h3><p>企業名を押して編集します。結果が出たら段階、結果、連絡日を記録します。通知は管理から許可してください。</p><h3>3　集計を確認</h3><p>応募単位は1応募1件。企業単位は同年度の同名・統合企業をまとめます。「集計根拠・件数を調整」で自動値と差を確認し、空欄で自動に戻せます。</p><h3>4　データを守る</h3><p>管理から添付込みのコピーを保存できます。端末データはログアウト後も残るため、共有端末では専用のブラウザプロファイルを使用してください。画面を隠す機能は一時的な目隠しです。</p>')+btn('close100','閉じる')
  $('close100').onclick=()=>d.close();d.showModal();d.scrollTop=0
 }
 $('guide100').onclick=$('start100').onclick=()=>help100(false)
@@ -1952,7 +1965,7 @@ async function version101(){
  const v=(await res.text()).match(/<meta name="version" content="([0-9.]+)"/)?.[1]
  if(!v)throw Error()
  el.textContent='Ver.'+v+' が配信されています'
- if('Ver.'+v!==release100&&v.localeCompare('1.0.1',undefined,{numeric:true})>0){
+ if('Ver.'+v!==release100&&v.localeCompare('1.0.2',undefined,{numeric:true})>0){
  $('upgrade101').hidden=false;$('upgrade101').textContent='Ver.'+v+' に更新'
  }
  }catch{el.textContent='更新を確認できません。オンラインで再試行してください'}
@@ -1965,12 +1978,12 @@ setInterval(()=>{if(!document.hidden)version101()},3600000)
 
 function syncLabel(){
  const status=$('syncMessage')?.textContent||''
- $('live42').textContent='● '+(!navigator.onLine?'オフライン':!localStorage.getItem('shukatsu-sync-session-v1')?'端末保存':(status.includes('失敗')||status.includes('エラー')?'同期失敗 ・ '+status:status.includes('同期しています')?'同期中':window.pending48?.().rows.length||window.pending48?.().deleted.length?'端末保存済み ・ 未同期':status.includes('同期しました')?'クラウド保存済み':status||'同期確認中'))+'　/　Ver.1.0.1'
+ $('live42').textContent='● '+(!navigator.onLine?'オフライン':!localStorage.getItem('shukatsu-sync-session-v1')?'端末保存':(status.includes('失敗')||status.includes('エラー')?'同期失敗 ・ '+status:status.includes('同期しています')?'同期中':window.pending48?.().rows.length||window.pending48?.().deleted.length?'端末保存済み ・ 未同期':status.includes('同期しました')?'クラウド保存済み':status||'同期確認中'))+'　/　Ver.1.0.2'
 }
 $('live42').onclick=()=>$('syncBtn').click()
 if($('syncMessage'))new MutationObserver(syncLabel).observe($('syncMessage'),{childList:true,subtree:true})
 window.addEventListener('online',syncLabel);window.addEventListener('offline',syncLabel)
-one('.wrap').insertBefore($('home42'),stats);$('home42').before($('focus49'));syncLabel();render();go('ホーム');health49();reminders46();snapshot42('起動')
+$('rates102').after($('home42'));$('home42').before($('focus49'));syncLabel();render();go('ホーム');health49();reminders46();snapshot42('起動')
 })()
 
 </script><style>body .grid>* ,body .form *, .filters>*,.aside>*{min-width:0}
@@ -2297,6 +2310,24 @@ body .row44 .pill,body .head44 button{flex-shrink:0}
 body .fast101 button{flex:1}
 body #custom101{width:100%}
 body #recent101 button{max-width:100%}
+</style><style>body[data-screen="ホーム"] section:has(>#overview),body .stats .stat .stat-sub,body .stats .stat[hidden],#rates102[hidden]{display:none!important}
+body .wrap .stats{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important;margin:8px 0!important}
+body .wrap .stats[hidden]{display:none!important}
+body .wrap .stats .stat:not([hidden]){display:flex!important;flex-direction:column;justify-content:center;align-items:center;position:relative;grid-column:auto!important;min-height:76px!important;padding:8px 2px!important;gap:4px;text-align:center}
+body .wrap .stats .stat .stat-label{font-size:clamp(11px,2.9vw,13px)!important;margin:0!important}
+body .wrap .stats .stat .stat-num{font-size:24px!important;line-height:1.2!important;margin:0!important}
+body .stats .stat .manual47{position:absolute!important;right:3px;bottom:2px;font-size:9px!important;padding:0!important}
+#rates102{margin:0 0 12px;padding:12px;font-size:12px}
+#pairs102{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-weight:600}
+#pairs102>div+div{border-left:1px solid #ef923d55}
+#pairs102 strong{display:block;font-size:20px}
+#pairs102 small{font-size:12px;font-weight:400}
+#rates102 summary{cursor:pointer;text-align:center;padding:9px 0 0;border-top:1px solid #ef923d55;margin-top:9px}
+#rates102 table{width:100%;text-align:right;font-size:12px}
+#rates102 th:first-child{text-align:left}
+@media(max-width:840px){body .wrap .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}}
+@media(max-width:359px){body .wrap .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+body .wrap .stats .stat:has(#upcoming){display:none!important}
 </style></body></html>
 
 
